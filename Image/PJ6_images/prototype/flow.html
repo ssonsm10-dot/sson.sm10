@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TickAware 유저 플로우</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --main: #1E5FD9; --main-tint: #E8F0FD; --ink: #191F28; --ink-2: #4E5968; --ink-3: #8B95A1;
+  --fill: #F2F4F6; --line: #D5DAE0; --white: #fff;
+  --high: #C2410C; --low: #1B7F4B;
+  --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--font); color: var(--ink); background: #EEF0F2; letter-spacing: -0.015em; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+button { font: inherit; letter-spacing: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+
+.top { flex: none; display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: var(--white); border-bottom: 1px solid #E9EBEE; }
+.top img { height: 22px; width: auto; display: block; }
+.top h1 { margin: 0; font-size: 17px; font-weight: 600; }
+.legend { margin-left: auto; display: flex; gap: 18px; font-size: 13px; color: var(--ink-2); }
+.legend span { display: flex; align-items: center; gap: 7px; }
+.legend i { width: 26px; border-top: 2px solid var(--ink-2); }
+.legend i.dash { border-top-style: dashed; }
+.zoom { display: flex; gap: 4px; padding: 4px; background: var(--fill); border-radius: 12px; }
+.zoom button { height: 32px; min-width: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.zoom button:hover { background: var(--white); color: var(--ink); }
+.top a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 12px; background: var(--main); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+.top a:hover { background: #174BB0; }
+
+.board { flex: 1; min-height: 0; overflow: auto; padding: 16px 24px 32px; }
+.board > p { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); }
+.sizer { position: relative; }
+.canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: var(--white); border-radius: 28px; }
+.canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.group { position: absolute; border-radius: 28px; }
+.group span { position: absolute; left: 0; top: -52px; padding: 8px 18px; border-radius: 14px; background: var(--white); border: 1.5px solid var(--line); font-size: 22px; font-weight: 700; white-space: nowrap; }
+
+.node { position: absolute; width: 165px; }
+.node .cap { display: flex; align-items: baseline; gap: 6px; height: 34px; padding: 0 2px; white-space: nowrap; }
+.node .cap b { font-size: 17px; font-weight: 700; }
+.node .cap small { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+.node.high .cap small { color: var(--high); }
+.node.low .cap small { color: var(--low); }
+.thumb { box-sizing: content-box; position: relative; width: 165px; height: 308px; border-radius: 18px; overflow: hidden; background: var(--fill); border: 1.5px solid #B9C1CA; }
+.node.sheet .thumb { border-style: dashed; }
+.thumb iframe { width: 375px; height: 700px; border: 0; transform: scale(.44); transform-origin: 0 0; pointer-events: none; background: #fff; }
+.node a { position: absolute; left: 0; top: 34px; width: 165px; height: 308px; border-radius: 18px; }
+.node a:hover, .node a:focus-visible { box-shadow: 0 0 0 4px var(--main); outline: 0; }
+
+.edge path { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linejoin: round; }
+.edge.alt path { stroke-dasharray: 8 7; stroke: #7A8694; }
+.edge text { font-size: 15px; font-weight: 600; fill: var(--ink-2); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+/* 주소에 plain=1이 붙으면(포트폴리오에 끼워 넣을 때) 안내 문장과 프로토타입 버튼을 숨기고, 카드를 눌러도 이동하지 않게 함 */
+.plain .board > p, .plain .top > a { display: none; }
+.plain .node a { pointer-events: none; }
+.plain .board { display: flex; padding: 24px; }
+.plain .sizer { margin: auto; flex: none; }
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="logo.png" alt="TickAware">
+  <h1>유저 플로우</h1>
+  <div class="legend">
+    <span><i></i>기본 진행</span>
+    <span><i class="dash"></i>선택 경로, 되돌아가기</span>
+  </div>
+  <div class="zoom" role="group" aria-label="확대와 축소">
+    <button type="button" id="zoom-out" aria-label="축소">−</button>
+    <button type="button" id="zoom-fit">화면에 맞춤</button>
+    <button type="button" id="zoom-in" aria-label="확대">+</button>
+  </div>
+  <a href="index.html">프로토타입 열기</a>
+</header>
+
+<main class="board" id="board">
+  <p>화면을 누르면 프로토타입의 그 화면이 열려요. 점선 테두리는 아래에서 올라오는 시트예요. 프로토타입을 고치면 여기 화면도 함께 바뀝니다.</p>
+  <div class="sizer" id="sizer"><div class="canvas" id="canvas"></div></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  if (/[?&]plain=1/.test(location.search)) document.documentElement.classList.add('plain');
+  var CW = 2190, CH = 1160;   // 전체 판 크기
+  var NW = 165, CAP = 34, TH = 308; // 카드 너비, 이름 높이, 화면 그림 높이
+
+  // 묶음: [이름, x, y, 너비, 높이, 바탕색]
+  var GROUPS = [
+    ['시작', 50, 70, 205, 980, '#F4F5F7'],
+    ['사진 (1/5)', 330, 70, 465, 430, '#EDF3FE'],
+    ['질문 (2/5 ~ 5/5)', 890, 70, 985, 430, '#EDF3FE'],
+    ['분석', 1950, 70, 205, 430, '#F4F5F7'],
+    ['결과', 1560, 620, 595, 430, '#FFF6EF'],
+    ['결과 상세', 520, 620, 855, 430, '#F1F8F3']
+  ];
+
+  // 화면: [id(프로토타입 주소), x, y, 이름, 보조 설명, 종류]
+  var NODES = [
+    ['start', 70, 120, '시작', ''],
+    ['info', 70, 670, '서비스 안내', '시트', 'sheet'],
+    ['photo-guide', 350, 120, '사진 준비', '1/5'],
+    ['photo-check', 610, 120, '사진 확인', '1/5'],
+    ['region', 910, 120, '다녀온 곳', '2/5'],
+    ['date', 1170, 120, '다녀온 날짜', '3/5'],
+    ['activity', 1430, 120, '야외 활동', '4/5'],
+    ['symptom', 1690, 120, '증상', '5/5'],
+    ['analyzing', 1970, 120, '분석 중', ''],
+    ['result-high', 1580, 670, '결과', '가능성 높음', 'high'],
+    ['result-low', 1775, 670, '결과', '가능성 낮음', 'low'],
+    ['result-unsure', 1970, 670, '결과', '판별 불가'],
+    ['detail-record', 1190, 670, '입력한 내용', ''],
+    ['detail-photo', 995, 670, '사진 분석', ''],
+    ['clinic', 800, 670, '가까운 의원', ''],
+    ['clinic-sheet', 540, 670, '의원 상세', '시트', 'sheet']
+  ];
+
+  // 화살표: [지나는 점들, 글자, 글자 위치, 선택 경로 여부, 양방향 여부]
+  var EDGES = [
+    [[[235, 308], [350, 308]], '시작하기', [292, 297]],
+    [[[152, 462], [152, 664]], '서비스 안내', [152, 570], true],
+    [[[515, 308], [610, 308]], '촬영·앨범', [562, 297]],
+    [[[692, 120], [692, 98], [432, 98], [432, 120]], '다시 찍기', [562, 103], true],
+    [[[775, 308], [910, 308]], '이 사진으로 계속', [842, 297]],
+    [[[470, 462], [470, 484], [960, 484], [960, 462]], '사진 없이 계속하기', [715, 489], true],
+    [[[1075, 308], [1170, 308]], '다음', [1122, 297]],
+    [[[1335, 308], [1430, 308]], '다음', [1382, 297]],
+    [[[1595, 308], [1690, 308]], '다음', [1642, 297]],
+    [[[992, 120], [992, 98], [1772, 98], [1772, 120]], '야외에 다녀온 적이 없어요', [1382, 103], true],
+    [[[1855, 308], [1970, 308]], '결과 보기', [1912, 297]],
+    [[[2052, 462], [2052, 620]], '자동으로 넘어감', [2052, 560]],
+    [[[1560, 858], [1375, 858]], '자세히 보기', [1467, 847]],
+    [[[800, 858], [705, 858]], '의원 선택', [752, 847]],
+    [[[1272, 670], [1272, 500]], '수정하고 돌아오기 (사진·질문)', [1272, 565], true, true],
+    [[[2030, 1012], [2030, 1085], [400, 1085], [400, 462]], '사진 다시 찍기', [1100, 1090], true],
+    [[[1700, 1050], [1700, 1125], [28, 1125], [28, 308], [70, 308]], '처음으로 돌아가기', [900, 1130], true]
+  ];
+
+  var canvas = document.getElementById('canvas');
+  canvas.style.width = CW + 'px';
+  canvas.style.height = CH + 'px';
+
+  GROUPS.forEach(function (g) {
+    var d = document.createElement('div');
+    d.className = 'group';
+    d.style.cssText = 'left:' + g[1] + 'px;top:' + g[2] + 'px;width:' + g[3] + 'px;height:' + g[4] + 'px;background:' + g[5];
+    d.innerHTML = '<span>' + g[0] + '</span>';
+    canvas.appendChild(d);
+  });
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + CW + ' ' + CH);
+  svg.setAttribute('aria-hidden', 'true');
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    parent.appendChild(n);
+    return n;
+  }
+  var defs = el('defs', {}, svg);
+  [['arrow', '#4E5968'], ['arrow-alt', '#7A8694']].forEach(function (m) {
+    var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 8.5, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M1 1.5L8.5 5L1 8.5', fill: 'none', stroke: m[1], 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, mk);
+  });
+  EDGES.forEach(function (e) {
+    var alt = !!e[3], grp = el('g', { 'class': 'edge' + (alt ? ' alt' : '') }, svg);
+    var d = e[0].map(function (p, i) { return (i ? 'L' : 'M') + p[0] + ' ' + p[1]; }).join(' ');
+    var attrs = { d: d, 'marker-end': 'url(#' + (alt ? 'arrow-alt' : 'arrow') + ')' };
+    if (e[4]) attrs['marker-start'] = attrs['marker-end'];
+    el('path', attrs, grp);
+    el('text', { x: e[2][0], y: e[2][1] }, grp).textContent = e[1];
+  });
+  canvas.appendChild(svg);
+
+  NODES.forEach(function (n) {
+    var d = document.createElement('div');
+    d.className = 'node' + (n[5] ? ' ' + n[5] : '');
+    d.style.left = n[1] + 'px';
+    d.style.top = n[2] + 'px';
+    d.innerHTML = '<div class="cap"><b>' + n[3] + '</b>' + (n[4] ? '<small>' + n[4] + '</small>' : '') + '</div>' +
+      '<div class="thumb"><iframe src="index.html?embed=1#' + n[0] + '" title="' + n[3] + ' 화면" tabindex="-1" scrolling="no" aria-hidden="true"></iframe></div>' +
+      '<a href="index.html#' + n[0] + '" aria-label="' + n[3] + (n[4] ? ' ' + n[4] : '') + ' 화면을 프로토타입에서 열기"></a>';
+    canvas.appendChild(d);
+  });
+
+  // 확대와 축소
+  var board = document.getElementById('board'), sizer = document.getElementById('sizer'), zoom = 1, fitted = true;
+  function fit() { return Math.min(1, (board.clientWidth - 48) / CW); }
+  function apply() {
+    if (fitted) zoom = fit();
+    canvas.style.transform = 'scale(' + zoom + ')';
+    sizer.style.width = CW * zoom + 'px';
+    sizer.style.height = CH * zoom + 'px';
+  }
+  document.getElementById('zoom-fit').addEventListener('click', function () { fitted = true; apply(); });
+  document.getElementById('zoom-in').addEventListener('click', function () { fitted = false; zoom = Math.min(1.5, zoom + 0.15); apply(); });
+  document.getElementById('zoom-out').addEventListener('click', function () { fitted = false; zoom = Math.max(0.3, zoom - 0.15); apply(); });
+  window.addEventListener('resize', apply);
+  apply();
+})();
+</script>
+</body>
+</html>

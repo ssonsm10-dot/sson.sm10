@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TickAware UX/UI 리디자인 — SON SUNGMIN</title>
+  <meta
+    name="description"
+    content="기획과 초기 프로토타입이 완성된 상태로 의뢰받은 진드기 가피 선별 앱의 화면 순서와 UI를 다시 설계하고, 코드로 동작하는 프로토타입까지 만든 UX/UI 리디자인 프로젝트"
+  />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/project.css" />
+  <link rel="stylesheet" href="../css/project6.css" />
+</head>
+
+<body class="project-page project-six">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+  <header class="detail-header">
+    <a class="detail-back" href="../index.html#work">
+      <span class="detail-back-arrow" aria-hidden="true">←</span>
+      <span>Back to work</span>
+    </a>
+
+    <span class="detail-index">Project 06 / 06</span>
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+    <section class="detail-hero">
+      <div class="detail-container">
+
+        <p class="detail-kicker">
+          UX/UI Redesign · User Flow · Prototype · 2026
+        </p>
+
+        <h1 class="detail-title">
+          TickAware
+        </h1>
+
+        <p class="detail-subtitle">
+          전달받은 프로토타입을, 다시 설계한 흐름으로
+        </p>
+
+        <p class="detail-lead-text">
+          진드기에 물려 생기는 딱지(가피)를 사진과 간단한 질문으로 선별해,
+          병원에 가야 할지 안내하는 앱입니다. 기획과 초기 프로토타입이
+          완성된 상태로 의뢰받아, 화면의 순서와 UI를 다시 설계하고 코드로
+          동작하는 프로토타입까지 만들었습니다. 서비스 기획과 판정 방식은
+          의뢰인의 것이며, 이 페이지는 제가 맡은 디자인 작업만 다룹니다.
+        </p>
+
+        <dl class="detail-facts">
+          <div class="detail-fact">
+            <dt>Period</dt>
+            <dd>2026.12 (약 1주)</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Type</dt>
+            <dd>외주 의뢰 · UX/UI 리디자인</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Team</dt>
+            <dd>1인 디자인 (기획은 의뢰인이 완료한 상태로 전달)</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Role</dt>
+            <dd>유저 플로우 재설계 · UI 디자인 · 프로토타입 제작</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Scope</dt>
+            <dd>플로우 설계부터 동작하는 프로토타입까지</dd>
+          </div>
+
+          <div class="detail-fact">
+            <dt>Tools</dt>
+            <dd>HTML · CSS · JavaScript</dd>
+          </div>
+        </dl>
+
+
+        <!-- 대표 규모 -->
+        <div class="metric-band is-two">
+
+          <div class="metric">
+            <span class="metric-label">전달받은 화면</span>
+            <p class="metric-value">8장</p>
+            <p class="metric-note">
+              기획 문서와 함께 받은 초기 프로토타입
+            </p>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">다시 설계한 화면</span>
+            <p class="metric-value">12개</p>
+            <p class="metric-note">
+              시작부터 의원 찾기까지 · 아래에서 올라오는 시트 2개 별도
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         MAIN IMAGE
+         ===================================================== -->
+    <section class="detail-visual">
+      <div class="detail-container">
+
+        <figure class="pj6-cover" aria-label="TickAware의 사진 준비, 결과, 다녀온 날짜 화면">
+          <iframe src="./tickaware-cover.html" title="TickAware 커버" tabindex="-1" loading="eager" aria-hidden="true"></iframe>
+        </figure>
+
+      </div>
+    </section>
+
+
+    <nav class="pj6-nav" aria-label="프로젝트 목차">
+      <a href="#ch01">프로젝트 배경</a>
+      <a href="#ch02">순서 변경</a>
+      <a href="#ch03">화면별 변경</a>
+      <a href="#ch04">전체 플로우</a>
+      <a href="#ch05">프로토타입</a>
+    </nav>
+
+
+    <!-- =====================================================
+         01 / BRIEF
+         ===================================================== -->
+    <section class="detail-section" id="ch01">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">01</span>Brief
+          </p>
+
+          <h2>프로젝트 배경</h2>
+        </div>
+
+        <p>
+          의뢰인에게 서비스 기획 문서와 8장짜리 화면 프로토타입을
+          받았습니다. 무엇을 묻고 어떻게 판정할지는 이미 정해져 있어서,
+          그 부분은 그대로 두고 <strong>화면의 순서와 UI</strong>를 다시
+          설계했습니다.
+        </p>
+
+        <figure class="pj6-before">
+          <span class="pj6-tag">Before · 전달받은 화면</span>
+          <div class="detail-main-image detail-main-image--natural">
+            <img
+              src="../Image/PJ6_images/before/before_region_date.webp"
+              alt="전달받은 프로토타입의 방문 지역, 지역 검색, 방문 날짜 화면"
+            />
+          </div>
+          <figcaption class="detail-caption">
+            전달받은 프로토타입 중 방문 지역과 방문 날짜 화면
+          </figcaption>
+        </figure>
+
+        <p class="detail-note">
+          'Before'로 표시한 화면은 의뢰인에게 전달받은 프로토타입입니다.
+          서비스 이름은 작업 중 TickCare에서 TickAware로 바뀌어, 새 화면에는
+          바뀐 이름과 로고를 적용했습니다.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         02 / FLOW
+         ===================================================== -->
+    <section class="detail-section" id="ch02">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">02</span>Flow
+          </p>
+
+          <h2>순서 변경</h2>
+        </div>
+
+        <p>
+          가장 크게 바꾼 것은 순서입니다. 마지막 단계였던 사진을 맨 앞으로
+          옮겼습니다.
+        </p>
+
+        <div class="flow-compare">
+          <div class="flow-track flow-track--before">
+            <div class="flow-label">
+              기존 순서
+              <span class="flow-meta">질문 4개 뒤에 사진</span>
+            </div>
+
+            <div class="flow">
+              <span class="flow-step">방문 지역</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">방문 날짜</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">야외 활동</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">증상</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">사진</span>
+            </div>
+          </div>
+
+          <div class="flow-track flow-track--after">
+            <div class="flow-label">
+              바꾼 순서
+              <span class="flow-meta">사진 먼저, 질문은 그다음</span>
+            </div>
+
+            <div class="flow">
+              <span class="flow-step">사진</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">다녀온 곳</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">다녀온 날짜</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">야외 활동</span>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <span class="flow-step">증상</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">바꾼 것</th>
+                <th scope="col">이유</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>사진을 첫 단계로</td>
+                <td>
+                  이 앱을 여는 사람은 피부에 생긴 딱지가 걱정되어
+                  들어옵니다. 걱정하는 것은 딱지인데 기존의 첫 질문은
+                  지역이었습니다. 또 사진은 가장 실패하기 쉬운 단계라,
+                  질문에 모두 답한 뒤 사진에서 막히면 앞의 입력이 허사가
+                  됩니다.
+                </td>
+              </tr>
+              <tr>
+                <td>"사진 없이 계속하기" 추가</td>
+                <td>
+                  딱지가 사진을 찍기 어려운 부위에 있는 사람도 질문에는
+                  답할 수 있어야 합니다. 이 경우 결과는 '판별 불가'를
+                  기본으로 안내합니다.
+                </td>
+              </tr>
+              <tr>
+                <td>"야외에 다녀온 적이 없어요" 추가</td>
+                <td>
+                  기존에는 해당하지 않는 사람이 고를 수 있는 답이
+                  없었습니다. 고르면 날짜와 활동 질문을 건너뛰고 증상으로
+                  갑니다.
+                </td>
+              </tr>
+              <tr>
+                <td>결과를 세 가지로</td>
+                <td>
+                  기획 문서의 판정은 세 가지인데 화면은 '가능성 높음'만
+                  있었습니다. '가능성 낮음'과 '판별 불가'를 만들고, 결과마다
+                  가장 큰 버튼이 권하는 행동을 다르게 두었습니다.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          사진을 앞에 두는 순서는 사용자 테스트로 확인한 것이 아니라 제
+          판단입니다. 쉬운 질문부터 시작하면 첫 단계에서 떠나는 사람이
+          적다는 장점은 내려놓았고, 촬영 전 안내 화면과 "사진 없이
+          계속하기"로 보완했습니다.
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         03 / SCREENS
+         ===================================================== -->
+    <section class="detail-section" id="ch03">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">03</span>Screens
+          </p>
+
+          <h2>화면별 변경</h2>
+        </div>
+
+        <p>
+          사용자에게 받는 정보는 기존과 같습니다. 딱지를 찍은 <strong>피부
+          사진 한 장</strong>, 그리고 질문 네 가지입니다. 최근에
+          <strong>다녀온 지역</strong>, <strong>다녀온 날짜</strong>,
+          그곳에서 한 <strong>야외 활동과 풀·흙 접촉 여부</strong>, 지금
+          있는 <strong>증상과 증상이 시작된 날</strong>을 묻습니다.
+        </p>
+
+        <p>
+          받는 정보는 그대로 두고, 화면마다 무엇을 바꿨고 왜 바꿨는지
+          정리했습니다. 'After'의 화면은 이미지가 아니라 실제
+          프로토타입입니다.
+        </p>
+
+
+        <!-- 001 -->
+        <div class="subsection">
+
+          <div class="subsection-head">
+            <span class="subsection-number">001</span>
+            <h3>모든 화면 공통</h3>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">바꾼 것</th>
+                  <th scope="col">이유</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>화면마다 질문형 제목</td>
+                  <td>
+                    기존 화면에는 "방문 지역", "야외 활동" 같은 이름만 있고
+                    질문이 없어서, 무엇을 왜 묻는지 사용자가 짐작해야
+                    했습니다. 화면에서 가장 큰 글자가 지금 할 일을 말하게
+                    했습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>하단 버튼은 "다음"으로 고정</td>
+                  <td>
+                    기존 버튼은 "경기도 가평군", "11월 21일"처럼 고른
+                    값으로 바뀌어, 누르면 무슨 일이 일어나는지 알 수
+                    없었습니다. 버튼은 동작을 말하고, 고른 값은 제목 아래
+                    문장으로 보여줍니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>진행 표시를 숫자에서 막대로</td>
+                  <td>
+                    "1/5" 숫자는 읽어야 알 수 있습니다. 5칸 막대는 얼마나
+                    남았는지 보는 순간 알 수 있습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>메인 색을 초록에서 딥 블루로, 결과 색은 따로</td>
+                  <td>
+                    기존에는 제목, 버튼, 선택 상태, 결과 문구가 모두
+                    초록이라 누르는 곳과 알림이 구분되지 않았습니다. 초록은
+                    '안전'으로 읽히기 쉬워서, 위험을 알릴 수도 있는 결과
+                    문구에 쓰기에도 맞지 않았습니다. 파란색은 누르는 곳에만
+                    쓰고, 결과는 주황·초록·회색으로 따로 표시합니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="pj6-swatches" aria-label="TickAware 색상 구성">
+            <div class="pj6-swatch-group">
+              <span class="pj6-swatch-title">누르는 색</span>
+              <div class="pj6-swatch-row">
+                <div class="pj6-swatch"><i style="background:#1E5FD9"></i><b>Deep Blue</b><small>#1E5FD9 · 버튼, 진행, 선택</small></div>
+                <div class="pj6-swatch"><i style="background:#E8F0FD"></i><b>Blue Tint</b><small>#E8F0FD · 선택한 항목의 바탕</small></div>
+              </div>
+            </div>
+            <div class="pj6-swatch-group">
+              <span class="pj6-swatch-title">알리는 색</span>
+              <div class="pj6-swatch-row">
+                <div class="pj6-swatch"><i style="background:#C2410C"></i><b>가능성 높음</b><small>#C2410C</small></div>
+                <div class="pj6-swatch"><i style="background:#1B7F4B"></i><b>가능성 낮음</b><small>#1B7F4B</small></div>
+                <div class="pj6-swatch"><i style="background:#4E5968"></i><b>판별 불가</b><small>#4E5968</small></div>
+              </div>
+            </div>
+          </figure>
+
+        </div>
+
+
+        <!-- 002 -->
+        <div class="subsection">
+
+          <div class="subsection-head">
+            <span class="subsection-number">002</span>
+            <h3>시작 화면</h3>
+          </div>
+
+          <div class="pj6-ba">
+            <figure class="pj6-before is-cutout">
+              <span class="pj6-tag">Before</span>
+              <div class="detail-main-image detail-main-image--natural">
+                <img src="../Image/PJ6_images/before/before_start.png" alt="전달받은 시작 화면. 카메라 아이콘이 있는 분석 시작하기 버튼" />
+              </div>
+            </figure>
+
+            <figure class="pj6-after">
+              <span class="pj6-tag is-after">After</span>
+              <div class="pj6-phones">
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#start" title="다시 설계한 시작 화면" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#info" title="서비스 안내 시트" tabindex="-1" loading="lazy"></iframe></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">바꾼 것</th>
+                  <th scope="col">이유</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>버튼의 카메라 아이콘을 빼고 "시작하기"로</td>
+                  <td>
+                    카메라 아이콘과 "분석 시작하기"는 누르면 바로 촬영이
+                    시작될 것처럼 보이지만, 실제 다음 화면은 질문이었습니다.
+                    버튼이 약속한 것과 다음 화면을 맞췄습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>제목과 설명을 쉬운 말로</td>
+                  <td>
+                    "피부 병변", "가피(쯔쯔가무시병)", "AI가 선별합니다"는
+                    일반 사용자에게 어려운 말입니다. "피부에 생긴 딱지,
+                    진드기 때문인지 확인해보세요"로 바꿨습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>필요한 것을 세 줄로 안내</td>
+                  <td>
+                    피부 사진은 민감한 정보입니다. 무엇을 하게 되는지 먼저
+                    알려야 중간에 놀라서 나가는 일이 줄어든다고 봤습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>"진단이 아닌 선별 결과" 안내를 시작 화면에</td>
+                  <td>
+                    기존에는 이 안내가 결과 화면에서 처음 나왔습니다. 결과를
+                    보기 전에 알고 있어야 하는 내용이라 앞으로 당겼습니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+
+        <!-- 003 -->
+        <div class="subsection">
+
+          <div class="subsection-head">
+            <span class="subsection-number">003</span>
+            <h3>사진 화면</h3>
+          </div>
+
+          <div class="pj6-ba is-stacked">
+            <figure class="pj6-before">
+              <span class="pj6-tag">Before</span>
+              <div class="detail-main-image detail-main-image--natural">
+                <img src="../Image/PJ6_images/before/before_photo.webp" alt="전달받은 사진 등록 화면. 앨범, 확인 팝업, 분석 중" />
+              </div>
+            </figure>
+
+            <figure class="pj6-after">
+              <span class="pj6-tag is-after">After</span>
+              <div class="pj6-phones">
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#photo-guide" title="사진 준비 화면" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#photo-check" title="사진 확인 화면" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#analyzing" title="분석 중 화면" tabindex="-1" loading="lazy"></iframe></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">바꾼 것</th>
+                  <th scope="col">이유</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>촬영 전 안내 화면 추가</td>
+                  <td>
+                    기존에는 사진 단계에 들어서면 바로 앨범이 열렸습니다.
+                    거리와 밝기를 모르고 찍으면 다시 찍는 일이 반복되기
+                    때문에, 예시 그림 위에 가이드 틀을 겹쳐 딱지를 어디에
+                    두고 찍을지 먼저 보여줍니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>확인 팝업을 사진 확인 화면으로</td>
+                  <td>
+                    기존 팝업은 "분석하기"만 물었고, 흐리거나 어두운 사진도
+                    그대로 분석으로 넘어갔습니다. 밝기와 선명도를 확인해
+                    결과를 보여주고, 사진이 좋지 않으면 가장 큰 버튼이
+                    "다시 찍기"로 바뀝니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>"분석 중"에 확인 항목 세 줄</td>
+                  <td>
+                    진행 막대 하나로는 무엇을 하고 있는지 알 수 없습니다.
+                    사진, 다녀온 곳과 날짜, 증상을 함께 본다는 것을
+                    기다리는 동안 보여줍니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+
+        <!-- 004 -->
+        <div class="subsection">
+
+          <div class="subsection-head">
+            <span class="subsection-number">004</span>
+            <h3>질문 화면</h3>
+          </div>
+
+          <div class="pj6-ba is-stacked">
+            <figure class="pj6-before">
+              <span class="pj6-tag">Before</span>
+              <div class="detail-main-image detail-main-image--natural">
+                <img src="../Image/PJ6_images/before/before_region_date.webp" alt="전달받은 방문 지역과 방문 날짜 화면" />
+              </div>
+            </figure>
+
+            <figure class="pj6-before">
+              <span class="pj6-tag">Before</span>
+              <div class="detail-main-image detail-main-image--natural">
+                <img src="../Image/PJ6_images/before/before_activity_symptom.webp" alt="전달받은 야외 활동과 증상 화면" />
+              </div>
+            </figure>
+
+            <figure class="pj6-after">
+              <span class="pj6-tag is-after">After</span>
+              <div class="pj6-phones">
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#region" title="다녀온 곳 화면" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#date" title="다녀온 날짜 화면" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#symptom" title="증상 화면" tabindex="-1" loading="lazy"></iframe></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">바꾼 것</th>
+                  <th scope="col">이유</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>지역 검색을 한 화면에서</td>
+                  <td>
+                    기존에는 검색창을 누르면 다른 화면으로 갔다가 돌아오는
+                    구조였습니다. 같은 화면에서 입력하고 고르게 해 이동을
+                    한 번 줄였습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>질문에 "최근 3주 안에" 명시</td>
+                  <td>
+                    언제 다녀온 곳을 묻는지 기간이 없었습니다. 기획 문서의
+                    잠복기 기준(1~3주)에 맞춰 기간을 적어, 무엇을 떠올려야
+                    하는지 분명하게 했습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>고른 날짜를 문장으로 표시</td>
+                  <td>
+                    달력에 색만 칠해지면 제대로 골랐는지 다시 읽어야 합니다.
+                    "가평군에 11월 25일 ~ 11월 28일 동안 다녀왔어요"처럼
+                    문장으로 확인시켜 줍니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>증상을 검색에서 버튼으로</td>
+                  <td>
+                    기존에는 증상 이름을 검색해 태그로 추가했습니다. 일반
+                    사용자는 증상 이름을 떠올려 입력하기 어렵고, 보기를
+                    보고 고르는 편이 빠르고 빠뜨림이 적습니다. 대신 목록에
+                    없는 증상은 입력할 수 없게 된 점은 남은 과제입니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>증상 시작일은 증상을 고른 뒤에만 표시</td>
+                  <td>
+                    증상이 없는 사람에게 시작일을 물을 필요가 없습니다.
+                    필요한 사람에게만 질문이 나타납니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+
+        <!-- 005 -->
+        <div class="subsection">
+
+          <div class="subsection-head">
+            <span class="subsection-number">005</span>
+            <h3>결과 화면</h3>
+          </div>
+
+          <div class="pj6-ba is-stacked">
+            <figure class="pj6-before">
+              <span class="pj6-tag">Before</span>
+              <div class="detail-main-image detail-main-image--natural">
+                <img src="../Image/PJ6_images/before/before_result.webp" alt="전달받은 분석 결과 화면과 위로 밀어 여는 결과 상세 시트" />
+              </div>
+            </figure>
+
+            <figure class="pj6-after">
+              <span class="pj6-tag is-after">After</span>
+              <div class="pj6-phones">
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#result-high" title="결과 가능성 높음 화면" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#result-low" title="결과 가능성 낮음 화면" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#result-unsure" title="결과 판별 불가 화면" tabindex="-1" loading="lazy"></iframe></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">바꾼 것</th>
+                  <th scope="col">이유</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>판단 근거 세 줄 추가</td>
+                  <td>
+                    기존 결과는 "가피 가능성이 높아요" 한 줄이었습니다. 왜
+                    그런 결과인지 알아야 받아들일 수 있고, 병원에서 설명할
+                    때도 쓸 수 있어서 사진, 다녀온 곳, 증상을 한 줄씩
+                    보여줍니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>상세 메뉴를 시트에서 화면으로</td>
+                  <td>
+                    기존에는 화면을 위로 밀어야 상세 메뉴가 나왔습니다.
+                    미는 동작을 모르면 찾을 수 없어서, 결과 아래에 바로
+                    펼쳐 두었습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>결과마다 가장 큰 버튼을 다르게</td>
+                  <td>
+                    가능성 높음은 "가까운 의원 찾기", 가능성 낮음은
+                    "처음으로 돌아가기", 판별 불가는 "사진 다시 찍기"입니다.
+                    결과를 본 사람이 다음에 할 일이 서로 다르기 때문입니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>'가능성 낮음'에 지켜볼 날짜 표시</td>
+                  <td>
+                    낮다는 결과만 보여주면 안심하고 끝낼 수 있습니다.
+                    증상이 나타날 수 있는 기간이 끝나는 날짜까지 지켜보라고
+                    안내합니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>입력한 내용을 항목별로 수정</td>
+                  <td>
+                    기존 기록 화면은 보기만 가능해서, 잘못 입력하면
+                    처음부터 다시 해야 했습니다. 항목을 고치면 결과가 다시
+                    계산됩니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         04 / USER FLOW
+         ===================================================== -->
+    <section class="detail-section" id="ch04">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">04</span>User Flow
+          </p>
+
+          <h2>전체 플로우</h2>
+        </div>
+
+        <p>
+          바꾼 순서와 화면이 어떻게 이어지는지 한 장에 모았습니다. 실선은
+          기본 진행, 점선은 선택 경로와 되돌아가는 길입니다. 카드 안의
+          화면은 프로토타입을 그대로 불러온 것입니다.
+        </p>
+
+        <figure class="pj6-flow">
+          <div class="pj6-flow-frame">
+            <iframe
+              src="../Image/PJ6_images/prototype/flow.html?plain=1"
+              title="TickAware 유저 플로우"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <figcaption class="detail-caption">
+            TickAware 유저 플로우 ·
+            <a href="../Image/PJ6_images/prototype/flow.html?plain=1" target="_blank" rel="noopener">새 창에서 크게 보기</a>
+          </figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         05 / PROTOTYPE
+         ===================================================== -->
+    <section class="detail-section" id="ch05">
+      <div class="detail-container detail-copy">
+
+        <div class="section-head">
+          <p class="detail-section-label">
+            <span class="label-num">05</span>Prototype
+          </p>
+
+          <h2>프로토타입</h2>
+        </div>
+
+        <p>
+          바꾼 순서가 실제로 자연스러운지 확인하려고 화면을 HTML, CSS,
+          JavaScript로 만들었습니다. 사진 고르기와 품질 확인, 질문 입력,
+          입력 내용 수정과 결과 재계산이 동작합니다.
+        </p>
+
+        <figure class="pj6-proto">
+
+          <div class="pj6-proto-menu">
+            <span class="pj6-proto-label">화면 둘러보기</span>
+            <button type="button" class="is-on" data-screen="start"><i>01</i>시작</button>
+            <button type="button" data-screen="photo-guide"><i>02</i>사진 준비</button>
+            <button type="button" data-screen="region"><i>03</i>다녀온 곳</button>
+            <button type="button" data-screen="date"><i>04</i>다녀온 날짜</button>
+            <button type="button" data-screen="symptom"><i>05</i>증상</button>
+            <button type="button" data-screen="result-high"><i>06</i>결과</button>
+            <button type="button" data-screen="detail-record"><i>07</i>입력한 내용</button>
+            <button type="button" data-screen="clinic"><i>08</i>가까운 의원</button>
+          </div>
+
+          <div class="pj6-proto-device">
+            <iframe
+              id="pj6-proto-frame"
+              src="../Image/PJ6_images/prototype/index.html?bar=1#start"
+              title="TickAware 프로토타입"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="pj6-proto-note">
+            <span class="pj6-proto-label">사용 방법</span>
+            <p>
+              화면 안의 버튼을 직접 눌러 진행할 수 있습니다. 왼쪽 목록을
+              누르면 예시 값이 채워진 채로 그 화면으로 이동합니다.
+            </p>
+            <p class="is-muted">
+              사진 판단 결과와 히트맵, 의원 이름과 지도는 예시입니다. 분석
+              모델과 지도는 연결되어 있지 않습니다.
+            </p>
+          </div>
+
+        </figure>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         NEXT PROJECT
+         ===================================================== -->
+    <section class="next-project">
+      <div class="detail-container">
+
+        <p class="next-project-label">Back to the beginning</p>
+
+        <a class="next-project-link" href="./project1.html">
+          <div>
+            <h2>1,200명 학원의 종이 명단을 옮긴 운영 앱</h2>
+            <p class="next-project-sub">Project 01</p>
+          </div>
+          <span class="next-arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="detail-footer">
+    <div class="detail-container">
+      <span>© 2026 SON SUNGMIN</span>
+      <a href="../index.html#work">Back to all projects</a>
+    </div>
+  </footer>
+
+  <script src="../JS/project6.js"></script>
+  <script src="../JS/main.js"></script>
+</body>
+</html>

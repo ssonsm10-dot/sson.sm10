@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>TickAware cover</title>
+<style>
+/* 메인 페이지 Projects 카드 안에 들어가는 TickAware 커버. 카드 크기에 맞춰 스스로 줄어듭니다. */
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#191F28;letter-spacing:-.015em}
+h2,p{margin:0}
+.cover{position:relative;display:grid;grid-template-columns:39% 61%;width:100%;height:100%;background:#EEF3FD;overflow:hidden}
+.cover:after{content:"";position:absolute;right:-8%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;background:#E1EAFB}
+.copy{position:relative;z-index:1;align-self:center;padding:clamp(15px,3vw,44px);padding-right:0}
+.eyebrow{font-size:clamp(6px,.7vw,10px);font-weight:600;letter-spacing:.14em;color:#6B7684;margin-bottom:clamp(10px,1.4vw,20px)}
+.logo{display:block;height:clamp(18px,2.9vw,38px);width:auto;margin-bottom:clamp(10px,1.6vw,22px)}
+h2{font-size:clamp(15px,2.3vw,30px);line-height:1.45;font-weight:600;letter-spacing:-.03em;margin-bottom:clamp(8px,1.2vw,16px)}
+.desc{font-size:clamp(8px,1vw,13px);line-height:1.8;color:#4E5968;margin-bottom:clamp(10px,1.5vw,20px)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:clamp(6px,.65vw,9px);font-weight:500;padding:5px 9px;border-radius:999px;background:#fff;color:#1E5FD9}
+.devices{position:relative;z-index:1;width:100%;height:100%}
+.device{--s:var(--fit-scale,.3);box-sizing:content-box;position:absolute;width:calc(390px*var(--s));height:calc(844px*var(--s));border:4px solid #1B2330;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(30,60,120,.16)}
+.device iframe{display:block;width:390px;height:844px;border:0;transform:scale(var(--s));transform-origin:0 0;pointer-events:none}
+.d-main{left:32%;top:8%;transform:rotate(-4deg);z-index:2}
+.d-left{left:2%;top:16%;transform:rotate(-10deg)}
+.d-right{left:62%;top:15%;transform:rotate(8deg)}
+@media(max-width:1050px){.tags{display:none}}
+@media(max-width:600px){.eyebrow{display:none}.copy{padding:18px 0 18px 18px}.device{border-width:3px;border-radius:14px}}
+</style>
+<body>
+<figure class="cover" style="margin:0" aria-label="TickAware 사진 준비, 결과, 다녀온 날짜 화면">
+  <div class="copy">
+    <p class="eyebrow">TICKAWARE · UX/UI REDESIGN</p>
+    <img class="logo" src="../Image/PJ6_images/prototype/logo.png" width="864" height="153" alt="TickAware">
+    <h2>의뢰받은 프로토타입을,<br>다시 설계하다.</h2>
+    <p class="desc">진드기 가피 선별 앱의<br>플로우와 화면을 새로 잡았습니다.</p>
+    <div class="tags"><span>플로우 재설계</span><span>UI 리디자인</span><span>코드 프로토타입</span></div>
+  </div>
+  <div class="devices" aria-hidden="true">
+    <div class="device d-left"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#photo-guide" title="사진 준비 화면 미리보기" tabindex="-1"></iframe></div>
+    <div class="device d-main"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#result-high" title="결과 화면 미리보기" tabindex="-1"></iframe></div>
+    <div class="device d-right"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#date" title="다녀온 날짜 화면 미리보기" tabindex="-1"></iframe></div>
+  </div>
+</figure>
+<script>
+function fitCover(){document.body.style.setProperty('--fit-scale',Math.min(innerHeight*.76/844,innerWidth*.17/390))}
+fitCover();new ResizeObserver(fitCover).observe(document.body);
+</script>
+</body>
+</html>
