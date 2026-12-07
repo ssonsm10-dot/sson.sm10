@@ -333,3 +333,10 @@ ul, ol { padding: 0; list-style: none; }
   #screen-start .howto { margin-top: 20px; }
   #screen-start .howto li { padding: 6px 0; }
 }
+
+/* ---------- 사진 분석: 준비된 히트맵 사진이 있을 때 ---------- */
+.heat.real::after { display: none; }
+.heat .heat-img { position: absolute; inset: 0; }
+.heat.off .heat-img { display: none; }
+.heat-legend { display: flex; align-items: center; gap: 10px; margin-top: 12px; font: var(--t-cap); color: var(--ink-3); }
+.heat-legend i { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2B3FB5, #2FB7D9, #7BD86B, #F4D03F, #E8792B, #D9362B); }

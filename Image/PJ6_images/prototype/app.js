@@ -441,14 +441,17 @@
     var title = r.photo === 'poor' ? '사진이 선명하지 않아요' : r.type === 'unsure' ? '딱지 모양이 뚜렷하지 않아요' : r.similar ? '딱지 모양이 가피와 비슷해요' : '가피와는 달라 보여요';
     body.innerHTML = '<h1 class="title">' + title + '</h1>' +
       '<p class="desc">' + (r.similar ? '붉게 표시된 곳이 판단에 가장 크게 쓰인 부분이에요.' : '판단에 쓰인 부분을 표시하지 못했어요.') + '</p>' +
-      '<div class="heat' + (r.similar ? '' : ' off') + '" id="heat"><img src="' + state.photo.url + '" alt="찍은 사진"></div>' +
+      '<div class="heat' + (state.photo.heat ? ' real' : '') + (r.similar ? '' : ' off') + '" id="heat"><img src="' + state.photo.url + '" alt="찍은 사진">' +
+        (state.photo.heat ? '<img class="heat-img" src="' + state.photo.heat + '" alt="판단에 쓰인 부분을 색으로 표시한 사진">' : '') + '</div>' +
+      (r.similar && state.photo.heat ? '<div class="heat-legend" id="heat-legend"><span>판단에 덜 쓰임</span><i></i><span>많이 쓰임</span></div>' : '') +
       (r.similar ? '<button type="button" class="text-link heat-toggle" id="heat-toggle" aria-pressed="true">표시 끄기</button>' : '') +
-      '<p class="hint">예시 화면이에요. 분석 모델이 연결되면 실제 표시로 바뀌어요.</p>' +
+      '<p class="hint">' + (state.photo.heat ? '색은 딱지의 범위나 심각도를 뜻하지 않아요. ' : '') + '예시 화면이에요. 분석 모델이 연결되면 실제 표시로 바뀌어요.</p>' +
       '<div class="info"><strong>가피는 보통 이렇게 생겼어요</strong><ul><li>가운데에 검은 딱지가 있어요.</li><li>딱지 둘레가 붉게 둘러져 있어요.</li><li>대개 아프거나 가렵지 않아요.</li></ul></div>';
     var tg = $('heat-toggle');
     if (tg) tg.addEventListener('click', function () {
       var off = $('heat').classList.toggle('off');
       tg.textContent = off ? '표시 켜기' : '표시 끄기';
+      if ($('heat-legend')) $('heat-legend').hidden = off;
       tg.setAttribute('aria-pressed', String(!off));
     });
   };
@@ -499,20 +502,11 @@
   var SCREENS = [['start', '시작'], ['photo-guide', '1. 사진 준비'], ['photo-check', '1. 사진 확인'], ['region', '2. 다녀온 곳'], ['date', '3. 다녀온 날짜'],
     ['activity', '4. 야외 활동'], ['symptom', '5. 증상'], ['analyzing', '분석 중'], ['result', '결과'], ['detail-photo', '사진 분석'],
     ['detail-record', '입력한 내용'], ['clinic', '가까운 의원']];
-  function samplePhoto() {
-    var c = document.createElement('canvas'); c.width = 640; c.height = 480;
-    var x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 640, 480);
-    g.addColorStop(0, '#F3DDCB'); g.addColorStop(1, '#E6C3AB');
-    x.fillStyle = g; x.fillRect(0, 0, 640, 480);
-    var halo = x.createRadialGradient(320, 240, 10, 320, 240, 80);
-    halo.addColorStop(0, 'rgba(190,80,66,.75)'); halo.addColorStop(1, 'rgba(190,80,66,0)');
-    x.fillStyle = halo; x.fillRect(220, 140, 200, 200);
-    x.fillStyle = '#3A2824'; x.beginPath(); x.ellipse(320, 240, 26, 22, 0, 0, 7); x.fill();
-    return c.toDataURL('image/jpeg', .85);
-  }
+  // 예시 사진: 실제 가피 사진을 딱지가 가운데 오도록 자른 파일
+  function samplePhoto() { return 'sample-photo.jpg'; }
   function fillSample() { // 비어 있는 항목만 예시 값으로 채움
     var s = state;
-    if (!s.photo) s.photo = { url: samplePhoto(), quality: { ok: true, items: [{ t: '밝기가 적당해요' }, { t: '선명하게 찍혔어요' }] } };
+    if (!s.photo) s.photo = { url: samplePhoto(), heat: 'sample-heatmap.jpg', quality: { ok: true, items: [{ t: '밝기가 적당해요' }, { t: '선명하게 찍혔어요' }] } };
     if (!s.region) s.region = '경기 가평군';
     if (!s.dateStart) { s.dateStart = addDays(today(), -10); s.dateEnd = s.dateStart; }
     if (!s.activities.length) s.activities = ['등산', '풀밭 활동'];
