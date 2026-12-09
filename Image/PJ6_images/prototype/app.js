@@ -509,10 +509,13 @@
 
   // ---------- 8-3. 경과 보기 ----------
   /* 사진을 이틀 간격으로 4번 찍었다고 가정한 예시 화면입니다. 날짜, 확률, 설명은 모두 예시 값이고
-     마지막 값만 결과 화면의 확률과 맞춰 두었습니다. 사진도 같은 예시 사진을 흐리게 바꿔 쓴 것입니다.
+     마지막 값만 결과 화면의 확률과 맞춰 두었습니다. '가능성 높음'은 단계별 예시 사진 4장을 쓰고,
+     '가능성 낮음'은 같은 예시 사진을 옅게 바꿔 씁니다.
      TODO: 실제로는 저장된 사진 기록과 분석 모델 결과를 받아와야 합니다. */
   var PROGRESS = {
-    high: { values: [41.2, 58.7, 73.1, 87.34], notes: ['붉은 기가 조금 보여요', '가운데가 어두워졌어요', '가운데에 딱지가 생겼어요', '검은 딱지가 뚜렷해요'] },
+    high: { values: [41.2, 58.7, 73.1, 87.34], notes: ['붉은 기가 조금 보여요', '붉은 부위가 넓어졌어요', '가운데에 딱지가 생겼어요', '검은 딱지가 뚜렷해요'],
+      // 날짜순 예시 사진. null 자리에는 사진 확인 화면에 쓰는 예시 사진이 들어감
+      photos: ['progress-1.jpg', 'progress-2.jpg', null, 'progress-4.jpg'] },
     low: { values: [6.1, 8.4, 10.9, 12.66], notes: ['붉은 기가 조금 보여요', '크기는 그대로예요', '가운데가 조금 어두워졌어요', '딱지 모양이 뚜렷하지 않아요'] }
   };
   function progressChart(values, labels) {
@@ -545,7 +548,8 @@
     var list = '';
     for (var i = n - 1; i >= 0; i--) {
       var diff = i ? Math.round(d.values[i]) - Math.round(d.values[i - 1]) : null;
-      list += '<li><img class="s' + i + '" src="' + esc(url) + '" alt="">' +
+      var real = !!d.photos; // 단계별 사진이 있으면 그대로, 없으면 같은 사진을 옅게 바꿔 씀
+      list += '<li><img' + (real ? '' : ' class="s' + i + '"') + ' src="' + esc(real && d.photos[i] ? d.photos[i] : url) + '" alt="">' +
         '<span class="grow"><b>' + md(days[i]) + (i === n - 1 ? ' · 오늘' : '') + '</b><small>' + d.notes[i] + '</small></span>' +
         '<span class="num"><b>' + Math.round(d.values[i]) + '%</b><small>' + (diff === null ? '첫 사진' : '+' + diff + '%p') + '</small></span></li>';
     }
