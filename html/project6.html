@@ -722,6 +722,74 @@
 
         </div>
 
+        <!-- 006 -->
+        <div class="subsection">
+
+          <div class="subsection-head">
+            <span class="subsection-number">006</span>
+            <h3>경과 보기 화면 (추가)</h3>
+          </div>
+
+          <div class="pj6-ba is-stacked">
+            <figure class="pj6-after">
+              <span class="pj6-tag is-after">New</span>
+              <div class="pj6-phones">
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#progress" title="경과 보기 화면, 가능성 높음" tabindex="-1" loading="lazy"></iframe></div>
+                <div class="pj6-phone"><iframe src="../Image/PJ6_images/prototype/index.html?embed=1&amp;bar=1#progress-low" title="경과 보기 화면, 가능성 낮음" tabindex="-1" loading="lazy"></iframe></div>
+              </div>
+            </figure>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">넣은 것</th>
+                  <th scope="col">이유</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td>결과 아래에 '경과 보기' 추가</td>
+                  <td>
+                    기존 화면은 결과를 한 번 보면 끝났습니다. 딱지는
+                    며칠에 걸쳐 모양이 변하기 때문에, 사진을 다시 찍어
+                    이전 결과와 비교할 수 있는 화면을 더했습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>변화를 제목 한 문장으로</td>
+                  <td>
+                    "6일 동안 46%p 올랐어요"처럼 변화량을 먼저 문장으로
+                    보여줍니다. 그래프를 읽지 않아도 나빠지고 있는지 알 수
+                    있습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>그래프 세로축은 0~100%로 고정</td>
+                  <td>
+                    값에 맞춰 축을 늘리면 6%에서 13%로 오른 것도 급하게
+                    오른 것처럼 보입니다. 축을 고정해 낮은 확률은 낮게
+                    보이도록 했습니다.
+                  </td>
+                </tr>
+                <tr>
+                  <td>날짜별 사진 기록</td>
+                  <td>
+                    그래프의 점마다 어떤 사진이었는지 날짜, 상태 한 줄,
+                    확률과 함께 보여줍니다. 병원에서 그대로 보여주며
+                    설명할 수 있습니다.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="detail-caption">사진과 확률은 화면 구성을 보여주기 위한 예시 값입니다.</p>
+
+        </div>
+
       </div>
     </section>
 
@@ -795,7 +863,8 @@
             <button type="button" data-screen="symptom"><i>05</i>증상</button>
             <button type="button" data-screen="result-high"><i>06</i>결과</button>
             <button type="button" data-screen="detail-record"><i>07</i>입력한 내용</button>
-            <button type="button" data-screen="clinic"><i>08</i>가까운 의원</button>
+            <button type="button" data-screen="progress"><i>08</i>경과 보기</button>
+            <button type="button" data-screen="clinic"><i>09</i>가까운 의원</button>
           </div>
 
           <div class="pj6-proto-device">

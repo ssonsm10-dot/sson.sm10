@@ -27,7 +27,8 @@
     calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.500v4M15.5 3.500v4"/>',
     left: '<path d="M14.5 5.500L8 12l6.5 6.5"/>',
     right: '<path d="M9.5 5.500L16 12l-6.5 6.5"/>',
-    check: '<path d="M5 12.500l4.5 4.500L19 7.5"/>'
+    check: '<path d="M5 12.500l4.5 4.500L19 7.5"/>',
+    chart: '<path d="M4.5 19.5h15"/><path d="M5 14.5l4-4 3.5 3 6-7"/>'
   };
 
   // ---------- 상태 ----------
@@ -154,16 +155,20 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheets(); });
 
   // ---------- 1. 사진 ----------
-  function onPick(e) {
-    var f = e.target.files && e.target.files[0];
-    e.target.value = '';
-    if (!f) return;
-    if (state.photo && state.photo.blob) URL.revokeObjectURL(state.photo.url);
-    state.photo = { url: URL.createObjectURL(f), blob: true, quality: null };
+  function samplePhoto() {
+    return {
+      url: 'sample-photo.jpg',
+      heat: 'sample-heatmap.jpg',
+      quality: { ok: true, items: [{ t: '밝기가 적당해요' }, { t: '선명하게 찍혔어요' }] }
+    };
+  }
+  function openSamplePhoto(e) {
+    e.preventDefault();
+    state.photo = samplePhoto();
     go('photo-check');
   }
-  $('photo-camera').addEventListener('change', onPick);
-  $('photo-album').addEventListener('change', onPick);
+  $('photo-camera').addEventListener('click', openSamplePhoto);
+  $('photo-album').addEventListener('click', openSamplePhoto);
   $('photo-skip').addEventListener('click', function () { state.photo = null; advance('region'); });
 
   // 사진 품질 확인: 밝기, 선명도, 크기. 기준값은 임시이며 실제 사진으로 조정이 필요합니다.
@@ -398,13 +403,13 @@
     var badge = { high: '가능성 높음', low: '가능성 낮음', unsure: '판별 불가' }[r.type];
     var title, desc;
     if (r.type === 'high') {
-      title = '진드기에 물렸을<br>가능성이 높아요';
+      title = '진드기에 물렸을 가능성이 높아요';
       desc = '가까운 병원에서 진료를 받아보세요. 진드기에 물렸을 수 있다고 꼭 말해주세요.';
     } else if (r.type === 'low') {
-      title = '진드기에 물렸을<br>가능성은 낮아요';
+      title = '진드기에 물렸을 가능성은 낮아요';
       desc = r.watchUntil && r.watchUntil > t ? '그래도 ' + md(r.watchUntil) + '까지는 열이나 발진이 생기는지 지켜봐 주세요.' : '그래도 열이나 발진이 생기면 병원에 가주세요.';
     } else {
-      title = '지금 정보로는<br>판단하기 어려워요';
+      title = '지금 정보로는 판단하기 어려워요';
       desc = (r.photo === 'none' ? '사진이 없어 딱지 모양을 확인하지 못했어요.' : r.photo === 'poor' ? '사진이 흐리거나 어두워 딱지 모양을 확인하지 못했어요.' : '딱지 모양이 뚜렷하지 않아 판단하지 못했어요.') +
         (r.epiHigh || r.fever ? ' 증상이 있으니 병원에서 진료를 받아보는 게 좋아요.' : '');
     }
@@ -416,15 +421,34 @@
         (r.inWindow ? ' 증상이 나타나는 시기(1~3주)에 해당해요.' : ' 증상이 흔히 나타나는 시기(1~3주)는 아니에요.')]);
     why.push(['증상', s.symptoms.length ? '<b>' + s.symptoms.join(', ') + '</b>' + (s.onset ? ' (' + md(parseYmd(s.onset)) + '부터)' : '') : '지금은 증상이 없어요.']);
 
-    body.innerHTML = '<span class="badge ' + r.type + '">' + badge + '</span>' +
-      '<h1 class="title">' + title + '</h1><p class="desc">' + desc + '</p>' +
+    // UI 시연용 데이터. 판별 불가 화면에서는 확률 숨김.
+    var demoPercent = { high: 87.34, low: 12.66 }[r.type];
+    var probabilityHtml = Number.isFinite(demoPercent)
+      ? '<div class="result-probability">' + '<span>가피 확률 (예시)</span>' +
+        '<strong>' + demoPercent.toFixed(2) + '%</strong>' +
+        '</div>'
+      : '';
+
+    body.innerHTML =
+      // 확률 숫자가 없으면(판별 불가) 제목이 숫자 자리에 들어가 배지와 같은 줄에 놓임
+      '<div class="result-summary">' +
+        (probabilityHtml || '<h1 class="title">' + title.replace('정보로는 ', '정보로는<br>') + '</h1>') +
+        '<span class="badge ' + r.type + '">' + badge + '</span>' +
+      '</div>' +
+      // 확률 숫자가 있을 때는 숫자가 주인공이라, 아래 문장은 작게 줄이고 결과 색을 입힘
+      (probabilityHtml ? '<h1 class="title result-line ' + r.type + '">' + title + '</h1>' : '') +
+      // 사진 분석
+      '<div id="result-photo"></div>' +
+      '<p class="desc">' + desc + '</p>' +
       '<ul class="reasons">' + why.map(function (w) { return '<li><span>' + w[0] + '</span><span>' + w[1] + '</span></li>'; }).join('') + '</ul>' +
       '<p class="hint">사진 판단은 예시예요. 분석 모델이 연결되면 실제 결과로 바뀌어요.</p>' +
       (r.type === 'high' ? '<p class="alert">열이 심하거나 의식이 흐려지면 바로 119에 전화하거나 응급실로 가세요.</p>' : '') +
       '<h2 class="section">자세히 보기</h2><ul class="rows">' +
-      row('camera', '사진 분석', r.photo === 'none' ? '사진이 없어요' : '', 'data-go="detail-photo"', r.photo === 'none') +
       row('list', '입력한 내용', '', 'data-go="detail-record"') +
+      (Number.isFinite(demoPercent) ? row('chart', '경과 보기', '', 'data-go="progress"') : '') +
       (r.type === 'high' ? '' : row('pin', '가까운 의원 찾기', '', 'data-go="clinic"')) + '</ul>';
+
+    renderResultPhoto(s.photo, r);
 
     if (r.type === 'high') foot.innerHTML = '<button type="button" class="cta" data-go="clinic">가까운 의원 찾기</button><button type="button" class="text-link" id="result-home">처음으로 돌아가기</button>';
     else if (r.type === 'low') foot.innerHTML = '<button type="button" class="cta" id="result-home">처음으로 돌아가기</button>';
@@ -435,26 +459,36 @@
   };
 
   // ---------- 8-1. 사진 분석 ----------
-  hooks['detail-photo'] = function () {
-    var r = compute(), body = $('detail-photo-body');
-    if (!state.photo) { body.innerHTML = '<h1 class="title">사진이 없어요</h1><p class="desc">사진을 찍으면 딱지 모양을 살펴볼 수 있어요.</p>'; return; }
-    var title = r.photo === 'poor' ? '사진이 선명하지 않아요' : r.type === 'unsure' ? '딱지 모양이 뚜렷하지 않아요' : r.similar ? '딱지 모양이 가피와 비슷해요' : '가피와는 달라 보여요';
-    body.innerHTML = '<h1 class="title">' + title + '</h1>' +
-      '<p class="desc">' + (r.similar ? '붉게 표시된 곳이 판단에 가장 크게 쓰인 부분이에요.' : '판단에 쓰인 부분을 표시하지 못했어요.') + '</p>' +
-      '<div class="heat' + (state.photo.heat ? ' real' : '') + (r.similar ? '' : ' off') + '" id="heat"><img src="' + state.photo.url + '" alt="찍은 사진">' +
-        (state.photo.heat ? '<img class="heat-img" src="' + state.photo.heat + '" alt="판단에 쓰인 부분을 색으로 표시한 사진">' : '') + '</div>' +
-      (r.similar && state.photo.heat ? '<div class="heat-legend" id="heat-legend"><span>판단에 덜 쓰임</span><i></i><span>많이 쓰임</span></div>' : '') +
-      (r.similar ? '<button type="button" class="text-link heat-toggle" id="heat-toggle" aria-pressed="true">표시 끄기</button>' : '') +
-      '<p class="hint">' + (state.photo.heat ? '색은 딱지의 범위나 심각도를 뜻하지 않아요. ' : '') + '예시 화면이에요. 분석 모델이 연결되면 실제 표시로 바뀌어요.</p>' +
-      '<div class="info"><strong>가피는 보통 이렇게 생겼어요</strong><ul><li>가운데에 검은 딱지가 있어요.</li><li>딱지 둘레가 붉게 둘러져 있어요.</li><li>대개 아프거나 가렵지 않아요.</li></ul></div>';
-    var tg = $('heat-toggle');
-    if (tg) tg.addEventListener('click', function () {
-      var off = $('heat').classList.toggle('off');
-      tg.textContent = off ? '표시 켜기' : '표시 끄기';
-      if ($('heat-legend')) $('heat-legend').hidden = off;
-      tg.setAttribute('aria-pressed', String(!off));
-    });
-  };
+  function renderResultPhoto(photo, r) {
+    var body = $('result-photo');
+    if (!photo) return;
+
+    var showHeat = r.type === 'high' && r.similar && !!photo.heat;
+
+    body.innerHTML =
+      '<div class="heat ' + (showHeat ? 'real' : 'off') + '">' +
+        '<img src="' + esc(photo.url) + '" alt="선택한 사진">' +
+        (showHeat
+          ? '<img class="heat-img" src="' + esc(photo.heat) + '" alt="예시 분석 강조 영역">'
+          : '') +
+      '</div>' +
+      (showHeat
+        ? '<button type="button" class="text-link heat-toggle" aria-pressed="true">' +
+            '표시 끄기' +
+          '</button>'
+        : '');
+
+    if (showHeat) {
+      var heat = body.querySelector('.heat');
+      var toggle = body.querySelector('.heat-toggle');
+
+      toggle.addEventListener('click', function () {
+        var off = heat.classList.toggle('off');
+        toggle.textContent = off ? '표시 켜기' : '표시 끄기';
+        toggle.setAttribute('aria-pressed', String(!off));
+      });
+    }
+  }
 
   // ---------- 8-2. 입력한 내용 ----------
   hooks['detail-record'] = function () {
@@ -473,7 +507,58 @@
     }).join('');
   };
 
-  // ---------- 8-3. 가까운 의원 ----------
+  // ---------- 8-3. 경과 보기 ----------
+  /* 사진을 이틀 간격으로 4번 찍었다고 가정한 예시 화면입니다. 날짜, 확률, 설명은 모두 예시 값이고
+     마지막 값만 결과 화면의 확률과 맞춰 두었습니다. 사진도 같은 예시 사진을 흐리게 바꿔 쓴 것입니다.
+     TODO: 실제로는 저장된 사진 기록과 분석 모델 결과를 받아와야 합니다. */
+  var PROGRESS = {
+    high: { values: [41.2, 58.7, 73.1, 87.34], notes: ['붉은 기가 조금 보여요', '가운데가 어두워졌어요', '가운데에 딱지가 생겼어요', '검은 딱지가 뚜렷해요'] },
+    low: { values: [6.1, 8.4, 10.9, 12.66], notes: ['붉은 기가 조금 보여요', '크기는 그대로예요', '가운데가 조금 어두워졌어요', '딱지 모양이 뚜렷하지 않아요'] }
+  };
+  function progressChart(values, labels) {
+    var W = 318, H = 190, L = 34, R = 2, T = 34, B = 30, n = values.length;
+    var x = function (i) { return L + 20 + (W - L - R - 44) * i / (n - 1); };
+    var y = function (v) { return T + (H - T - B) * (1 - v / 100); };
+    var pts = values.map(function (v, i) { return x(i).toFixed(1) + ' ' + y(v).toFixed(1); });
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="가피 확률 변화: ' +
+      values.map(function (v, i) { return labels[i] + ' ' + Math.round(v) + '%'; }).join(', ') + '">';
+    [0, 50, 100].forEach(function (g) {
+      svg += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/>' +
+        '<text class="axis" x="' + (L - 8) + '" y="' + (y(g) + 3.5) + '" text-anchor="end">' + g + '%</text>';
+    });
+    svg += '<path class="area" d="M' + pts.join(' L') + ' L' + x(n - 1).toFixed(1) + ' ' + y(0) + ' L' + x(0).toFixed(1) + ' ' + y(0) + ' Z"/>' +
+      '<path class="line" d="M' + pts.join(' L') + '"/>';
+    values.forEach(function (v, i) {
+      var last = i === n - 1;
+      svg += '<circle class="dot' + (last ? ' now' : '') + '" cx="' + x(i).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="' + (last ? 6 : 4.5) + '"/>' +
+        '<text class="val' + (last ? ' now' : '') + '" x="' + x(i).toFixed(1) + '" y="' + (y(v) - 13).toFixed(1) + '" text-anchor="middle">' + Math.round(v) + '%</text>' +
+        '<text class="day' + (last ? ' now' : '') + '" x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + labels[i] + '</text>';
+    });
+    return svg + '</svg>';
+  }
+  hooks.progress = function () {
+    var r = compute(), d = PROGRESS[r.type] || PROGRESS.high, t = today(), n = d.values.length;
+    var days = d.values.map(function (v, i) { return addDays(t, -2 * (n - 1 - i)); });
+    var labels = days.map(function (day, i) { return i === n - 1 ? '오늘' : (day.getMonth() + 1) + '.' + day.getDate(); });
+    var rise = Math.round(d.values[n - 1] - d.values[0]);
+    var url = state.photo ? state.photo.url : samplePhoto().url;
+    var list = '';
+    for (var i = n - 1; i >= 0; i--) {
+      var diff = i ? Math.round(d.values[i]) - Math.round(d.values[i - 1]) : null;
+      list += '<li><img class="s' + i + '" src="' + esc(url) + '" alt="">' +
+        '<span class="grow"><b>' + md(days[i]) + (i === n - 1 ? ' · 오늘' : '') + '</b><small>' + d.notes[i] + '</small></span>' +
+        '<span class="num"><b>' + Math.round(d.values[i]) + '%</b><small>' + (diff === null ? '첫 사진' : '+' + diff + '%p') + '</small></span></li>';
+    }
+    $('progress-body').innerHTML =
+      '<h1 class="title">가피 확률이 ' + (2 * (n - 1)) + '일 동안<br>' + rise + '%p 올랐어요</h1>' +
+      '<p class="desc">' + (r.type === 'low' ? '조금씩 오르고 있지만 아직 낮은 편이에요.' : '사진을 찍을 때마다 딱지가 가피와 더 비슷해지고 있어요.') + '</p>' +
+      '<div class="trend"><p>가피 확률 (예시)</p>' + progressChart(d.values, labels) + '</div>' +
+      '<h2 class="section">사진 기록 ' + n + '장</h2><ul class="shots">' + list + '</ul>' +
+      '<p class="hint">사진과 확률은 예시예요. 분석 모델이 연결되면 실제 기록으로 바뀌어요.</p>';
+  };
+  $('progress-add').addEventListener('click', function () { state.after = 'analyze'; state.forced = null; go('photo-guide'); });
+
+  // ---------- 8-4. 가까운 의원 ----------
   // TODO: 실제 위치 권한 요청과 지도·의원 검색 API 연결
   var located = false;
   function renderClinic() {
@@ -500,13 +585,11 @@
 
   // ---------- 확인용 패널 (실제 앱에는 없음) ----------
   var SCREENS = [['start', '시작'], ['photo-guide', '1. 사진 준비'], ['photo-check', '1. 사진 확인'], ['region', '2. 다녀온 곳'], ['date', '3. 다녀온 날짜'],
-    ['activity', '4. 야외 활동'], ['symptom', '5. 증상'], ['analyzing', '분석 중'], ['result', '결과'], ['detail-photo', '사진 분석'],
-    ['detail-record', '입력한 내용'], ['clinic', '가까운 의원']];
-  // 예시 사진: 실제 가피 사진을 딱지가 가운데 오도록 자른 파일
-  function samplePhoto() { return 'sample-photo.jpg'; }
+    ['activity', '4. 야외 활동'], ['symptom', '5. 증상'], ['analyzing', '분석 중'], ['result', '결과'],
+    ['detail-record', '입력한 내용'], ['progress', '경과 보기'], ['clinic', '가까운 의원']];
   function fillSample() { // 비어 있는 항목만 예시 값으로 채움
     var s = state;
-    if (!s.photo) s.photo = { url: samplePhoto(), heat: 'sample-heatmap.jpg', quality: { ok: true, items: [{ t: '밝기가 적당해요' }, { t: '선명하게 찍혔어요' }] } };
+    if (!s.photo) s.photo = samplePhoto();
     if (!s.region) s.region = '경기 가평군';
     if (!s.dateStart) { s.dateStart = addDays(today(), -10); s.dateEnd = s.dateStart; }
     if (!s.activities.length) s.activities = ['등산', '풀밭 활동'];
@@ -538,6 +621,8 @@
   function openFromHash() {
     var h = location.hash.slice(1), b;
     if (!h) return;
+    if (h === 'detail-photo') h = 'result';
+    if (h === 'progress-low') { document.querySelector('#demo-results button[data-type="low"]').click(); go('progress'); return; }
     if (h === 'info') { closeSheets(); state.after = null; stack = ['start']; show('start'); openSheet('info-sheet'); return; }
     if (h.indexOf('result-') === 0) { b = document.querySelector('#demo-results button[data-type="' + h.slice(7) + '"]'); if (b) b.click(); return; }
     if (h === 'clinic-sheet') {
