@@ -3848,3 +3848,28 @@
     padding: 24px 22px;
   }
 }
+
+
+/* =========================================================
+   PROJECT 04 — MAIN IMAGE SIZE
+   대표 이미지를 본문 폭의 76%로 줄이고 가운데에 둔다.
+   좁은 화면에서는 본문 폭을 그대로 쓴다.
+   ========================================================= */
+
+.pj4-main-figure {
+  width: 76%;
+  margin: 0 auto;
+}
+
+.pj4-main-figure .detail-main-image--natural {
+  width: 100%;
+  margin-left: 0;
+}
+
+@media (max-width: 760px) {
+
+  .pj4-main-figure {
+    width: 100%;
+  }
+
+}

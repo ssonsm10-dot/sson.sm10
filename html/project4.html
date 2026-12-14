@@ -12,6 +12,7 @@
 
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/project.css" />
+  <link rel="stylesheet" href="../css/project4.css" />
 </head>
 
 <body class="project-page">
@@ -765,9 +766,8 @@
         </div>
 
         <p class="detail-note">
-          아래 화면은 공개된 쿠팡 서비스를 분석해 재구성한 제안
-          시안입니다. 실제 서비스에 적용된 화면이 아니며, '로켓선물'은 이
-          프로젝트에서 정의한 가상의 기능명입니다.
+          아래 화면은 쿠팡의 실제 기능인 '로켓선물'을 분석해 다시 설계한
+          제안 시안입니다. 실제 서비스에 적용된 화면은 아닙니다.
         </p>
 
         <p>
@@ -777,37 +777,36 @@
         </p>
 
         <p>
-          화면 디자인은 리서치 결과를 바탕으로 제가 직접 작업했습니다.
+          화면 디자인은 리서치 결과를 바탕으로 작업했습니다.
         </p>
 
-        <figure class="main-compare-figure">
-
-  <div class="main-compare-gallery">
-
-    <!-- LEFT : AS-IS -->
-    <div class="main-compare-item">
-      <img
-        src="../Image/PJ4_images/asis_main.png"
-        alt="기존 메인 화면"
-      />
-    </div>
-
-    <!-- RIGHT : TO-BE -->
-    <div class="main-compare-item">
-      <img
-        src="../Image/PJ4_images/tobe_main.png"
-        alt="개선된 메인 화면"
-      />
-    </div>
-
-  </div>
-
-  <figcaption class="detail-caption">
-    기존 메인 화면 · 선물 진입 경로를 강화한 개선안 시안
-  </figcaption>
-
-</figure>
-
+        <!-- 메인 진입 -->
+          <div class="pj4-stage">
+            <div class="pj4-screens">
+              <figure class="pj4-screen">
+                <span class="pj4-tag is-after">After · 메인 화면</span>
+                <div class="pj4-shot has-mark">
+                  <img src="../Image/PJ4_images/asis_main.png" alt="선물하기 버튼을 크게 키운 개선안 메인 화면" loading="lazy" />
+                  <span class="pj4-mark" aria-hidden="true"><i>크게 키운 선물하기 버튼</i></span>
+                </div>
+                <figcaption class="pj4-screen-cap">메인 화면 · 로켓선물 진입점 확대</figcaption>
+              </figure>
+              <figure class="pj4-screen">
+                <span class="pj4-tag is-after">After · 첫 진입 안내</span>
+                <div class="pj4-shot"><img src="../Image/PJ4_images/tobe_main_thin.png" alt="선물 진입 경로를 강화한 개선안 메인 화면" loading="lazy" /></div>
+                <figcaption class="pj4-screen-cap">최초 진입 시 노출되는 온보딩 안내</figcaption>
+              </figure>
+            </div>
+            <div class="pj4-notes">
+              <p class="pj4-notes-title">메인에서 선물로 들어가는 길을 먼저 열었습니다</p>
+              <span class="pj4-label">DESIGN DECISION</span>
+              <ol class="pj4-decisions">
+                <li><b>선물하기 버튼을 크게 키움</b><span>작아서 눈에 띄지 않던 선물하기 버튼을 다른 아이콘보다 크게 키워, 메인에서 먼저 보이게 했습니다.</span></li>
+                <li><b>처음 들어올 때 달라진 점을 두 가지로 안내</b><span>'받는 사람에 딱 맞는 선물'과 '선물 포장'을 순서대로 보여 주어 무엇이 바뀌었는지 먼저 알립니다.</span></li>
+                <li><b>건너뛸 수 있는 안내</b><span>'선물하러 가기'와 '다음에 하기'를 함께 두어, 선물이 목적이 아닌 사용자를 붙잡지 않습니다.</span></li>
+              </ol>
+            </div>
+          </div>
 
         <!-- 001 -->
         <div class="subsection">
@@ -823,33 +822,35 @@
             수 있도록 탐색 구조를 재설계했습니다.
           </p>
 
-          <figure class="gift-filter-figure">
+          <div class="pj4-stage">
+            <div class="pj4-screens">
+              <figure class="pj4-screen">
+                <span class="pj4-tag is-after">After · 상황별 탐색</span>
+                <div class="pj4-shot"><img src="../Image/PJ4_images/moment_category.png" alt="명절, 생일, 기념일 등 상황을 기준으로 선물을 탐색하는 화면" loading="lazy" /></div>
+                <figcaption class="pj4-screen-cap">선물 상황 기반 카테고리 진입</figcaption>
+              </figure>
+              <figure class="pj4-screen">
+                <span class="pj4-tag is-after">After · 조건 필터</span>
+                <div class="pj4-shot"><img src="../Image/PJ4_images/condition_filter.png" alt="가격, 성별, 나이대, 취향 조건으로 선물을 좁히는 화면" loading="lazy" /></div>
+                <figcaption class="pj4-screen-cap">수신자 조건 기반 필터링</figcaption>
+              </figure>
+            </div>
+            <div class="pj4-notes">
+              <div class="pj4-evidence">
+                <span class="pj4-label">관찰 근거</span>
+                <p class="pj4-evidence-stat"><b>H2 개인화·추천 미비 · 5명 중 4명</b><br />2분 안에 확신하는 후보를 고르지 못했습니다.</p>
+                <p class="pj4-evidence-quote">"추천이 내 상황을 모르는 느낌. 검색이 더 빨라요." <span>— P2</span></p>
+              </div>
+              <span class="pj4-label">DESIGN DECISION</span>
+              <ol class="pj4-decisions">
+                <li><b>상황에서 출발</b><span>명절·생일·기념일·집들이처럼 선물하는 순간을 먼저 고르고 들어갑니다.</span></li>
+                <li><b>받는 사람 조건을 먼저 선택</b><span>가격·성별·나이대·취향을 한 화면에서 고릅니다.</span></li>
+                <li><b>조건을 함께 적용</b><span>고른 조건은 결과 화면 위쪽에 칩으로 남고, 하나씩 해제할 수 있습니다.</span></li>
+                <li><b>조건에 맞는 결과임을 안내</b><span>결과가 내가 고른 조건에서 나온 것임을 문구로 알려 줍니다.</span></li>
+              </ol>
+            </div>
+          </div>
 
-  <div class="gift-filter-gallery">
-
-    <!-- LEFT : MOMENT CATEGORY -->
-    <div class="gift-filter-item">
-      <img
-        src="../Image/PJ4_images/moment_category.png"
-        alt="명절, 생일, 기념일 등 상황을 기준으로 선물을 탐색하는 화면"
-      />
-    </div>
-
-    <!-- RIGHT : CONDITION FILTER -->
-    <div class="gift-filter-item">
-      <img
-        src="../Image/PJ4_images/condition_filter.png"
-        alt="가격, 성별, 나이대, 취향 조건으로 선물을 좁히는 화면"
-      />
-    </div>
-
-  </div>
-
-  <figcaption class="detail-caption">
-    명절·생일·기념일 등 상황을 기준으로 진입하는 화면 · 가격·성별·나이대·취향 조건으로 좁히는 화면
-  </figcaption>
-
-</figure>
           <p class="detail-quote">
             상품을 많이 보는 것보다, 조건에 맞는 선물을 빠르게 고르는
             경험에 집중했습니다.
@@ -872,20 +873,114 @@
             구성했습니다.
           </p>
 
-          <figure class="message-gift-figure">
+          <div class="pj4-stage">
+            <div class="pj4-screens">
+              <figure class="pj4-screen">
+                <div class="pj4-shot"><img src="../Image/PJ4_images/message_card_gift_box.png" alt="메시지 카드를 작성하고 선물 상자를 선택하는 결제 단계" loading="lazy" /></div>
+                <figcaption class="pj4-screen-cap">결제 단계의 메시지 카드와 선물 상자</figcaption>
+              </figure>
+            </div>
+            <div class="pj4-notes">
+              <p class="pj4-notes-title">결제 단계를 '선물 준비' 단계로 바꿨습니다</p>
+              <div class="pj4-evidence">
+                <span class="pj4-label">관찰 근거</span>
+                <p class="pj4-evidence-stat"><b>H1 몰입감 부족 · 5명 중 3명</b><br />포장 위치를 찾는 데 40~60초가 걸렸습니다.</p>
+                <p class="pj4-evidence-quote">"전체가 일반 주문 같아요. 포장은 어디서 하는지 찾게 돼요." <span>— P1, P4</span></p>
+              </div>
+              <span class="pj4-label">DESIGN DECISION</span>
+              <ol class="pj4-decisions">
+                <li><b>메시지 카드를 결제 단계에 배치</b><span>최대 200자까지 쓸 수 있고, 찾으러 가지 않아도 되는 자리에 두었습니다.</span></li>
+                <li><b>포장을 눈에 보이게 선택</b><span>테마별 선물 상자를 고르는 단계로 만들어 포장 옵션이 바로 보입니다.</span></li>
+              </ol>
+            </div>
+          </div>
 
-  <div class="detail-main-image detail-main-image--natural">
-    <img
-      src="../Image/PJ4_images/message_card_gift_box.png"
-      alt="메시지 카드를 작성하고 선물 상자를 선택하는 결제 단계"
-    />
-  </div>
+          <div class="pj4-stage">
+            <div class="pj4-screens">
+              <figure class="pj4-screen is-demo">
+                <div class="pj4-shot">
+              <div class="gift-demo" data-gift-demo>
 
-  <figcaption class="detail-caption">
-    메시지 카드를 작성하고 선물 상자를 선택하는 결제 단계
-  </figcaption>
+                <!-- 스크립트가 없거나 지원하지 않는 브라우저에서는 이 이미지가 보인다 -->
+                <img
+                  class="gd-fallback"
+                  src="../Image/PJ4_images/gift_delivered.png"
+                  alt="선물과 메시지가 전달된 완료 화면"
+                />
 
-</figure> 
+                <div class="gd-screen" data-state="open" role="group" aria-label="선물 전달 화면. 직접 눌러 볼 수 있습니다">
+
+                  <div class="gd-content">
+                    <p class="gd-title">선물과 메시지가 전송됩니다</p>
+                    <p class="gd-sub">받는 분이 선물 수락시 배송이 시작됩니다</p>
+
+                    <div class="gd-thumb"><img src="../Image/PJ4_images/gift_product.png" alt="" /></div>
+                    <p class="gd-pname">랩온랩 편안한 34종 발효 곡물 효소 포스트바이오틱스 유산균, 90g, 4개</p>
+                    <div class="gd-wow"><img src="../Image/PJ4_images/gift_wow.png" alt="로켓와우" /></div>
+
+                    <dl class="gd-row gd-row-1"><dt>받는 분</dt><dd>홍길* / 카카오톡</dd></dl>
+                    <dl class="gd-row gd-row-2"><dt>메시지 카드</dt><dd>포함</dd></dl>
+                    <dl class="gd-row gd-row-3 is-amount"><dt>총 상품가격</dt><dd>37,260원</dd></dl>
+                    <dl class="gd-row gd-row-4 is-amount"><dt>배송비</dt><dd>0원</dd></dl>
+                    <dl class="gd-row gd-row-total"><dt>총 결제금액</dt><dd>37,260원</dd></dl>
+
+                    <ul class="gd-notes">
+                      <li>*'마이쿠팡&gt;주문상세'에서 메시지를 재전송 할 수 있습니다.</li>
+                      <li>*받는 분이 선물 교환 및 반품 신청을 할 수 있습니다.</li>
+                      <li>*로켓 선물하기 캐시 적립은 결제 완료 9일 후 적립됩니다.</li>
+                    </ul>
+                  </div>
+
+                  <p class="gd-hint gd-hint--open">내용 확인 후,<br />상자 뚜껑을 클릭하세요!</p>
+                  <p class="gd-hint gd-hint--closed">포장이 끝났어요.<br />버튼을 눌러 선물을 전달하세요!</p>
+                  <div class="gd-hint gd-hint--sent">
+                    <strong>선물을 보냈어요</strong>
+                    <span>받는 분이 수락하면 배송이 시작됩니다</span>
+                    <button type="button" class="gd-replay">다시 보기</button>
+                  </div>
+
+                  <div class="gd-gift">
+                    <div class="gd-parcel">
+                      <div class="gd-box"><img src="../Image/PJ4_images/gift_box.webp" alt="" /></div>
+                      <div class="gd-drop gd-drop--product" aria-hidden="true"><img src="../Image/PJ4_images/gift_product.png" alt="" /></div>
+                      <div class="gd-drop gd-drop--card" aria-hidden="true"></div>
+                      <button type="button" class="gd-lid" aria-label="상자 뚜껑 덮기">
+                        <img src="../Image/PJ4_images/gift_lid.webp" alt="" />
+                        <span class="gd-tap" aria-hidden="true"></span><span class="gd-tap" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="gd-send">선물 전달하기</button>
+                    </div>
+                    <div class="gd-confetti" aria-hidden="true"><i style="--x:-250;--y:-330;--r:-200deg;--c:#e23b2e"></i><i style="--x:-160;--y:-430;--r:160deg;--c:#f4c95d"></i><i style="--x:-70;--y:-500;--r:-120deg;--c:#196cff"></i><i style="--x:40;--y:-520;--r:220deg;--c:#e23b2e"></i><i style="--x:140;--y:-450;--r:-180deg;--c:#f4c95d"></i><i style="--x:250;--y:-340;--r:140deg;--c:#196cff"></i><i style="--x:-300;--y:-190;--r:90deg;--c:#f4c95d"></i><i style="--x:310;--y:-200;--r:-90deg;--c:#e23b2e"></i><i style="--x:-120;--y:-300;--r:260deg;--c:#ffffff"></i><i style="--x:110;--y:-310;--r:-240deg;--c:#ffffff"></i></div>
+                  </div>
+
+                  <p class="gd-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+                </div>
+
+              </div>
+                </div>
+                <figcaption class="pj4-screen-cap is-try">직접 눌러 볼 수 있습니다. 상자 뚜껑을 눌러 보세요.</figcaption>
+              </figure>
+            </div>
+            <div class="pj4-notes">
+              <p class="pj4-notes-title">보내는 순간을 하나의 경험으로 만들었습니다</p>
+              <div class="pj4-evidence">
+                <span class="pj4-label">관찰 근거</span>
+                <p class="pj4-evidence-stat"><b>H3 시각·감성 요소 부족 · 5명 중 4명</b><br />'선물스러움'을 7점 중 3점 이하로 평가했습니다.</p>
+                <p class="pj4-evidence-quote">"축하 느낌이 없어요. 그냥 장바구니 흐름 같아요." <span>— P4</span></p>
+              </div>
+              <span class="pj4-label">DESIGN DECISION</span>
+              <ol class="pj4-decisions">
+                <li><b>보내기 전 내용을 한 번 더 확인</b><span>상품, 받는 분, 메시지 카드, 결제 금액을 마지막으로 보여 줍니다.</span></li>
+                <li><b>상자 뚜껑을 눌러야 전달</b><span>보내는 사람이 직접 포장을 마무리하게 해 '내가 보낸다'는 순간을 만듭니다.</span></li>
+                <li><b>마지막 화면의 분위기 전환</b><span>따뜻한 배경과 선물 상자로 일반 결제 완료 화면과 구분했습니다.</span></li>
+              </ol>
+              <p class="pj4-caveat">
+                <b>고려한 점</b> · 누르는 횟수가 한 번 늘어 완료율에 영향을 줄 수
+                있습니다. 이 연출이 완료율을 떨어뜨리지 않는지는 따로 검증해야 할
+                가설로 남겼습니다.
+              </p>
+            </div>
+          </div>
 
           <p class="detail-quote">
             일반 구매 흐름과 동일하게 느껴지지 않도록, 상대에게 선물을
@@ -909,33 +1004,28 @@
             개선안에 담았습니다.
           </p>
 
-          <figure class="delivery-compare-figure">
-
-  <div class="delivery-compare-gallery">
-
-    <!-- LEFT : DELIVERY CHECK -->
-    <div class="delivery-compare-item">
-      <img
-        src="../Image/PJ4_images/delivery_check.png"
-        alt="보내기 전 배송 정보를 다시 확인하는 화면"
-      />
-    </div>
-
-    <!-- RIGHT : GIFT DELIVERED -->
-    <div class="delivery-compare-item">
-      <img
-        src="../Image/PJ4_images/gift_delivered.png"
-        alt="선물과 메시지가 전달된 완료 화면"
-      />
-    </div>
-
-  </div>
-
-  <figcaption class="detail-caption">
-    보내기 전 배송 정보를 다시 확인하는 화면 · 선물과 메시지가 전달된 화면
-  </figcaption>
-
-</figure>
+          <div class="pj4-stage">
+            <div class="pj4-screens">
+              <figure class="pj4-screen is-wide">
+                <div class="pj4-shot is-cutout"><img src="../Image/PJ4_images/delivery_address_change.webp" alt="보낸 선물 목록에서 배송지 변경 패널을 연 화면" loading="lazy" /></div>
+                <figcaption class="pj4-screen-cap">보낸 선물 목록에서 바로 여는 배송지 변경</figcaption>
+              </figure>
+            </div>
+            <div class="pj4-notes">
+              <p class="pj4-notes-title">보낸 선물을 따로 모아, 같은 화면에서 배송지를 고칩니다</p>
+              <div class="pj4-evidence">
+                <span class="pj4-label">관찰 근거</span>
+                <p class="pj4-evidence-stat"><b>H5 배송지 수정 부담 · 5명 중 4명</b><br />수정 경로를 찾는 데 95~120초가 걸렸습니다.</p>
+                <p class="pj4-evidence-quote">"어디서 수정해야 하는지 몰라서 고객센터부터 떠올렸어요." <span>— P2</span></p>
+              </div>
+              <span class="pj4-label">DESIGN DECISION</span>
+              <ol class="pj4-decisions">
+                <li><b>선물 내역을 주문 내역과 분리</b><span>내가 보낸 선물을 따로 모으고, 배송 상태를 함께 표시합니다.</span></li>
+                <li><b>목록에서 바로 배송지 변경</b><span>선물 카드의 버튼을 누르면 배송지 변경 패널이 같은 화면에서 열립니다.</span></li>
+                <li><b>수정할 수 있는 시점을 함께 안내</b><span>배송 시작 전(운송장 출력 전)까지 수정·취소할 수 있음을 패널 안에서 알립니다.</span></li>
+              </ol>
+            </div>
+          </div>
 
           <p class="detail-quote">
             배송 오류가 발생한 뒤 해결하는 것보다, 보내기 전에 확인하고
@@ -1142,5 +1232,6 @@
   </footer>
 
   <script src="../JS/main.js"></script>
+  <script src="../JS/project4.js"></script>
 </body>
 </html>

@@ -1,0 +1,930 @@
+/* =========================================================
+   PROJECT 04 — 선물 전달 인터랙션 (직접 눌러 보는 화면)
+   기준 시안은 가로 786px. --u 는 시안의 1px에 해당하는 길이다.
+   상태: data-state = open(뚜껑이 떠 있음) / closed(포장 완료) / sent(전달 완료)
+   ========================================================= */
+
+/* 화면을 하나만 둘 때: 한 칸으로 두고 너무 커지지 않게 폭을 제한한다 */
+.delivery-compare-gallery.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 360px;
+}
+
+.gift-demo {
+  position: relative;
+}
+
+/* 지원하지 않는 환경(스크립트 없음, 구형 브라우저)에서는 기존 이미지만 보인다 */
+.gift-demo .gd-screen {
+  display: none;
+}
+
+.gift-demo.is-ready .gd-fallback {
+  display: none;
+}
+
+.gift-demo.is-ready .gd-screen {
+  display: block;
+}
+
+.gd-screen {
+  --u: calc(100cqw / 786);
+  --gd-ease: cubic-bezier(0.22, 0.8, 0.26, 1);
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 786 / 1502;
+  overflow: hidden;
+  container-type: inline-size;
+
+  background: #faefdd;
+  color: #000;
+  font-family: inherit;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.gd-screen * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 주문 내용 ---------- */
+
+.gd-content {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(var(--u) * 177));
+  transition: transform 0.6s var(--gd-ease);
+}
+
+[data-state="closed"] .gd-content,
+[data-state="sent"] .gd-content {
+  transform: translateY(0);
+}
+
+.gd-content > * {
+  position: absolute;
+}
+
+.gd-title {
+  left: calc(var(--u) * 62);
+  top: calc(var(--u) * 240);
+  color: #6c4f44;
+  font-size: calc(var(--u) * 40);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gd-sub {
+  left: calc(var(--u) * 92);
+  top: calc(var(--u) * 300);
+  color: #6c4f44;
+  font-size: calc(var(--u) * 27);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gd-thumb {
+  left: calc(var(--u) * 76);
+  top: calc(var(--u) * 405);
+  width: calc(var(--u) * 150);
+  height: calc(var(--u) * 150);
+}
+
+.gd-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gd-pname {
+  left: calc(var(--u) * 253);
+  top: calc(var(--u) * 420);
+  width: calc(var(--u) * 492);
+  font-size: calc(var(--u) * 22.5);
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+}
+
+.gd-wow {
+  left: calc(var(--u) * 249);
+  top: calc(var(--u) * 486);
+  width: calc(var(--u) * 124);
+}
+
+.gd-row {
+  left: calc(var(--u) * 92);
+  right: calc(var(--u) * 94);
+  display: flex;
+  align-items: baseline;
+  font-size: calc(var(--u) * 30);
+  white-space: nowrap;
+}
+
+.gd-row dt {
+  color: #737373;
+}
+
+.gd-row dd {
+  margin-left: calc(var(--u) * 54);
+}
+
+.gd-row.is-amount dd {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.gd-row-1 { top: calc(var(--u) * 604); }
+.gd-row-2 { top: calc(var(--u) * 676); }
+.gd-row-3 { top: calc(var(--u) * 749); }
+.gd-row-4 { top: calc(var(--u) * 822); }
+
+.gd-row-2 dd {
+  margin-left: calc(var(--u) * 28);
+}
+
+.gd-row-total {
+  top: calc(var(--u) * 918);
+  font-size: calc(var(--u) * 33);
+  font-weight: 800;
+}
+
+.gd-row-total dt {
+  color: #000;
+}
+
+.gd-row-total dd {
+  margin-left: auto;
+  color: #b31010;
+}
+
+.gd-notes {
+  left: calc(var(--u) * 92);
+  top: calc(var(--u) * 984);
+  color: #737373;
+  font-size: calc(var(--u) * 21);
+  line-height: 1.52;
+  list-style: none;
+  white-space: nowrap;
+}
+
+/* ---------- 안내 문구 (상태마다 하나씩) ---------- */
+
+.gd-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--u) * 1178);
+  font-size: calc(var(--u) * 40);
+  line-height: 1.52;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 14));
+  transition: opacity 0.35s ease, transform 0.5s var(--gd-ease);
+  pointer-events: none;
+}
+
+[data-state="open"] .gd-hint--open {
+  top: calc(var(--u) * 1355);
+  opacity: 1;
+  transform: none;
+}
+
+[data-state="closed"] .gd-hint--closed {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1.9s;
+}
+
+[data-state="sent"] .gd-hint--sent {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.75s;
+  pointer-events: auto;
+}
+
+.gd-hint--sent strong {
+  display: block;
+  color: inherit;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.gd-hint--sent span {
+  display: block;
+  color: #6c4f44;
+  font-size: calc(var(--u) * 27);
+}
+
+.gd-replay {
+  margin-top: calc(var(--u) * 26);
+  padding: calc(var(--u) * 16) calc(var(--u) * 34);
+  border: 1px solid rgba(108, 79, 68, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #6c4f44;
+  font: inherit;
+  font-size: calc(var(--u) * 26);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gd-replay:hover {
+  background: rgba(108, 79, 68, 0.08);
+}
+
+/* ---------- 선물 상자 ---------- */
+
+.gd-gift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gd-box {
+  position: absolute;
+  left: calc(var(--u) * 183);
+  top: calc(var(--u) * 619);
+  width: calc(var(--u) * 420);
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 46)) scale(0.94);
+  transform-origin: 50% 100%;
+  transition: opacity 0.4s ease, transform 0.55s var(--gd-ease);
+}
+
+[data-state="closed"] .gd-box,
+[data-state="sent"] .gd-box {
+  opacity: 1;
+  transform: none;
+}
+
+/* 상자에 담기는 상품과 메시지 카드 */
+
+.gd-drop {
+  position: absolute;
+  opacity: 0;
+}
+
+.gd-drop--product {
+  left: calc(var(--u) * 76);
+  top: calc(var(--u) * 405);
+  width: calc(var(--u) * 150);
+  --dx: calc(var(--u) * 242);
+  --dy: calc(var(--u) * 232);
+}
+
+.gd-drop--card {
+  left: calc(var(--u) * 480);
+  top: calc(var(--u) * 470);
+  width: calc(var(--u) * 132);
+  height: calc(var(--u) * 92);
+  border-radius: calc(var(--u) * 10);
+  background: #fffdf8;
+  box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 18) rgba(108, 79, 68, 0.22);
+  --dx: calc(var(--u) * -150);
+  --dy: calc(var(--u) * 190);
+}
+
+.gd-drop--card::before,
+.gd-drop--card::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  height: calc(var(--u) * 7);
+  border-radius: 99px;
+  background: #e6d6c2;
+}
+
+.gd-drop--card::before { top: 34%; width: 68%; }
+.gd-drop--card::after { top: 56%; width: 44%; }
+
+[data-state="closed"] .gd-drop--product {
+  animation: gd-drop 0.7s 0.32s cubic-bezier(0.5, 0, 0.75, 0.5) both;
+}
+
+[data-state="closed"] .gd-drop--card {
+  animation: gd-drop 0.7s 0.5s cubic-bezier(0.5, 0, 0.75, 0.5) both;
+}
+
+@keyframes gd-drop {
+  0% { opacity: 0; transform: translate(0, 0) scale(1) rotate(0deg); }
+  14% { opacity: 1; transform: translate(0, calc(var(--u) * -18)) scale(1.04) rotate(-3deg); }
+  78% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.42) rotate(6deg); }
+}
+
+/* 뚜껑 */
+
+.gd-lid {
+  position: absolute;
+  left: calc(var(--u) * 158);
+  top: calc(var(--u) * 463);
+  width: calc(var(--u) * 470);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(calc(var(--u) * -444));
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gd-lid:focus-visible {
+  outline: 2px solid #196cff;
+  outline-offset: 2px;
+  border-radius: calc(var(--u) * 16);
+}
+
+.gd-lid img {
+  transform-origin: 50% 100%;
+}
+
+[data-state="open"] .gd-lid img {
+  animation: gd-float 2.6s ease-in-out infinite;
+}
+
+[data-state="open"] .gd-lid:hover img {
+  animation-duration: 1.3s;
+}
+
+@keyframes gd-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(calc(var(--u) * -12)) rotate(-1.2deg); }
+}
+
+[data-state="closed"] .gd-lid,
+[data-state="sent"] .gd-lid {
+  transform: translateY(0);
+  cursor: default;
+  pointer-events: none;
+}
+
+/* 뚜껑이 살짝 들렸다가(상자와 내용물이 들어올 자리를 비켜 주고) 내려와 덮인다 */
+[data-state="closed"] .gd-lid {
+  animation: gd-lid-close 1.6s both;
+}
+
+@keyframes gd-lid-close {
+  0% { transform: translateY(calc(var(--u) * -444)); animation-timing-function: ease-out; }
+  20% { transform: translateY(calc(var(--u) * -556)); }
+  58% { transform: translateY(calc(var(--u) * -556)); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6); }
+  100% { transform: translateY(0); }
+}
+
+[data-state="closed"] .gd-lid img {
+  animation: gd-land 0.5s 1.6s ease-out both;
+}
+
+[data-state="closed"] .gd-box {
+  animation: gd-press 0.45s 1.6s ease-out;
+}
+
+@keyframes gd-press {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(1.02, 0.965); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes gd-land {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.035, 0.93); }
+  62% { transform: scale(0.99, 1.025); }
+  100% { transform: scale(1, 1); }
+}
+
+/* 눌러 보라는 표시 */
+
+.gd-tap {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: calc(var(--u) * 86);
+  height: calc(var(--u) * 86);
+  margin: calc(var(--u) * -43) 0 0 calc(var(--u) * -43);
+  border-radius: 50%;
+  border: calc(var(--u) * 4) solid rgba(255, 255, 255, 0.95);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-state="open"] .gd-tap {
+  animation: gd-tap 2.2s ease-out infinite;
+}
+
+[data-state="open"] .gd-tap + .gd-tap {
+  animation-delay: 0.45s;
+}
+
+@keyframes gd-tap {
+  0% { opacity: 0; transform: scale(0.45); }
+  18% { opacity: 0.9; }
+  70%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+/* 선물 전달하기 버튼: 포장이 끝난 뒤 서서히 나타난다 */
+
+.gd-send {
+  position: absolute;
+  left: calc(var(--u) * 228);
+  top: calc(var(--u) * 712);
+  width: calc(var(--u) * 330);
+  height: calc(var(--u) * 96);
+  border: 0;
+  border-radius: calc(var(--u) * 11);
+  background: #196cff;
+  box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 18) rgba(25, 80, 190, 0.28);
+  color: #fff;
+  font: inherit;
+  font-size: calc(var(--u) * 30);
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--u) * 10));
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s, background 0.15s ease;
+}
+
+[data-state="closed"] .gd-send {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity 1.1s 2s ease, transform 1.1s 2s var(--gd-ease), visibility 0s 2s, background 0.15s ease;
+}
+
+.gd-send:hover {
+  background: #0f5ae6;
+}
+
+.gd-send:active {
+  transform: scale(0.98);
+}
+
+.gd-send:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+/* 전달: 상자가 살짝 움츠렸다가 위로 날아간다 */
+
+.gd-parcel {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 52%;
+}
+
+[data-state="sent"] .gd-parcel {
+  animation: gd-send-off 0.9s cubic-bezier(0.6, -0.1, 0.5, 1) both;
+}
+
+@keyframes gd-send-off {
+  0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  22% { opacity: 1; transform: translateY(calc(var(--u) * 22)) scale(1.03, 0.95) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(calc(var(--u) * -980)) scale(0.5) rotate(8deg); }
+}
+
+/* 전달 뒤에 흩날리는 색종이 */
+
+.gd-confetti {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--u) * 720);
+  width: 0;
+  height: 0;
+}
+
+.gd-confetti i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 4);
+  background: var(--c);
+  opacity: 0;
+}
+
+[data-state="sent"] .gd-confetti i {
+  animation: gd-confetti 1.15s 0.28s cubic-bezier(0.15, 0.7, 0.3, 1) both;
+}
+
+@keyframes gd-confetti {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.4); }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--u) * var(--x)), calc(var(--u) * var(--y))) rotate(var(--r)) scale(1);
+  }
+}
+
+/* 상태 전환 없이 처음으로 돌릴 때 */
+
+.gd-screen.is-resetting,
+.gd-screen.is-resetting * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 움직임을 줄이도록 설정한 사용자에게는 결과만 바로 보여 준다 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .gd-screen,
+  .gd-screen * {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+
+}
+
+/* 화면 아래의 설명 줄 */
+
+.gift-demo-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+
+.gift-demo-note::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #196cff;
+}
+
+
+/* =========================================================
+   PROJECT 04 — 화면 설명 구조 (04 Design)
+   색이 깔린 영역 안에 화면을 왼쪽, 설명을 오른쪽에 둔다.
+   설명은 '관찰 근거'(테스트에서 본 것)와 'Design Decision'(그래서 바꾼 것) 순서다.
+   ========================================================= */
+
+.project-page {
+  --pj4-blue: #2f6bff;
+  --pj4-tint: #eef3fc;
+  --pj4-ink: #1b2a4a;
+}
+
+.pj4-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 38px;
+  align-items: start;
+
+  margin-top: var(--gap-md, 40px);
+  padding: 36px 38px 38px;
+
+  border-radius: 16px;
+  background: var(--pj4-tint);
+}
+
+.pj4-stage + .pj4-stage {
+  margin-top: 18px;
+}
+
+.pj4-stage + .detail-quote {
+  margin-top: var(--gap-md, 40px);
+}
+
+/* ---------- 화면 ---------- */
+
+.pj4-screens {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pj4-screen {
+  flex: none;
+  width: 208px;
+  margin: 0;
+}
+
+.pj4-screen.is-wide {
+  width: 286px;
+}
+
+.pj4-screen.is-demo {
+  width: 300px;
+}
+
+.pj4-shot {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 16px 34px rgba(27, 42, 74, 0.13), 0 0 0 1px rgba(27, 42, 74, 0.06);
+}
+
+.pj4-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 배경을 잘라낸 이미지(화면 밖으로 패널이 나오는 경우)는 틀 없이 그림자만 준다 */
+.pj4-shot.is-cutout {
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.pj4-shot.is-cutout img {
+  filter: drop-shadow(0 14px 22px rgba(27, 42, 74, 0.16));
+}
+
+.pj4-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 11px;
+
+  border-radius: 999px;
+  background: rgba(27, 42, 74, 0.08);
+
+  color: var(--body-text);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.pj4-tag.is-after {
+  background: var(--pj4-blue);
+  color: #fff;
+}
+
+.pj4-screen-cap {
+  margin-top: 12px;
+  color: var(--body-text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.pj4-screen-cap.is-try {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--pj4-blue);
+  font-weight: 500;
+}
+
+.pj4-screen-cap.is-try::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pj4-blue);
+}
+
+/* ---------- 설명 ---------- */
+
+.pj4-notes {
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.pj4-notes-title {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.pj4-label {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--pj4-blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.pj4-evidence {
+  margin: 0 0 26px;
+  padding: 18px 20px 19px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.pj4-evidence-stat {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.pj4-evidence-stat b {
+  font-weight: 600;
+}
+
+.pj4-evidence-quote {
+  margin: 10px 0 0;
+  padding-left: 12px;
+  border-left: 2px solid rgba(47, 107, 255, 0.35);
+  color: var(--body-text);
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+
+.pj4-evidence-quote span {
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.pj4-decisions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pj4d;
+}
+
+.pj4-decisions li {
+  position: relative;
+  margin: 0;
+  padding: 14px 0 14px 34px;
+  border-top: 1px solid rgba(27, 42, 74, 0.1);
+  counter-increment: pj4d;
+}
+
+.pj4-decisions li:last-child {
+  padding-bottom: 0;
+}
+
+.pj4-decisions li::before {
+  content: counter(pj4d, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  color: var(--pj4-blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pj4-decisions b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.pj4-decisions span {
+  display: block;
+  margin-top: 3px;
+  color: var(--body-text);
+  font-size: 0.82rem;
+  line-height: 1.75;
+}
+
+.pj4-caveat {
+  margin: 18px 0 0;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(27, 42, 74, 0.06);
+  color: var(--body-text);
+  font-size: 0.8rem;
+  line-height: 1.75;
+}
+
+.pj4-caveat b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- 좁은 화면: 화면을 위에, 설명을 아래에 ---------- */
+
+@media (max-width: 900px) {
+
+  .pj4-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 26px 22px 28px;
+  }
+
+  .pj4-screens {
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 520px) {
+
+  .pj4-stage {
+    padding: 20px 16px 22px;
+    border-radius: 12px;
+  }
+
+  .pj4-screens {
+    gap: 10px;
+  }
+
+  .pj4-screen {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .pj4-screen.is-wide,
+  .pj4-screen.is-demo {
+    flex: none;
+    width: min(100%, 300px);
+  }
+
+  .pj4-tag {
+    margin-bottom: 9px;
+  }
+
+}
+
+
+/* ---------- 바뀐 부분 표시 ----------
+   화면에서 바뀐 곳만 밝게 남기고 나머지를 살짝 어둡게 해,
+   처음 보는 사람도 어디가 달라졌는지 바로 알 수 있게 한다.
+   위치는 이미지(786 x 1888) 기준 비율이다. */
+
+.pj4-shot.has-mark {
+  position: relative;
+}
+
+.pj4-mark {
+  position: absolute;
+  left: 62.4%;
+  top: 62.7%;
+  width: 33%;
+  height: 14.3%;
+
+  border: 2px solid var(--pj4-blue);
+  border-radius: 12px;
+  box-shadow: 0 0 0 999px rgba(20, 30, 55, 0.34);
+  animation: pj4-mark-pulse 2.2s ease-in-out infinite;
+}
+
+.pj4-mark i {
+  position: absolute;
+  right: -2px;
+  bottom: calc(100% + 8px);
+
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--pj4-blue);
+
+  color: #fff;
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.pj4-mark i::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: var(--pj4-blue);
+  border-bottom: 0;
+}
+
+@keyframes pj4-mark-pulse {
+  0%, 100% { outline: 0 solid rgba(47, 107, 255, 0.45); }
+  50% { outline: 5px solid rgba(47, 107, 255, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj4-mark { animation: none; }
+}
+
+
+/* 넓은 화면에서는 설명을 화면 높이의 가운데에 둔다 */
+@media (min-width: 901px) {
+  .pj4-notes {
+    align-self: center;
+    padding-top: 0;
+  }
+}
+
+/* 설명이 화면보다 길 때는 화면 쪽을 가운데에 둔다 */
+@media (min-width: 901px) {
+  .pj4-screens {
+    align-self: center;
+  }
+}
