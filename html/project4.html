@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/project.css" />
   <link rel="stylesheet" href="../css/project4.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../css/project4-theme.css" />
 </head>
 
 <body class="project-page">
@@ -214,11 +216,69 @@
 
           <figure class="customer-journey-figure">
 
-  <div class="detail-main-image detail-main-image--natural">
-    <img
-      src="../Image/PJ4_images/customer_journey_map.png"
-      alt="탐색부터 배송까지 사용자의 행동과 터치포인트, 니즈와 감정을 정리한 Customer Journey Map"
-    />
+  <!-- 선물하는 사람의 여정을 이미지 대신 코드로 그린 Customer Journey Map
+     (내용은 이 페이지의 분석 · 가설 · Task에 적힌 것을 단계별로 옮긴 것입니다) -->
+  <div class="cjm-wrap" tabindex="0" role="region" aria-label="선물하는 사람의 여정 지도. 좌우로 밀어 볼 수 있습니다.">
+    <div class="cjm">
+      <p class="cjm-scenario"><strong>상황</strong>친구의 생일 선물을 정해진 예산 안에서 고르고, 쿠팡 선물하기로 보내는 사용자</p>
+      <div class="cjm-row cjm-row--stage">
+        <span class="cjm-label">단계</span>
+        <div class="cjm-cell"><span class="cjm-num">01</span>선물 진입</div>
+        <div class="cjm-cell"><span class="cjm-num">02</span>선물 탐색</div>
+        <div class="cjm-cell"><span class="cjm-num">03</span>선물 준비</div>
+        <div class="cjm-cell"><span class="cjm-num">04</span>결제 · 전달</div>
+        <div class="cjm-cell"><span class="cjm-num">05</span>배송 확인</div>
+      </div>
+      <div class="cjm-row ">
+        <span class="cjm-label">행동</span>
+        <div class="cjm-cell">쿠팡 앱 실행 후 선물하기로 들어가기</div>
+        <div class="cjm-cell">친구 생일 선물을 예산 안에서 찾기</div>
+        <div class="cjm-cell">포장 · 메시지 등 선물 기능 사용하기</div>
+        <div class="cjm-cell">결제하고 선물 보내기</div>
+        <div class="cjm-cell">배송지를 잘못 입력했을 때 수정 · 취소 방법 찾기</div>
+      </div>
+      <div class="cjm-row cjm-row--quiet">
+        <span class="cjm-label">접점</span>
+        <div class="cjm-cell">메인 화면 · 선물하기 버튼</div>
+        <div class="cjm-cell">카테고리 · 필터 · 추천</div>
+        <div class="cjm-cell">결제 화면의 선물 옵션</div>
+        <div class="cjm-cell">결제 · 완료 화면</div>
+        <div class="cjm-cell">주문 내역 · 고객센터</div>
+      </div>
+      <div class="cjm-row ">
+        <span class="cjm-label">기대</span>
+        <div class="cjm-cell">선물로 가는 길이 바로 보이기</div>
+        <div class="cjm-cell">받는 사람 조건에 맞는 선물을 빠르게 좁히기</div>
+        <div class="cjm-cell">마음을 담아 전할 수 있기</div>
+        <div class="cjm-cell">'선물한다'는 순간이 느껴지기</div>
+        <div class="cjm-cell">잘못 입력해도 쉽게 고치기</div>
+      </div>
+      <div class="cjm-row cjm-row--feel">
+        <span class="cjm-label">감정</span>
+        <div class="cjm-feel">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="10,22 30,58 50,70 70,70 90,86"/></svg>
+          <span class="cjm-dot" style="left:10%;top:22%"><i></i><b>기대감</b></span>
+          <span class="cjm-dot" style="left:30%;top:58%"><i></i><b>옵션 많아 고민</b></span>
+          <span class="cjm-dot" style="left:50%;top:70%"><i></i><b>일반 주문 같음</b></span>
+          <span class="cjm-dot" style="left:70%;top:70%"><i></i><b>축하 느낌 부족</b></span>
+          <span class="cjm-dot" style="left:90%;top:86%"><i></i><b>불안</b></span>
+        </div>
+      </div>
+      <div class="cjm-row cjm-row--pain">
+        <span class="cjm-label">마찰</span>
+        <div class="cjm-cell">선물하기 버튼이 작아 눈에 띄지 않음</div>
+        <div class="cjm-cell">가격과 카테고리를 오가며 탐색해, 원하는 조건으로 좁히기 어려움<span class="cjm-hs"><span class="cjm-h">H2</span><span class="cjm-h">H4</span></span></div>
+        <div class="cjm-cell">포장 · 메시지 옵션을 찾기 어렵고, 일반 구매와 차이가 크지 않음<span class="cjm-hs"><span class="cjm-h">H1</span></span></div>
+        <div class="cjm-cell">썸네일 · 연출에서 '선물스러움'이 낮음<span class="cjm-hs"><span class="cjm-h">H3</span></span></div>
+        <div class="cjm-cell">수정 경로가 명확하지 않아 고객센터에 의존<span class="cjm-hs"><span class="cjm-h">H5</span></span></div>
+      </div>
+      <div class="cjm-row cjm-row--area">
+        <span class="cjm-label">주목한 영역</span>
+        <div class="cjm-area" style="grid-column: span 2;">탐색 <em>선물을 고르는 과정의 부담</em></div>
+        <div class="cjm-area" style="grid-column: span 2;">선물 경험 <em>'전하는' 경험의 부족</em></div>
+        <div class="cjm-area">배송 <em>배송 정보에 대한 불안</em></div>
+      </div>
+    </div>
   </div>
 
   <figcaption class="detail-caption">
@@ -325,7 +385,7 @@
             <div class="spec-row">
               <span class="spec-key">H1</span>
               <div>
-                <p class="spec-title">선물 과정의 몰입감 부족</p>
+                <p class="spec-title">선물 과정의 몰입감 부족<span class="spec-scenario" title="이 가설을 확인한 시나리오">S1 · S3</span></p>
                 <p class="spec-desc">
                   감성 옵션 찾기 난항, 일반 구매와 동일 인식.
                   포장·메시지 등 감성 옵션을 30초 내 자발적으로 인지·활용하지
@@ -337,7 +397,7 @@
             <div class="spec-row">
               <span class="spec-key">H2</span>
               <div>
-                <p class="spec-title">개인화·추천 UX 미비</p>
+                <p class="spec-title">개인화·추천 UX 미비<span class="spec-scenario" title="이 가설을 확인한 시나리오">S2 · S1</span></p>
                 <p class="spec-desc">
                   베스트·카테고리만 의존, 취향 반영 실패. 수신자 취향과 가격
                   제약으로 2분 내 합리적 후보를 선택하지 못하면 참으로 판정.
@@ -348,7 +408,7 @@
             <div class="spec-row">
               <span class="spec-key">H3</span>
               <div>
-                <p class="spec-title">시각적·감성적 요소 부족</p>
+                <p class="spec-title">시각적·감성적 요소 부족<span class="spec-scenario" title="이 가설을 확인한 시나리오">S3</span></p>
                 <p class="spec-desc">
                   썸네일·연출에서 '선물스러움'을 낮게 인지. '선물스러움'
                   리커트 중앙값이 기준 이하이거나 "차이가 거의 없다"는 응답이
@@ -360,7 +420,7 @@
             <div class="spec-row">
               <span class="spec-key">H4</span>
               <div>
-                <p class="spec-title">카테고리 중복·탐색 혼잡</p>
+                <p class="spec-title">카테고리 중복·탐색 혼잡<span class="spec-scenario" title="이 가설을 확인한 시나리오">S4 · S2</span></p>
                 <p class="spec-desc">
                   필터·중복 카테고리로 길을 잃음. 조건 탐색이 3분을 초과하거나
                   되돌아가기·오선택이 2회 이상이면 참으로 판정.
@@ -371,7 +431,7 @@
             <div class="spec-row">
               <span class="spec-key">H5</span>
               <div>
-                <p class="spec-title">배송지 오입력 시 발신자 수정 부담</p>
+                <p class="spec-title">배송지 오입력 시 발신자 수정 부담<span class="spec-scenario" title="이 가설을 확인한 시나리오">S5</span></p>
                 <p class="spec-desc">
                   조치 경로 미발견, 고객센터 의존. 발신자 화면에서 수정·재전송·
                   취소 경로를 90초 내 찾지 못하면 참으로 판정.
@@ -380,21 +440,6 @@
             </div>
 
           </div>
-
-          <figure class="hypothesis-cards-figure">
-
-  <div class="detail-main-image detail-main-image--natural">
-    <img
-      src="../Image/PJ4_images/hypothesis_cards.png"
-      alt="가설별 관찰 신호와 판정 규칙, 연결된 시나리오를 정리한 가설 카드"
-    />
-  </div>
-
-  <figcaption class="detail-caption">
-    가설별 관찰 신호와 판정 규칙, 연결된 시나리오를 정리한 가설 카드
-  </figcaption>
-
-</figure>
 
           <p class="detail-quote">
             무엇을 보면 참이라고 판단할지 먼저 정해두면, 결과를 원하는 대로
@@ -563,21 +608,6 @@
             </table>
           </div>
 
-          <figure class="task-result-matrix-figure">
-
-  <div class="detail-main-image detail-main-image--natural">
-    <img
-      src="../Image/PJ4_images/task_result_matrix.png"
-      alt="참가자별 시나리오 수행 결과와 성공 여부, 되돌아간 횟수를 정리한 결과표"
-    />
-  </div>
-
-  <figcaption class="detail-caption">
-    참가자별 시나리오 수행 결과 (성공 여부와 되돌아간 횟수)
-  </figcaption>
-
-</figure>
-
           <p>
             테스트 결과 탐색의 부담, 추천·개인화 부족, 선물 과정의 몰입감과
             감성 요소, 배송지 수정 문제가 실제 사용 과정에서도 반복적으로
@@ -623,11 +653,47 @@
 
         <figure class="kano-model-figure">
 
-  <div class="detail-main-image detail-main-image--natural">
-    <img
-      src="../Image/PJ4_images/kano_model.png"
-      alt="다섯 가지 문제를 Must-be, Performance, Delighters, Indifferent, Reverse로 분류한 Kano Model"
-    />
+  <!-- Kano Model을 이미지 대신 코드로 정리한 표 (내용은 기존 표에 적혀 있던 것을 항목별 한 줄로 옮긴 것입니다) -->
+  <div class="kano-wrap" tabindex="0" role="region" aria-label="Kano Model 분류 표. 좌우로 밀어 볼 수 있습니다.">
+    <table class="kano">
+      <thead>
+        <tr><th scope="col">검증한 문제</th><th scope="col">분류</th><th scope="col">그렇게 본 이유</th><th scope="col">주의할 점</th></tr>
+      </thead>
+      <tbody>
+        <tr class="kano-group"><th colspan="4" scope="colgroup">기본 사용성 · 우선 개선</th></tr>
+        <tr>
+          <th scope="row"><span class="kano-h">H5</span>배송지 오입력 시 발신자 수정 부담</th>
+          <td><span class="kano-type is-mustbe">Must-be</span><span class="kano-sub">당연히 있어야 하는 요소</span></td>
+          <td>기본적인 기능입니다. 수신자가 직접 수정할 수 있어야 하고, 입력·수정 절차가 간편할수록 만족도가 올라갑니다.</td>
+          <td class="kano-caution">—</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="kano-h">H4</span>카테고리 중복·탐색 혼잡</th>
+          <td><span class="kano-type is-performance">Performance</span><span class="kano-sub">일차원적 요소</span></td>
+          <td>카테고리 구조와 필터링이 명확해질수록 검색 효율과 만족도가 비례해서 올라갑니다.</td>
+          <td class="kano-caution">지금처럼 중복되면 오히려 불만이 됩니다. 검색창으로 바로 찾는 사용자에게는 영향이 작습니다.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="kano-h">H2</span>개인화·추천 UX 미비</th>
+          <td><span class="kano-type is-performance">Performance</span><span class="kano-sub">일차원적 요소</span></td>
+          <td>추천 품질이 올라갈수록 만족도가 함께 올라갑니다. 수신자 맞춤형 큐레이션은 매력적 요소가 될 수 있습니다.</td>
+          <td class="kano-caution">과도한 데이터 기반 추천은 사생활 침해로 느껴질 수 있습니다.</td>
+        </tr>
+        <tr class="kano-group"><th colspan="4" scope="colgroup">만족도를 높이는 요소</th></tr>
+        <tr>
+          <th scope="row"><span class="kano-h">H1</span>선물 과정의 몰입감 부족</th>
+          <td><span class="kano-type is-delighters">Delighters</span><span class="kano-sub">매력적 요소</span></td>
+          <td>포장, 메시지 카드, 애니메이션 같은 감성적인 연출이 들어가면 특별한 경험으로 만족도가 크게 올라갑니다.</td>
+          <td class="kano-caution">과도한 연출은 오히려 부담이 될 수 있습니다. 실용적인 사용자는 신경 쓰지 않을 수 있습니다.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="kano-h">H3</span>시각적·감성적 요소 부족</th>
+          <td><span class="kano-type is-delighters">Delighters</span><span class="kano-sub">매력적 요소</span></td>
+          <td>포장, 카드, 영상·음성 메시지를 더하면 큰 만족과 감동을 줍니다.</td>
+          <td class="kano-caution">과하게 화려하면 혼란스럽거나 느려져 반감이 생길 수 있습니다.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 
   <figcaption class="detail-caption">
@@ -722,11 +788,35 @@
 
           <figure class="user-flow-figure">
 
-  <div class="detail-main-image detail-main-image--natural">
-    <img
-      src="../Image/PJ4_images/user_flow.png"
-      alt="선물 카테고리 진입부터 결제까지 재구성한 User Flow"
-    />
+  <!-- User Flow를 이미지 대신 코드로 그린 도식 (단계와 갈림길은 기존 그림과 같습니다) -->
+  <div class="uflow-wrap" tabindex="0" role="region" aria-label="개선한 User Flow 도식. 좌우로 밀어 볼 수 있습니다.">
+    <svg class="uflow" viewBox="0 0 1014 344" role="img" aria-label="Home에서 로켓선물 메인페이지, 선물 카테고리, 카테고리 선택을 거쳐 필터 선택 여부에 따라 상품 목록으로 나뉘고, 상품 상세페이지와 정보 확인 뒤 선물로 적합하면 선물하기와 주문/결제로, 적합하지 않으면 로켓선물 메인페이지로 돌아가는 흐름">
+      <defs>
+        <marker id="uf-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#9aa1ab" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <marker id="uf-y" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#2f6bff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <marker id="uf-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 8.5 5 1 8.5" fill="none" stroke="#b0472b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs>
+      <g class="uf-edge">
+        <path d="M122 72H164"/><path d="M300 72H334"/><path d="M466 72H500"/><path d="M632 72H662"/>
+        <path d="M990 34H1002V190H60V292H164"/><path d="M990 110H1002" class="no-arrow"/>
+        <path d="M300 292H334"/><path d="M466 292H500"/><path d="M828 292H858"/>
+      </g>
+      <g class="uf-edge is-yes"><path d="M812 58H830V34H848"/><path d="M660 292H694"/></g>
+      <g class="uf-edge is-no"><path d="M812 86H830V110H848"/><path d="M580 260V158H232V102"/></g>
+      <g class="uf-tag"><text x="826" y="30" class="is-yes" text-anchor="end">예</text><text x="826" y="124" class="is-no" text-anchor="end">아니오</text><text x="677" y="282" class="is-yes" text-anchor="middle">예</text><text x="589" y="178" class="is-no">아니오</text></g>
+      <g class="uf-start"><rect x="22.0" y="48.0" width="100" height="48" rx="24.0"/><text x="72" y="76.5" text-anchor="middle"><tspan x="72" dy="0">Home</tspan></text></g>
+      <g class="uf-n"><rect x="166.0" y="46.0" width="132" height="52" rx="12"/><text x="232" y="68.0" text-anchor="middle"><tspan x="232" dy="0">로켓선물</tspan><tspan x="232" dy="17">메인페이지</tspan></text></g>
+      <g class="uf-n"><rect x="336.0" y="46.0" width="128" height="52" rx="12"/><text x="400" y="76.5" text-anchor="middle"><tspan x="400" dy="0">선물 카테고리</tspan></text></g>
+      <g class="uf-n"><rect x="502.0" y="46.0" width="128" height="52" rx="12"/><text x="566" y="76.5" text-anchor="middle"><tspan x="566" dy="0">카테고리 선택</tspan></text></g>
+      <g class="uf-q"><rect x="664.0" y="40.0" width="148" height="64" rx="12"/><text x="738" y="68.0" text-anchor="middle"><tspan x="738" dy="0">필터를 선택하는가?</tspan><tspan x="738" dy="17">(가격, 취향 등)</tspan></text></g>
+      <g class="uf-n"><rect x="850.0" y="10.0" width="140" height="48" rx="12"/><text x="920" y="30.0" text-anchor="middle"><tspan x="920" dy="0">필터적용 후</tspan><tspan x="920" dy="17">상품 페이지</tspan></text></g>
+      <g class="uf-n"><rect x="850.0" y="86.0" width="140" height="48" rx="12"/><text x="920" y="106.0" text-anchor="middle"><tspan x="920" dy="0">카테고리</tspan><tspan x="920" dy="17">상품페이지</tspan></text></g>
+      <g class="uf-n"><rect x="166.0" y="266.0" width="132" height="52" rx="12"/><text x="232" y="296.5" text-anchor="middle"><tspan x="232" dy="0">상품 상세페이지</tspan></text></g>
+      <g class="uf-n"><rect x="336.0" y="266.0" width="128" height="52" rx="12"/><text x="400" y="296.5" text-anchor="middle"><tspan x="400" dy="0">정보 확인</tspan></text></g>
+      <g class="uf-q"><rect x="502.0" y="260.0" width="156" height="64" rx="12"/><text x="580" y="296.5" text-anchor="middle"><tspan x="580" dy="0">선물로 적합한가?</tspan></text></g>
+      <g class="uf-n"><rect x="696.0" y="266.0" width="132" height="52" rx="12"/><text x="762" y="296.5" text-anchor="middle"><tspan x="762" dy="0">선물하기</tspan></text></g>
+      <g class="uf-end"><rect x="860.0" y="266.0" width="124" height="52" rx="12"/><text x="922" y="296.5" text-anchor="middle"><tspan x="922" dy="0">주문/결제</tspan></text></g>
+    </svg>
   </div>
 
   <figcaption class="detail-caption">

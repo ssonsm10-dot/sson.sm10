@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/project.css" />
   <link rel="stylesheet" href="../css/project5.css?v=20261103-cover2" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../css/project5-theme.css" />
 </head>
 
 <body class="project-page project-five">
@@ -52,7 +54,7 @@
 
         <p class="detail-lead-text">
           전통시장에서 오늘 팔리지 못한 신선식품을, 폐기되기 전 근처
-          소비자와 연결하는 위치 기반 O2O 플랫폼입니다. 상인이 사진 한 장으로
+          소비자와 연결합니다. 앱에서 찾고 시장에서 받는, 위치 기반 O2O 플랫폼입니다. 상인이 사진 한 장으로
           상품을 올리는 순간부터 근처 소비자가 찾아와 수령하기까지를 하나의
           흐름으로 연결했습니다.
         </p>
@@ -88,6 +90,25 @@
             <dd>Figma · Notion · Google Sheets</dd>
           </div>
         </dl>
+
+        <!-- 대표 숫자 세 개 (본문 03장·05장에 나오는 값) -->
+        <div class="metric-band">
+          <div class="metric">
+            <span class="metric-label">현장·온라인 설문</span>
+            <p class="metric-value">83명</p>
+            <p class="metric-note">상인 34명 · 소비자 49명에게 직접 묻고 확인</p>
+          </div>
+          <div class="metric">
+            <span class="metric-label">상인의 이용 의향</span>
+            <p class="metric-value">79%</p>
+            <p class="metric-note">폐기 직전 상품을 알리는 서비스가 있다면 쓰겠다는 응답</p>
+          </div>
+          <div class="metric">
+            <span class="metric-label">기능 우선순위</span>
+            <p class="metric-value"><span class="metric-from">10개 →</span> 2개</p>
+            <p class="metric-note">차별화 기능 후보 중 시장한끼와 AI 상품 등록을 우선 채택</p>
+          </div>
+        </div>
 
 
 
@@ -371,10 +392,8 @@
             </p></div>
 
           <p class="detail-note pj5-calculation-note">
-            ①의 계산값은 517,282.4개이며, ②에는 반올림한 517,282개를 사용했습니다.
-            ②는 약 110,919t, ③은 약 20.6억 원으로 계산됩니다. 중간 반올림에 따라 끝자리는 달라질 수 있습니다.
             업종별 폐기량이 사업장 수에 비례한다는 가정과 전환율 60%·소비 가능 비율 20%를 적용한 시나리오 추산입니다.
-            실제 절감 실적이나 플랫폼 매출과는 구분합니다. 판매 전환율 60%는 초기 검증을 위해 설정한 가정이며, 실제 운영 결과에 따라 목표와 추산값을 조정할 계획입니다.
+
           </p>
 
         </div>
@@ -495,53 +514,7 @@
             </table>
           </div>
 
-          <p class="research-route-note">
-            문제는 응답자를 어떻게 모으느냐였습니다. 장사 중인 상인에게
-            설문을 부탁하는 일은 온라인 모집으로 해결되지 않습니다. 그래서
-            <strong>네 가지 경로로 참여자를 모집했습니다.</strong>
-          </p>
-
-          <details class="detail-toggle pj5-evidence-toggle"><summary>설문 참여자를 모은 네 가지 경로</summary><div class="toggle-body"><div class="detail-summary detail-summary--four pj5-recruitment-cards">
-
-            <article class="summary-card">
-              <span class="summary-number">01</span>
-              <h3>현장 방문</h3>
-              <p>
-                시장에 직접 방문해 점포를 둘러보는 과정에서 상인에게 설문
-                참여를 요청했습니다.
-              </p>
-            </article>
-
-            <article class="summary-card">
-              <span class="summary-number">02</span>
-              <h3>지인 연결</h3>
-              <p>
-                시장 내 점포를 운영하는 지인에게 부탁해 상인회 안에서 참여자를
-                연결받았습니다.
-              </p>
-            </article>
-
-            <article class="summary-card">
-              <span class="summary-number">03</span>
-              <h3>커뮤니티 연결</h3>
-              <p>
-                교회를 함께 다니는 시장 상인에게 요청해 추가 참여를
-                확보했습니다.
-              </p>
-            </article>
-
-            <article class="summary-card">
-              <span class="summary-number">04</span>
-              <h3>온라인 폼</h3>
-              <p>
-                Google Forms로 만든 질문지 링크를 공유해 소비자 응답을
-                모았습니다.
-              </p>
-            </article>
-
-          </div></div></details>
-
-          <p>
+<p>
             상인 <span class="hl">34명</span>과 소비자 <span class="hl">49명</span>의 응답을 모았습니다. 현장에서 만난 상인에게는 영업을 방해하지 않도록 짧게 질문하고 사용 상황을 관찰했습니다.
           </p>
 
@@ -563,11 +536,6 @@
             </figcaption>
           </figure>
 
-          <p class="detail-note">
-            상인 응답은 현장 방문과 지인·커뮤니티 연결을 함께 사용했기 때문에
-            무작위 표본은 아닙니다. 통계적 대표성보다 현장의 실제 조건을
-            확인하는 데 목적이 있었습니다.
-          </p>
         </div>
 
 
@@ -580,14 +548,13 @@
           </div>
 
           <p>
-            상인 응답에는 <span class="pj5-research-keyphrase">팔지 못한 상품을 폐기한다는 이야기</span>도 있었습니다. 이를 통해 미판매 재고가 실제 손실로 이어지는 상황이 있음을 확인했습니다. 다만 이 응답만으로 시장 전체의 폐기량이나 발생 빈도를 판단하지는 않았습니다.
+            상인 응답에는 <span class="pj5-research-keyphrase">팔지 못한 상품을 폐기한다는 이야기</span>도 있었습니다. 이를 통해 미판매 재고가 실제 손실로 이어지는 상황이 있음을 확인했습니다.
           </p>
 
           <p>
             <span class="pj5-research-keyphrase">응답한 상인 대다수는 일상적인 스마트폰 사용에 무리가 없다고 답했습니다.</span> 상인이
-            꼽은 고객 감소 원인 1위는 대형마트·온라인 쇼핑의 증가
-            (<span class="hl">79.4%</span>)였고, 폐기 직전 상품을 알릴 수
-            있는 서비스가 있다면 쓰겠다는 응답이
+            꼽은 고객 감소 원인 1위는 대형마트·온라인 쇼핑의 증가였습니다. 폐기 직전 상품을 알릴 수
+            있는 서비스가 있다면 쓰겠다는 응답은
             <span class="hl">79%</span>였습니다.
           </p>
 
@@ -919,7 +886,7 @@
           <p class="detail-caption">마감 준비 시간은 17:30–17:50의 20분으로 설정했습니다. 상품 등록·판매 확인 뒤, 18:30 픽업 전달은 별도 단계로 구분했습니다.</p>
 
           <p class="detail-quote">
-            <strong>등록은 3분, 구매자의 탐색·비교는 5분 안에 마치는 것을 설계 목표</strong>로 두었습니다. 이후 테스트에서는 구매 전체와 구분해, 탐색부터 장바구니 담기까지의 핵심 과업에 1분 기준을 설정했습니다. 이는 설계·평가 기준이며, 달성한 소요 시간으로 제시한 값은 아닙니다.
+            <strong>등록은 3분, 구매자의 탐색·비교는 5분 안에 마치는 것을 설계 목표</strong>로 두었습니다. 이후 테스트에서는 구매 전체와 구분해, 탐색부터 장바구니 담기까지의 핵심 과업에 1분 기준을 설정했습니다.
           </p>
 
         </div>
@@ -938,16 +905,7 @@
           </p>
 
           <p>
-            조사 과정에서 전통시장의 음식물 폐기물이 인근 주거지역의 음식물 폐기물과 함께 집계되는 경우가 있다는 점을 알게 됐습니다. 배출물이 섞이고 현장에서 발생원을 나누기 어려워, 시장에서 생긴 폐기 규모만 따로 확인하기 어려웠습니다.
-          </p>
-
-          <p>
-            <strong>시장 단위의 상품·거래·미판매 기록을 구분해 남긴다면, 정책 담당자가 지원이 필요한 영역을 판단하는 데 도움이 될 수 있지 않을까</strong> 생각했습니다. 이 가능성을 검토하기 위해 박정민 페르소나를 추가했습니다. 다만 미판매 기록이 실제 폐기량과 같은 것은 아니므로, 폐기 여부와 양은 별도 수집·확인이 필요합니다.
-          </p>
-
-          <p class="detail-note">
-            이 페르소나가 나중에 수익 모델의 세 번째 단계(08장)와
-            사업계획서의 B2G 시나리오(09장)로 이어졌습니다.
+            <strong>시장 단위의 상품·거래·미판매 기록을 구분해 남긴다면, 정책 담당자가 지원이 필요한 영역을 판단하는 데 도움이 될 수 있지 않을까</strong> 생각했습니다. 이 가능성을 검토하기 위해 박정민 페르소나를 추가했습니다.
           </p>
 
         </div>
@@ -986,7 +944,7 @@
         </p>
 
         <p>
-          회원가입·결제·장바구니 등 기본 거래 기능은 비교 대상에서 제외했습니다. 차별화 기능의 우선순위를 비교하기 위해 후보 10개를 RICE로 평가했습니다.
+          회원가입·결제·장바구니 등 기본 거래 기능은 비교 대상에서 제외했습니다. 차별화 기능의 우선순위를 비교하기 위해 후보 10개를 RICE(도달 범위·효과·확신도·노력을 점수로 비교하는 방법)로 평가했습니다.
         </p>
 
         <div class="compare-table-wrap">
@@ -1029,15 +987,11 @@
           </p>
 
           <p>
-            하지만 <strong>Effort 5인 배송을 6주 안에 준비하기는 어렵다고 판단했습니다.</strong> 배송비와 신선도 관리, 외부 협약까지 함께 해결해야 했기 때문입니다. 사용자 요구는 높았지만 현재 팀의 실행 조건에는 맞지 않았습니다.
+            하지만 <strong>구현 노력이 가장 큰(Effort 5) 배송을 6주 안에 준비하기는 어렵다고 판단했습니다.</strong> 배송비와 신선도 관리, 외부 협약까지 함께 해결해야 했기 때문입니다. 사용자 요구는 높았지만 현재 팀의 실행 조건에는 맞지 않았습니다.
           </p>
 
           <p>
-            그래서 팀과 논의해 초기에는 <strong>지금 가까운 시장에 남아 있는 상품을 알리고 방문 구매로 연결하는 데 집중</strong>하기로 했습니다. 배송과 픽업존은 삭제하는 대신 외부 협약을 전제로 한 Update 3으로 옮기고, 의사결정 로그와 발표에 그 이유를 남겼습니다.
-          </p>
-
-          <p>
-            초기에는 <strong>판매한 상품과 판매 금액처럼 거래 기록으로 바로 확인할 수 있는 판매 현황</strong>을 제공합니다. 가게·시장별 비교와 추세 분석을 제공하는 심화 인사이트·구독 관리는 <strong>Update 1에 포함하되, 분석에 필요한 운영 데이터가 확보된 뒤 도입</strong>하는 계획으로 구분했습니다.
+            그래서 팀과 논의해 초기에는 <strong>지금 가까운 시장에 남아 있는 상품을 알리고 방문 구매로 연결하는 데 집중</strong>하기로 했습니다. 배송과 픽업존은 삭제하는 대신 외부 협약을 전제로 한 출시 이후 세 번째 개선 단계(Update 3)로 옮기고, 의사결정 로그와 발표에 그 이유를 남겼습니다.
           </p>
 
           <p class="detail-quote">
@@ -1167,7 +1121,7 @@
 
               <p class="rice-note" style="margin-top: 12px;">
                 가로축은 기능을 구현하는 데 드는 노력(자본·시간·난이도),
-                세로축은 구현했을 때의 기대 만족도입니다. 리서치와 기능 검토를 바탕으로 팀이 당시 판단한 상대적 분류이며, 실제 구현 시간이나 효과를 측정한 결과는 아닙니다.
+                세로축은 구현했을 때의 기대 만족도입니다.
               </p>
 
               <div class="pj5-effort-grid" aria-label="구현 노력과 기대 만족도 사분면">
@@ -1233,7 +1187,7 @@
           <div class="formula-block">
             <div class="formula-row">
               <p class="formula-body">
-                REQ_G-06 &nbsp; 마감 상품 노출 우선순위<br />
+                요구사항 REQ_G-06 &nbsp; 마감 상품 노출 우선순위<br />
                 &nbsp;&nbsp;→ 상품 정렬 로직에 마감 가중치 적용<br />
                 &nbsp;&nbsp;→ <span class="formula-result">MVP (폐기 감소 목적)</span>
               </p>
@@ -1253,131 +1207,17 @@
                 <p class="pj5-release-phase">01 · 초기 출시</p>
                 <h5>MVP <span>78건</span></h5>
                 <p class="pj5-release-principle">처음부터 필요한 것</p>
-                <p>초기 출시 범위로 선정한 요구사항입니다. 각 요건에 구현 방식과 MVP에 포함하는 이유를 함께 적었습니다.</p>
-                <div class="pj5-release-example"><span>대표 요건 · REQ_G-06</span><p>마감 상품 노출 우선순위<br>상품 정렬에 마감 가중치 적용</p></div>
+                <div class="pj5-release-example"><span>MVP</span><p>처음 출시하는<br>최소 기능 범위</p></div>
               </article>
               <div class="pj5-release-arrow" aria-hidden="true">→</div>
               <article class="pj5-release-stage">
                 <p class="pj5-release-phase">02 · 운영 이후</p>
                 <h5>Update 1 <span>10건</span></h5>
                 <p class="pj5-release-principle">초기 운영 이후 도입할 것</p>
-                <p>운영 이후 도입할 요구사항은 후속 범위로 배치했습니다.</p>
                 <div class="pj5-release-example"><span>후속 범위</span><p>운영 리스크 관리 · 분쟁 처리<br>전환율 개선</p></div>
               </article>
             </div>
-            <p class="pj5-release-footnote">요구사항은 MVP 78건과 Update 1 10건으로 분류했습니다. 심화 인사이트·구독 관리는 Update 1에 포함하되, 분석에 필요한 운영 데이터가 확보된 뒤 도입하도록 계획했습니다. 실제 개발·출시 전의 계획입니다.</p>
-            <p class="pj5-release-footnote">88건은 요구사항 정의서에 정리한 초기·후속 개발 범위입니다. 추가 개선 아이디어와 외부 협약 과제는 08장의 전체 로드맵에서 별도로 정리했습니다.</p>
-          </div>
-
-
-          <p class="barlist-title pj5-domain-heading">
-            요구사항 도메인 구조 <span>17개 그룹 · 88건</span>
-          </p>
-
-          <details class="detail-toggle pj5-evidence-toggle pj5-domain-toggle"><summary>요구사항 도메인 17개 그룹 · 88건 자세히 보기</summary><div class="toggle-body"><div class="domain-grid">
-            <div class="domain-item"><span class="domain-key">A</span><span class="domain-name">계정 · 인증</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">B</span><span class="domain-name">서비스 정책</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">C</span><span class="domain-name">운영 관리</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">D</span><span class="domain-name">탐색 · 구매</span><span class="domain-count">5</span></div>
-            <div class="domain-item"><span class="domain-key">E</span><span class="domain-name">거래</span><span class="domain-count">5</span></div>
-            <div class="domain-item"><span class="domain-key">F</span><span class="domain-name">시장 · 가게</span><span class="domain-count">6</span></div>
-            <div class="domain-item is-key"><span class="domain-key">G</span><span class="domain-name">마감</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">H</span><span class="domain-name">상품 관리</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">I</span><span class="domain-name">판매 현황</span><span class="domain-count">2</span></div>
-            <div class="domain-item"><span class="domain-key">J</span><span class="domain-name">알림</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">K</span><span class="domain-name">계정 관리</span><span class="domain-count">2</span></div>
-            <div class="domain-item"><span class="domain-key">L</span><span class="domain-name">신뢰도</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">M</span><span class="domain-name">시스템 · 데이터</span><span class="domain-count">5</span></div>
-            <div class="domain-item is-key"><span class="domain-key">N</span><span class="domain-name">레시피</span><span class="domain-count">5</span></div>
-            <div class="domain-item"><span class="domain-key">O</span><span class="domain-name">탐색 편의</span><span class="domain-count">6</span></div>
-            <div class="domain-item"><span class="domain-key">P</span><span class="domain-name">가이드 · 공지</span><span class="domain-count">4</span></div>
-            <div class="domain-item is-key"><span class="domain-key">R</span><span class="domain-name">심화 인사이트</span><span class="domain-count">6</span></div>
-          </div>
-<p class="detail-note">
-            강조된 세 그룹이 잇담만의 기능입니다. 마감(G), 레시피(N), 심화
-            인사이트(R). 나머지 열네 그룹은 계정·거래·운영 등 서비스를 뒷받침하는 영역입니다. 개발 순서를 정할 때도 이 구분을 기준으로 삼았습니다.
-          </p>
-</div></details>
-
-
-
-
-          <details class="detail-toggle">
-            <summary>대표 요건 8건</summary>
-
-            <div class="toggle-body">
-              <div class="compare-table-wrap">
-                <table class="compare-table req-table pj5-representative-req">
-                  <thead>
-                    <tr>
-                      <th scope="col">요건 ID</th>
-                      <th scope="col">요구사항명</th>
-                      <th scope="col">적용 방안</th>
-                      <th scope="col">우선순위</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    <tr>
-                      <th scope="row">REQ_A-02</th>
-                      <td>사용자 유형 선택 및 분기</td>
-                      <td>사용자 Role 필드 분리, 화면 접근 제어</td>
-                      <td class="is-own">MVP (IA 분기 기준 핵심)</td>
-                    </tr>
-
-                    <tr>
-                      <th scope="row">REQ_G-06</th>
-                      <td>마감 상품 노출 우선순위</td>
-                      <td>상품 정렬 로직에 마감 가중치 적용</td>
-                      <td class="is-own">MVP (폐기 감소 목적)</td>
-                    </tr>
-
-                    <tr>
-                      <th scope="row">REQ_H-01</th>
-                      <td>상품 등록</td>
-                      <td>상품 등록 폼 및 필수값 검증</td>
-                      <td class="is-own">MVP (판매자 핵심 기능)</td>
-                    </tr>
-
-                    <tr>
-                      <th scope="row">REQ_N-01</th>
-                      <td>레시피 기반 상품 추천</td>
-                      <td>레시피–식재료 매핑 테이블 + 판매 중 상품 필터링</td>
-                      <td class="is-own">MVP (시장한끼 핵심 로직)</td>
-                    </tr>
-
-                    <tr>
-                      <th scope="row">REQ_M-04</th>
-                      <td>서비스 품질 지표 관리</td>
-                      <td>핵심 KPI 정의 및 집계</td>
-                      <td class="is-own">MVP (개선 판단 근거)</td>
-                    </tr>
-
-                    <tr>
-                      <th scope="row">REQ_R-06</th>
-                      <td>심화 인사이트 구독 관리</td>
-                      <td>운영 데이터 축적 후 구독 상태·접근 권한 관리</td>
-                      <td class="is-own">Update 1 · 분석용 데이터 확보 후 도입</td>
-                    </tr>
-
-                    <tr>
-                      <th scope="row">REQ_G-04</th>
-                      <td>마감 임박 상품 강조</td>
-                      <td>시간 임계값 기준 강조 UI 적용</td>
-                      <td>Update 1 (전환율 개선 요소)</td>
-                    </tr>
-
-                    <tr>
-                      <th scope="row">REQ_B-05</th>
-                      <td>제재·복구 프로세스 관리</td>
-                      <td>제재 상태 코드 관리, 기간 기반 자동 해제</td>
-                      <td>Update 1 (운영 리스크 관리)</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </details>
+</div>
 
         </div>
 
@@ -1388,7 +1228,7 @@
     <!-- =====================================================
          06 / DESIGN
          ===================================================== -->
-    <section class="detail-section pj5-editorial" id="ch06"><div class="detail-container detail-copy"><div class="section-head"><p class="detail-section-label"><span class="label-num">06</span>Design</p><h2>방문 전의 판단부터, 마감 후의 상태까지</h2><p class="detail-headline">구매자와 판매자가 결정해야 하는 순간을 화면으로 연결했습니다</p></div><p>구매자는 짧은 시간 안에 살 상품과 방문할 시장을 고르고, 판매자는 마감 전에 남은 상품을 등록하고 관리해야 합니다. 다섯 가지 핵심 흐름에서 필요한 정보와 다음 행동이 어떻게 이어지는지 정리했습니다.</p><article class="pj5-design-module pj5-home-editorial" id="buyer-explore"><header><p class="pj5-design-kicker">01 / 메인·주변 시장 탐색</p><h3>어디로 갈지, 방문하기 전에 판단할 수 있도록</h3><p class="pj5-module-lead"><strong>구매자·판매자 토글로 역할별 홈과 메뉴를 전환</strong>합니다. 구매자는 주변 시장을 탐색하고, 판매자는 판매 현황과 상품 관리를 이어갈 수 있도록 구성했습니다.</p></header><div class="pj5-explore-live"><iframe src="../Image/PJ5_images/prototype/explore.html?v=20261103-runtime" title="잇담 주변 시장 탐색 · 지도와 시장 상품 둘러보기" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>메인과 주변 시장 탐색 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>하나의 앱에서 역할을 바꾸고, 필요한 행동을 바로 찾을 수 있을까요?</p></div><h4>역할을 바꾸면 홈과 메뉴도 함께 바뀌도록</h4><p>구매자·판매자 토글을 공통 진입점으로 두었습니다. <strong>구매자는 지도와 시장 상품을, 판매자는 판매 현황과 상품 관리를 보도록</strong> 홈과 하단 메뉴를 함께 전환합니다. 판매자 홈에서는 선택한 기간의 판매 금액과 판매 상품을 확인하고 상품 등록·관리로 이동할 수 있습니다.</p><h4>시장 위치와 판매 상품을 함께 비교하기</h4><p>지도에서는 시장 핀과 현재 위치를 구분하고, 시장을 선택하면 하단 카드의 이름·거리·상품 미리보기가 바뀝니다. <strong>어디에 있는지와 무엇을 살 수 있는지를 같은 화면에서 판단</strong>하도록 구성했습니다. 검색과 필터로 탐색 범위를 좁히고 관심 시장을 저장할 수도 있습니다.</p><h4>시장 선택을 상품 탐색으로 연결하기</h4><p>카드의 ‘마감 상품 보기’를 누르면 선택한 시장의 상품 목록으로 이어집니다. 목록은 <strong>할인율 높은 상품·마감 임박·평점 높은 가게</strong>로 나눠 구매 기준을 구분했습니다. 시장 안에서는 상품 검색과 전체 보기를 사용하고, 뒤로 가면 다시 지도로 돌아갑니다.</p></details></article><article class="pj5-design-module pj5-register-module" id="seller-register"><header><p class="pj5-design-kicker">02 / 판매자 상품 등록</p><h3>입력은 줄이고, 판매자가 확인해야 할 정보는 남기기</h3><p class="pj5-module-lead"><strong>사진 촬영부터 정보 입력, 최종 확인과 완료까지</strong> 연결했습니다. 화면 안에서 직접 입력하거나, 오른쪽 단계 버튼으로 각 화면을 확인할 수 있습니다.</p></header><div class="pj5-register-live"><iframe src="../Image/PJ5_images/prototype/register.html#photo" title="잇담 상품 등록 인터랙션 시안 · 사진 촬영 안내부터 등록 완료까지" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>상품 등록 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>사진으로 입력 부담을 줄이면서도, 판매자가 정보를 확인하고 등록할 수 있을까요?</p></div><h4>사진 안내에서 정보 확인으로 이어가기</h4><p>사진을 중앙에 선명하게 담도록 안내한 뒤 촬영 또는 앨범 선택으로 등록을 시작합니다. 인식된 상품명은 수정할 수 있는 입력값으로 두어 <strong>자동 입력을 판매자가 확인하는 단계</strong>를 남겼습니다. 현재 시안의 촬영은 예시 사진으로 진행하며 실제 AI 인식과 구분합니다.</p><h4>상품 정보와 판매 조건을 나누기</h4><p>카테고리·원산지·판매 단위는 선택형으로, 수량·할인 전 가격은 숫자 입력으로 구성했습니다. 외국산을 선택하면 국가를 고르고, 할인율과 판매 기간도 설정합니다. <strong>할인 전 가격과 할인율을 바꾸면 판매가가 자동으로 갱신</strong>되어 계산 부담을 줄입니다.</p><h4>등록 전에 실제 노출 내용을 확인하기</h4><p>‘등록 전 확인하기’에서 사진·상품명·가격·수량·판매 기간·설명을 모아 보여줍니다. 수정이 필요하면 입력 화면으로 돌아가고, 등록하면 완료 화면에서 상품을 다시 확인하거나 다른 상품 등록을 시작할 수 있습니다. <strong>입력 완료와 최종 등록을 구분</strong>해 확인할 기회를 제공합니다.</p></details></article><article class="pj5-design-module" id="market-meal"><header><p class="pj5-design-kicker">03 / 시장한끼</p><h3>식재료를 찾기 전에, 오늘 먹을 한 끼부터 고르기</h3><p class="pj5-module-lead">무엇을 살지 정하지 못한 구매자에게는 개별 상품 목록만으로 장보기를 시작하기 어렵습니다. <strong>메뉴를 진입점으로 삼고, 필요한 재료를 묶어 확인한 뒤 상품을 비교·선택하도록 했습니다.</strong></p></header><div class="pj5-meal-live"><iframe src="../Image/PJ5_images/prototype/meal.html?v=20261103-runtime" title="시장한끼 · 메뉴 선택, 레시피, 재료 선택과 장바구니" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>시장한끼 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>먹고 싶은 메뉴를 고른 뒤, 레시피와 필요한 재료 구매로 이어갈 수 있을까요?</p></div><h4>주변 시장에서 만들 수 있는 메뉴부터 제시하기</h4><p>첫 화면은 시장별 메뉴를 모아 보여줍니다. 시장을 먼저 고르거나 메뉴를 바로 선택할 수 있고, 메뉴 검색으로 선택지를 좁힙니다. <strong>상품명을 알아야 시작할 수 있는 장보기에서 메뉴를 고르는 장보기로 진입점을 넓혔습니다.</strong></p><h4>레시피 확인과 재료 선택을 별도 경로로 연결하기</h4><p>메뉴별 화면에서 필요한 재료를 확인한 뒤 ‘레시피 보기’ 또는 ‘필요한 재료 한 번에 고르기’를 선택합니다. 레시피에서는 조리 순서를 살펴보고 재료 선택으로 이동합니다. <strong>조리법을 먼저 알아보는 사람과 바로 장보려는 사람의 경로를 나눴습니다.</strong></p><h4>재료마다 상품을 고르고 선택 결과를 합산하기</h4><p>재료별로 판매 점포·가격·재고가 다른 상품을 비교하고 하나씩 선택하도록 했습니다. 정렬 기준을 바꾸거나 상품을 교체하면 <strong>총 상품 금액과 할인 금액이 함께 갱신</strong>됩니다. 담기 완료 뒤에는 장바구니를 확인하거나 메뉴 탐색을 계속할 수 있습니다. 여러 점포의 픽업 동선까지 해결한 것은 아니며, 상세 체험은 소고기 미역국 기준입니다.</p></details></article><article class="pj5-design-module" id="product-purchase"><header><p class="pj5-design-kicker">04 / 상품 확인과 구매</p><h3>싼 가격뿐 아니라, 수량과 방문 조건까지 확인하기</h3><p class="pj5-module-lead">구매자는 할인 폭이 커도 상품의 단위·남은 수량·가게 위치를 알 수 없으면 구매를 결정하기 어렵습니다. <strong>상품 정보와 점포 정보를 함께 제공하고, 수량 선택 이후 결제 또는 장바구니로 이어지도록 구성했습니다.</strong></p></header><div class="pj5-purchase-live"><iframe src="../Image/PJ5_images/prototype/purchase.html?v=20261103-runtime" title="상품 확인과 구매 · 상세, 수량 선택, 장바구니와 결제 방법" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>상품 확인과 구매 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>상품의 조건과 수량을 이해하고, 선택한 상품만 결제 단계로 넘길 수 있을까요?</p></div><h4>가격과 방문 조건을 같은 자리에서 확인하기</h4><p>상품 사진과 원산지, 점포·영업시간·거리, 판매 단위·재고를 함께 제공합니다. 할인 전 가격과 할인율·판매가를 구분해 <strong>얼마에 어느 정도의 양을 사는지</strong> 판단하도록 했습니다. 관심 상품 저장과 장바구니 진입도 상세 화면에서 가능합니다.</p><h4>수량을 고르는 순간 금액을 확인하기</h4><p>수량 선택은 하단 창에서 진행합니다. 재고 범위 안에서 수량을 바꾸면 상품 금액도 즉시 바뀝니다. <strong>바로 구매와 장바구니 담기를 분리</strong>해 하나만 구매할 때와 다른 상품을 함께 고를 때의 경로를 구분했습니다.</p><h4>장바구니 선택과 결제 금액을 일치시키기</h4><p>장바구니에서는 전체·개별 상품 선택과 수량 조절이 가능합니다. 선택된 상품만 합산해 총액과 할인 금액을 보여주고 결제 수단 선택으로 넘깁니다. 바로 구매는 해당 상품의 수량만 반영합니다. <strong>결제 전 금액과 선택 대상을 다시 확인</strong>하도록 했으며, 시안에서는 실제 결제와 주문을 진행하지 않습니다.</p></details></article><article class="pj5-design-module" id="sales-closing"><header><p class="pj5-design-kicker">05 / 상품 마감과 일괄 마감</p><h3>상품 하나의 종료와, 가게 전체 마감을 구분하기</h3><p class="pj5-module-lead">상품 하나의 판매를 끝낼 때와 등록된 상품을 모두 마감할 때는 적용 범위가 다릅니다. <strong>상품 단위 종료와 점포 단위 일괄 마감을 나누고, 마감 이후에는 구매자가 판매 중으로 오해하지 않도록 상태를 보여줍니다.</strong></p></header><div class="pj5-closing-live"><iframe src="../Image/PJ5_images/prototype/closing.html?v=20261103-runtime" title="상품 마감과 일괄 마감 · 개별 상품과 가게 일괄 마감" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>판매 종료와 일괄 마감 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>상품 하나와 가게 전체의 마감 범위를 혼동하지 않고 확인할 수 있을까요?</p></div><h4>마감을 시작하는 위치로 적용 범위를 구분하기</h4><p>개별 상품 상세에서는 ‘이 상품 마감하기’, 가게 상품 목록에서는 ‘판매 상품 일괄 마감’을 사용합니다. <strong>상품 하나의 판매를 종료하는 행동과 등록된 상품을 모두 마감하는 행동의 진입점을 분리</strong>했습니다.</p><h4>확인 창에서 대상과 영향을 설명하기</h4><p>개별 마감은 상품명과 남은 수량, 일괄 마감은 가게명과 판매 중인 상품 수를 표시합니다. 새 구매가 불가능해진다는 영향을 함께 안내하고, <strong>‘돌아가기’와 ‘상품 마감하기·모두 마감하기’를 구분</strong>해 실행 전에 범위를 점검하도록 했습니다.</p><h4>완료 이후 실제 상태 차이를 보여주기</h4><p>개별 마감 뒤에는 해당 상품에 판매 종료를 표시하고 다른 상품의 판매는 유지합니다. 일괄 마감 뒤에는 <strong>판매할 상품이 없는 ‘상품 준비 중’ 상태</strong>를 보여줍니다. 가게 소개와 영업시간은 그대로 남겨 상품 판매 상태와 점포 정보를 구분합니다.</p></details></article><details class="detail-toggle pj5-design-archive"><summary>IA · 화면 정의서 · 데이터 구조 자세히 보기</summary><div class="toggle-body">        <!-- 001 -->
+    <section class="detail-section pj5-editorial" id="ch06"><div class="detail-container detail-copy"><div class="section-head"><p class="detail-section-label"><span class="label-num">06</span>Design</p><h2>방문 전의 판단부터, 마감 후의 상태까지</h2><p class="detail-headline">구매자와 판매자가 결정해야 하는 순간을 화면으로 연결했습니다</p></div><p>구매자는 짧은 시간 안에 살 상품과 방문할 시장을 고르고, 판매자는 마감 전에 남은 상품을 등록하고 관리해야 합니다. 다섯 가지 핵심 흐름에서 필요한 정보와 다음 행동이 어떻게 이어지는지 정리했습니다.</p><article class="pj5-design-module pj5-home-editorial" id="buyer-explore"><header><p class="pj5-design-kicker">01 / 메인·주변 시장 탐색</p><h3>어디로 갈지, 방문하기 전에 판단할 수 있도록</h3><p class="pj5-module-lead"><strong>구매자·판매자 토글로 역할별 홈과 메뉴를 전환</strong>합니다. 구매자는 주변 시장을 탐색하고, 판매자는 판매 현황과 상품 관리를 이어갈 수 있도록 구성했습니다.</p></header><div class="pj5-explore-live"><iframe src="../Image/PJ5_images/prototype/explore.html?v=20261103-runtime" title="잇담 주변 시장 탐색 · 지도와 시장 상품 둘러보기" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>메인과 주변 시장 탐색 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>하나의 앱에서 역할을 바꾸고, 필요한 행동을 바로 찾을 수 있을까요?</p></div><h4>역할을 바꾸면 홈과 메뉴도 함께 바뀌도록</h4><p>구매자·판매자 토글을 공통 진입점으로 두었습니다. <strong>구매자는 지도와 시장 상품을, 판매자는 판매 현황과 상품 관리를 보도록</strong> 홈과 하단 메뉴를 함께 전환합니다. 판매자 홈에서는 선택한 기간의 판매 금액과 판매 상품을 확인하고 상품 등록·관리로 이동할 수 있습니다.</p><h4>시장 위치와 판매 상품을 함께 비교하기</h4><p>지도에서는 시장 핀과 현재 위치를 구분하고, 시장을 선택하면 하단 카드의 이름·거리·상품 미리보기가 바뀝니다. <strong>어디에 있는지와 무엇을 살 수 있는지를 같은 화면에서 판단</strong>하도록 구성했습니다. 검색과 필터로 탐색 범위를 좁히고 관심 시장을 저장할 수도 있습니다.</p><h4>시장 선택을 상품 탐색으로 연결하기</h4><p>카드의 ‘마감 상품 보기’를 누르면 선택한 시장의 상품 목록으로 이어집니다. 목록은 <strong>할인율 높은 상품·마감 임박·평점 높은 가게</strong>로 나눠 구매 기준을 구분했습니다. 시장 안에서는 상품 검색과 전체 보기를 사용하고, 뒤로 가면 다시 지도로 돌아갑니다.</p></details></article><article class="pj5-design-module pj5-register-module" id="seller-register"><header><p class="pj5-design-kicker">02 / 판매자 상품 등록</p><h3>입력은 줄이고, 판매자가 확인해야 할 정보는 남기기</h3><p class="pj5-module-lead"><strong>사진 촬영부터 정보 입력, 최종 확인과 완료까지</strong> 연결했습니다. 화면 안에서 직접 입력하거나, 오른쪽 단계 버튼으로 각 화면을 확인할 수 있습니다.</p></header><div class="pj5-register-live"><iframe src="../Image/PJ5_images/prototype/register.html#photo" title="잇담 상품 등록 인터랙션 시안 · 사진 촬영 안내부터 등록 완료까지" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>상품 등록 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>사진으로 입력 부담을 줄이면서도, 판매자가 정보를 확인하고 등록할 수 있을까요?</p></div><h4>사진 안내에서 정보 확인으로 이어가기</h4><p>사진을 중앙에 선명하게 담도록 안내한 뒤 촬영 또는 앨범 선택으로 등록을 시작합니다. 인식된 상품명은 수정할 수 있는 입력값으로 두어 <strong>자동 입력을 판매자가 확인하는 단계</strong>를 남겼습니다.</p><h4>상품 정보와 판매 조건을 나누기</h4><p>카테고리·원산지·판매 단위는 선택형으로, 수량·할인 전 가격은 숫자 입력으로 구성했습니다. 외국산을 선택하면 국가를 고르고, 할인율과 판매 기간도 설정합니다. <strong>할인 전 가격과 할인율을 바꾸면 판매가가 자동으로 갱신</strong>되어 계산 부담을 줄입니다.</p><h4>등록 전에 실제 노출 내용을 확인하기</h4><p>‘등록 전 확인하기’에서 사진·상품명·가격·수량·판매 기간·설명을 모아 보여줍니다. 수정이 필요하면 입력 화면으로 돌아가고, 등록하면 완료 화면에서 상품을 다시 확인하거나 다른 상품 등록을 시작할 수 있습니다. <strong>입력 완료와 최종 등록을 구분</strong>해 확인할 기회를 제공합니다.</p></details></article><article class="pj5-design-module" id="market-meal"><header><p class="pj5-design-kicker">03 / 시장한끼</p><h3>식재료를 찾기 전에, 오늘 먹을 한 끼부터 고르기</h3><p class="pj5-module-lead">무엇을 살지 정하지 못한 구매자에게는 개별 상품 목록만으로 장보기를 시작하기 어렵습니다. <strong>메뉴를 진입점으로 삼고, 필요한 재료를 묶어 확인한 뒤 상품을 비교·선택하도록 했습니다.</strong></p></header><div class="pj5-meal-live"><iframe src="../Image/PJ5_images/prototype/meal.html?v=20261103-runtime" title="시장한끼 · 메뉴 선택, 레시피, 재료 선택과 장바구니" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>시장한끼 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>먹고 싶은 메뉴를 고른 뒤, 레시피와 필요한 재료 구매로 이어갈 수 있을까요?</p></div><h4>주변 시장에서 만들 수 있는 메뉴부터 제시하기</h4><p>첫 화면은 시장별 메뉴를 모아 보여줍니다. 시장을 먼저 고르거나 메뉴를 바로 선택할 수 있고, 메뉴 검색으로 선택지를 좁힙니다. <strong>상품명을 알아야 시작할 수 있는 장보기에서 메뉴를 고르는 장보기로 진입점을 넓혔습니다.</strong></p><h4>레시피 확인과 재료 선택을 별도 경로로 연결하기</h4><p>메뉴별 화면에서 필요한 재료를 확인한 뒤 ‘레시피 보기’ 또는 ‘필요한 재료 한 번에 고르기’를 선택합니다. 레시피에서는 조리 순서를 살펴보고 재료 선택으로 이동합니다. <strong>조리법을 먼저 알아보는 사람과 바로 장보려는 사람의 경로를 나눴습니다.</strong></p><h4>재료마다 상품을 고르고 선택 결과를 합산하기</h4><p>재료별로 판매 점포·가격·재고가 다른 상품을 비교하고 하나씩 선택하도록 했습니다. 정렬 기준을 바꾸거나 상품을 교체하면 <strong>총 상품 금액과 할인 금액이 함께 갱신</strong>됩니다. 담기 완료 뒤에는 장바구니를 확인하거나 메뉴 탐색을 계속할 수 있습니다.</p></details></article><article class="pj5-design-module" id="product-purchase"><header><p class="pj5-design-kicker">04 / 상품 확인과 구매</p><h3>싼 가격뿐 아니라, 수량과 방문 조건까지 확인하기</h3><p class="pj5-module-lead">구매자는 할인 폭이 커도 상품의 단위·남은 수량·가게 위치를 알 수 없으면 구매를 결정하기 어렵습니다. <strong>상품 정보와 점포 정보를 함께 제공하고, 수량 선택 이후 결제 또는 장바구니로 이어지도록 구성했습니다.</strong></p></header><div class="pj5-purchase-live"><iframe src="../Image/PJ5_images/prototype/purchase.html?v=20261103-runtime" title="상품 확인과 구매 · 상세, 수량 선택, 장바구니와 결제 방법" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>상품 확인과 구매 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>상품의 조건과 수량을 이해하고, 선택한 상품만 결제 단계로 넘길 수 있을까요?</p></div><h4>가격과 방문 조건을 같은 자리에서 확인하기</h4><p>상품 사진과 원산지, 점포·영업시간·거리, 판매 단위·재고를 함께 제공합니다. 할인 전 가격과 할인율·판매가를 구분해 <strong>얼마에 어느 정도의 양을 사는지</strong> 판단하도록 했습니다. 관심 상품 저장과 장바구니 진입도 상세 화면에서 가능합니다.</p><h4>수량을 고르는 순간 금액을 확인하기</h4><p>수량 선택은 하단 창에서 진행합니다. 재고 범위 안에서 수량을 바꾸면 상품 금액도 즉시 바뀝니다. <strong>바로 구매와 장바구니 담기를 분리</strong>해 하나만 구매할 때와 다른 상품을 함께 고를 때의 경로를 구분했습니다.</p><h4>장바구니 선택과 결제 금액을 일치시키기</h4><p>장바구니에서는 전체·개별 상품 선택과 수량 조절이 가능합니다. 선택된 상품만 합산해 총액과 할인 금액을 보여주고 결제 수단 선택으로 넘깁니다. 바로 구매는 해당 상품의 수량만 반영합니다. <strong>결제 전 금액과 선택 대상을 다시 확인</strong>하도록 했으며, 시안에서는 실제 결제와 주문을 진행하지 않습니다.</p></details></article><article class="pj5-design-module" id="sales-closing"><header><p class="pj5-design-kicker">05 / 상품 마감과 일괄 마감</p><h3>상품 하나의 종료와, 가게 전체 마감을 구분하기</h3><p class="pj5-module-lead">상품 하나의 판매를 끝낼 때와 등록된 상품을 모두 마감할 때는 적용 범위가 다릅니다. <strong>상품 단위 종료와 점포 단위 일괄 마감을 나누고, 마감 이후에는 구매자가 판매 중으로 오해하지 않도록 상태를 보여줍니다.</strong></p></header><div class="pj5-closing-live"><iframe src="../Image/PJ5_images/prototype/closing.html?v=20261103-runtime" title="상품 마감과 일괄 마감 · 개별 상품과 가게 일괄 마감" loading="lazy"></iframe></div><details class="pj5-screen-process"><summary>판매 종료와 일괄 마감 화면의 설계 과정 보기</summary><div class="pj5-process-question"><span>설계에서 고민한 것</span><p>상품 하나와 가게 전체의 마감 범위를 혼동하지 않고 확인할 수 있을까요?</p></div><h4>마감을 시작하는 위치로 적용 범위를 구분하기</h4><p>개별 상품 상세에서는 ‘이 상품 마감하기’, 가게 상품 목록에서는 ‘판매 상품 일괄 마감’을 사용합니다. <strong>상품 하나의 판매를 종료하는 행동과 등록된 상품을 모두 마감하는 행동의 진입점을 분리</strong>했습니다.</p><h4>확인 창에서 대상과 영향을 설명하기</h4><p>개별 마감은 상품명과 남은 수량, 일괄 마감은 가게명과 판매 중인 상품 수를 표시합니다. 새 구매가 불가능해진다는 영향을 함께 안내하고, <strong>‘돌아가기’와 ‘상품 마감하기·모두 마감하기’를 구분</strong>해 실행 전에 범위를 점검하도록 했습니다.</p><h4>완료 이후 실제 상태 차이를 보여주기</h4><p>개별 마감 뒤에는 해당 상품에 판매 종료를 표시하고 다른 상품의 판매는 유지합니다. 일괄 마감 뒤에는 <strong>판매할 상품이 없는 ‘상품 준비 중’ 상태</strong>를 보여줍니다. 가게 소개와 영업시간은 그대로 남겨 상품 판매 상태와 점포 정보를 구분합니다.</p></details></article><details class="detail-toggle pj5-design-archive"><summary>IA · 화면 정의서 · 데이터 구조 자세히 보기</summary><div class="toggle-body">        <!-- 001 -->
         <div class="subsection">
 
           <div class="subsection-head">
@@ -1565,79 +1405,6 @@
               </tbody>
             </table>
           </div>
-
-          <p>현재 화면을 기준으로 구매자 메인·판매자 메인·시장한끼·상품 상세·상품 등록의 영역과 동작을 정리했습니다. 화면 미리보기와 정의를 함께 보고, 구현 시 처리할 예외 조건은 별도로 확인할 수 있습니다.</p>
-          <details class="detail-toggle pj5-spec-library">
-            <summary>현재 화면 기준 설계서 5종</summary>
-            <div class="toggle-body">
-              <p class="pj5-spec-intro">화면별 영역 · 동작 · 예외 조건</p>
-              <details class="pj5-spec-sheet" open>
-                <summary><span class="pj5-spec-index">01</span><span>구매자 메인<small>FLW_HOM_001</small></span><span class="pj5-spec-expand" aria-hidden="true">＋</span></summary>
-                <div class="pj5-spec-layout">
-                  <div class="pj5-spec-preview"><div class="pj5-spec-device"><iframe src="../Image/PJ5_images/prototype/spec/explore.html" title="구매자 메인 현재 화면 미리보기" loading="lazy"></iframe></div><p>현재 시안 · 화면 내부 스크롤 가능</p></div>
-                  <div class="pj5-spec-definitions"><ol>
-<li><span>01</span><div><h4>헤더와 역할 전환</h4><p>지역명·장바구니·알림을 표시합니다. 구매자·판매자 토글을 바꾸면 해당 역할의 홈과 하단 메뉴로 전환합니다.</p></div></li>
-<li><span>02</span><div><h4>시장 검색과 필터</h4><p>시장명을 검색하고 전체 시장·마감 상품·가까운 순으로 탐색 조건을 선택합니다.</p></div></li>
-<li><span>03</span><div><h4>지도와 시장 선택</h4><p>현재 위치와 시장 핀을 구분합니다. 핀을 누르면 선택한 시장과 하단 카드가 함께 바뀝니다.</p></div></li>
-<li><span>04</span><div><h4>선택 시장 카드</h4><p>시장명·거리·대표 사진·마감 상품 수와 상품 미리보기를 제공합니다. 마감 상품 보기로 해당 시장 목록에 진입합니다.</p></div></li>
-<li><span>05</span><div><h4>관심 시장과 하단 메뉴</h4><p>관심 시장을 저장할 수 있습니다. 시장한끼·탐색·홈·주문 내역·마이페이지로 주요 경로를 구분합니다.</p></div></li>
-</ol><div class="pj5-spec-boundary"><strong>구현 범위와 예외 조건</strong><p>지도·거리·상품은 예시 데이터입니다. 실제 위치 권한 요청과 지도 API는 연결하지 않았습니다. 위치 권한 거부 시 안내와 재요청 경로는 구현 시 처리할 예외 조건입니다.</p></div></div>
-                </div>
-              </details>
-              <details class="pj5-spec-sheet">
-                <summary><span class="pj5-spec-index">02</span><span>판매자 메인<small>FLW_SEL_001</small></span><span class="pj5-spec-expand" aria-hidden="true">＋</span></summary>
-                <div class="pj5-spec-layout">
-                  <div class="pj5-spec-preview"><div class="pj5-spec-device"><iframe src="../Image/PJ5_images/prototype/spec/explore-seller.html" title="판매자 메인 현재 화면 미리보기" loading="lazy"></iframe></div><p>현재 시안 · 화면 내부 스크롤 가능</p></div>
-                  <div class="pj5-spec-definitions"><ol>
-<li><span>01</span><div><h4>점포 정보와 역할 전환</h4><p>시장명과 가게명을 표시합니다. 토글로 구매자 홈에 돌아갈 수 있으며 판매자 전용 하단 메뉴를 제공합니다.</p></div></li>
-<li><span>02</span><div><h4>판매 현황·판매 리스트</h4><p>판매 현황은 기간별 금액과 카테고리 비중을, 판매 리스트는 판매한 상품·수량·금액을 보여줍니다.</p></div></li>
-<li><span>03</span><div><h4>기간 선택과 판매 금액</h4><p>일·주·월 버튼으로 선택 기간의 예시 판매액을 확인합니다. 거래 기록으로 바로 확인할 기본 현황입니다.</p></div></li>
-<li><span>04</span><div><h4>성장 인사이트 진입</h4><p>비교·추세 분석과 구독 관리는 Update 1 범위입니다. 현재 버튼은 후속 기능 안내를 표시합니다.</p></div></li>
-<li><span>05</span><div><h4>등록·관리 진입</h4><p>상품 등록과 상품 관리 버튼을 구분합니다. 현재 메인 시안에서는 해당 흐름의 위치를 안내합니다.</p></div></li>
-</ol><div class="pj5-spec-boundary"><strong>구현 범위와 예외 조건</strong><p>판매액·판매 내역·카테고리 비중은 디자인 확인용 예시입니다. 거래 집계 서버와 심화 인사이트는 연결하지 않았습니다.</p></div></div>
-                </div>
-              </details>
-              <details class="pj5-spec-sheet">
-                <summary><span class="pj5-spec-index">03</span><span>시장한끼 장보기<small>FLW_MKT_MEAL_001</small></span><span class="pj5-spec-expand" aria-hidden="true">＋</span></summary>
-                <div class="pj5-spec-layout">
-                  <div class="pj5-spec-preview"><div class="pj5-spec-device"><iframe src="../Image/PJ5_images/prototype/spec/meal.html" title="시장한끼 장보기 현재 화면 미리보기" loading="lazy"></iframe></div><p>현재 시안 · 화면 내부 스크롤 가능</p></div>
-                  <div class="pj5-spec-definitions"><ol>
-<li><span>01</span><div><h4>시장별 메뉴 탐색</h4><p>가까운 시장별로 만들 수 있는 메뉴를 제공합니다. 시장을 먼저 선택하거나 메뉴를 직접 고를 수 있습니다.</p></div></li>
-<li><span>02</span><div><h4>메뉴 검색</h4><p>메뉴명으로 선택지를 좁힙니다. 상세 구매 흐름은 소고기 미역국 예시를 기준으로 구성했습니다.</p></div></li>
-<li><span>03</span><div><h4>레시피와 재료 경로</h4><p>메뉴 선택 뒤 레시피 보기와 재료 선택을 구분합니다. 레시피의 조리 순서를 확인한 뒤에도 재료 선택으로 이동합니다.</p></div></li>
-<li><span>04</span><div><h4>재료별 상품 비교</h4><p>재료마다 점포·가격·재고를 확인하고 상품을 하나씩 고릅니다. 상품 교체와 정렬 변경을 지원합니다.</p></div></li>
-<li><span>05</span><div><h4>총액과 담기 완료</h4><p>선택한 재료의 상품 금액·할인 금액을 합산합니다. 담기 완료 뒤 장바구니 확인 또는 메뉴 탐색을 선택합니다.</p></div></li>
-</ol><div class="pj5-spec-boundary"><strong>구현 범위와 예외 조건</strong><p>시장·가격·재고와 레시피는 시안용 예시입니다. 기본 양념은 별도 준비하며, 여러 점포의 수령 동선을 최적화하는 기능과 실제 주문은 연결하지 않았습니다.</p></div></div>
-                </div>
-              </details>
-              <details class="pj5-spec-sheet">
-                <summary><span class="pj5-spec-index">04</span><span>상품 상세·구매<small>FLW_PRD_001</small></span><span class="pj5-spec-expand" aria-hidden="true">＋</span></summary>
-                <div class="pj5-spec-layout">
-                  <div class="pj5-spec-preview"><div class="pj5-spec-device"><iframe src="../Image/PJ5_images/prototype/spec/purchase.html" title="상품 상세·구매 현재 화면 미리보기" loading="lazy"></iframe></div><p>현재 시안 · 화면 내부 스크롤 가능</p></div>
-                  <div class="pj5-spec-definitions"><ol>
-<li><span>01</span><div><h4>상품 사진과 관심 저장</h4><p>상품 사진과 원산지를 보여주며 관심 상품을 저장할 수 있습니다.</p></div></li>
-<li><span>02</span><div><h4>가격·단위·재고</h4><p>할인 전 가격·할인율·판매가와 판매 단위를 구분하고, 구매 가능한 남은 수량을 표시합니다.</p></div></li>
-<li><span>03</span><div><h4>점포와 수령 조건</h4><p>가게명·영업시간·시장과 도보 거리를 제공합니다. 수령할 점포와 방문 전 확인할 조건을 안내합니다.</p></div></li>
-<li><span>04</span><div><h4>수량 선택</h4><p>하단 창에서 재고 범위 안으로 수량을 조절합니다. 수량에 따라 금액을 갱신하고 바로 구매·장바구니 담기를 구분합니다.</p></div></li>
-<li><span>05</span><div><h4>장바구니와 결제 확인</h4><p>선택 상품과 수량에 맞게 총액·할인 금액을 계산합니다. 바로 구매는 해당 상품 수량만 결제 수단 선택에 반영합니다.</p></div></li>
-</ol><div class="pj5-spec-boundary"><strong>구현 범위와 예외 조건</strong><p>실제 결제와 주문은 진행되지 않습니다. 재고 소진 시 구매 비활성화, 동시 구매에 따른 재고 재확인은 구현 시 처리할 예외 조건입니다.</p></div></div>
-                </div>
-              </details>
-              <details class="pj5-spec-sheet">
-                <summary><span class="pj5-spec-index">05</span><span>판매자 상품 등록<small>FLW_SEL_REG_001</small></span><span class="pj5-spec-expand" aria-hidden="true">＋</span></summary>
-                <div class="pj5-spec-layout">
-                  <div class="pj5-spec-preview"><div class="pj5-spec-device"><iframe src="../Image/PJ5_images/prototype/spec/register.html#form" title="판매자 상품 등록 현재 화면 미리보기" loading="lazy"></iframe></div><p>현재 시안 · 화면 내부 스크롤 가능</p></div>
-                  <div class="pj5-spec-definitions"><ol>
-<li><span>01</span><div><h4>사진 촬영·앨범 선택</h4><p>상품이 선명하게 담기도록 촬영 방법을 안내합니다. 촬영 또는 앨범 선택으로 정보 입력을 시작합니다.</p></div></li>
-<li><span>02</span><div><h4>제안 정보 확인</h4><p>사진 인식 예시로 상품명·카테고리를 제안하고 판매자가 확인·수정할 수 있게 합니다.</p></div></li>
-<li><span>03</span><div><h4>판매 조건 입력</h4><p>원산지·판매 단위를 선택하고 수량·할인 전 가격을 입력합니다. 외국산 선택 시 국가를 추가로 고릅니다.</p></div></li>
-<li><span>04</span><div><h4>판매가·판매 기간</h4><p>할인율에 따라 판매가를 자동 계산합니다. 판매 기간이 지나면 판매가 종료된다는 조건을 안내합니다.</p></div></li>
-<li><span>05</span><div><h4>확인·수정·등록 완료</h4><p>등록 전 확인에서 사진·상품명·가격·수량·기간·설명을 모아 보여줍니다. 수정 경로와 최종 등록을 분리합니다.</p></div></li>
-</ol><div class="pj5-spec-boundary"><strong>구현 범위와 예외 조건</strong><p>촬영은 예시 사진으로 진행하며 실제 AI 인식·서버 등록은 연결하지 않았습니다. 인식 실패 시 직접 입력, 필수값 누락 시 안내는 구현 시 처리할 예외 조건입니다.</p></div></div>
-                </div>
-              </details>
-            </div>
-          </details>
 
         </div>
 
@@ -1848,7 +1615,7 @@
         <p>
           사용성 테스트에서 가장 위험한 건 끝나고 나서 결과를 좋게 해석하는
           것입니다. 그래서 프로토타입을 열기 전에,
-          <strong>무엇을 성공으로 볼지부터 숫자로 못 박았습니다.</strong>
+          <strong>과업마다 무엇을 성공으로 볼지 기준을 먼저 정했습니다.</strong>
         </p>
 
         <div class="formula-block">
@@ -1866,13 +1633,13 @@
 
         <p class="testing-rule-note">
   기능마다 이런 카드를 만들었습니다. 탐색부터 장바구니 담기까지는 1분, 첫 진입점 도달은 10초였습니다.
-  성장 인사이트는 기준이 조금 달랐습니다.
+  판매 기록을 비교·추세로 분석해 보여주는 유료 구독 기능인 심화 인사이트는 기준이 조금 달랐습니다.
   <strong>“1원이라도 낼 의향이 있으면 Y.”</strong>
-  유료 기능의 가능성을 탐색하기 위한 질문이었으며, 지불 의향을 실제 구매나 수익성이 검증된 결과로 해석하지 않았습니다.
+
 </p>
 
         <p>
-          진행 중에는 힌트나 유도 질문 없이 상황을 제시했습니다. <strong>과업별로 사전에 정한 시간 기준의 충족 여부를 Y/N으로 기록했습니다.</strong> 다만 정확한 소요 시간은 모든 참여자에게 기록하지 않아, 평균 소요 시간은 산출하지 않았습니다. 아래에서는 이해도 응답과 인터뷰 내용을 중심으로 결과를 정리했습니다.
+          진행 중에는 힌트나 유도 질문 없이 상황을 제시했습니다. <strong>시간 기준은 참여자가 어디에서 멈추고 망설이는지 관찰하는 기준으로 사용했습니다.</strong> 결과는 이해도 응답과 인터뷰 내용을 중심으로 정리했습니다.
         </p>
 
         <div class="flow">
@@ -1915,7 +1682,7 @@
             <td><span class="yn y">Y</span> 긍정 <span class="yn n">N</span> 중립·부정</td>
           </tr>
           <tr>
-            <th scope="row">SC-1. 성장 인사이트 확인</th>
+            <th scope="row">SC-1. 심화 인사이트 확인</th>
             <td>랜딩 확인 후 지불 의향</td>
             <td><span class="yn y">Y</span> 1원이라도 낼 의향 있음 <span class="yn n">N</span> 구매 가치 없음</td>
           </tr>
@@ -1984,10 +1751,10 @@
         </dl>
       </li>
       <li>
-        <p class="scn-q"><span class="scn-tag">S4</span>판매자로서 “성장 인사이트” 기능을 찾아 설명을 확인해주세요.</p>
+        <p class="scn-q"><span class="scn-tag">S4</span>판매자로서 “심화 인사이트” 기능을 찾아 설명을 확인해주세요.</p>
         <dl class="scn-meta">
           <dt>멈춤</dt><dd>적절 조치 경로 찾음 또는 3분 경과</dd>
-          <dt>기록</dt><dd>구매자 → 판매자 토글 전환 10초 이내 (Y/N) · 성장 인사이트 버튼 클릭 10초 이내 (Y/N)</dd>
+          <dt>기록</dt><dd>구매자 → 판매자 토글 전환 10초 이내 (Y/N) · 심화 인사이트 버튼 클릭 10초 이내 (Y/N)</dd>
         </dl>
       </li>
     </ol>
@@ -2003,9 +1770,9 @@
           ‘시장한끼’를 설명할 수 있었던 응답은 <strong>15명 중 11명</strong>으로 정리됐습니다.
           다만 이해하기 쉽다는 반응이, 일상에서 계속 쓰겠다는 뜻은 아니었습니다.</p>
           <div class="compare-table-wrap"><table class="compare-table matrix-table pj5-ut-evidence">
-            <thead><tr><th scope="col">확인한 항목</th><th scope="col">결과지에 기록된 응답</th><th scope="col">해석과 한계</th></tr></thead>
-            <tbody><tr><th scope="row">서비스 즉시 이해</th><td>12 / 15명</td><td>랜딩에서 서비스 개요를 이해한 응답입니다. 과업 성공률과는 구분합니다.</td></tr>
-            <tr><th scope="row">시장한끼 설명 가능</th><td>11 / 15명</td><td>기능을 설명할 수 있었던 응답입니다. 실제 구매나 재사용을 입증하지는 않습니다.</td></tr></tbody>
+            <thead><tr><th scope="col">확인한 항목</th><th scope="col">결과지에 기록된 응답</th><th scope="col">해석</th></tr></thead>
+            <tbody><tr><th scope="row">서비스 즉시 이해</th><td>12 / 15명</td><td>랜딩에서 서비스 개요를 이해한 응답입니다.</td></tr>
+            <tr><th scope="row">시장한끼 설명 가능</th><td>11 / 15명</td><td>기능을 설명할 수 있었던 응답입니다.</td></tr></tbody>
           </table></div>
 
           <p style="margin-top: 32px;">화면 설계와 연결해 볼 때 인상 깊었던 건 <strong>구매와 판매에서 각각 지켜야 할 가치가 달랐다</strong>는 점입니다.
@@ -2013,7 +1780,7 @@
           반면 점포별 픽업과 반복 등록은 여전히 부담으로 남았습니다.</p>
           <div class="compare-table-wrap"><table class="compare-table pj5-ut-evidence">
             <thead><tr><th scope="col">흐름</th><th scope="col">긍정 반응과 남은 문제</th><th scope="col">현재 설계에서 보여주는 것</th></tr></thead>
-            <tbody><tr><th scope="row">시장한끼</th><td>레시피 기반 묶음구매가 차별점으로 언급됐습니다. 다만 재료를 받을 매장 위치를 알아야 하고, 여러 점포를 돌아야 한다는 부담도 있었습니다.</td><td>메뉴 → 레시피 → 재료별 상품 선택 → 총액 확인을 연결했습니다. 여러 점포의 픽업 동선 문제까지 해결한 것은 아닙니다.</td></tr>
+            <tbody><tr><th scope="row">시장한끼</th><td>레시피 기반 묶음구매가 차별점으로 언급됐습니다. 다만 재료를 받을 매장 위치를 알아야 하고, 여러 점포를 돌아야 한다는 부담도 있었습니다.</td><td>메뉴 → 레시피 → 재료별 상품 선택 → 총액 확인을 연결했습니다.</td></tr>
             <tr><th scope="row">상품 등록</th><td>AI가 타이핑 부담을 줄여준다는 반응과, 매일 여러 상품을 반복 등록하기 번거롭다는 의견이 함께 있었습니다.</td><td>자동 인식 결과를 확인·수정하고 선택형 입력과 판매가 자동 계산을 사용하도록 구성했습니다. 반복 등록을 줄이는 프리셋은 후속 과제로 남겼습니다.</td></tr>
             <tr><th scope="row">상품 마감</th><td>개별·일괄·자동 마감에서 선택권을 준다는 점이 장점으로 언급됐습니다.</td><td>현재 시안에서는 개별·일괄 마감을 직접 비교할 수 있습니다. 확인 창에 대상과 영향을 표시했으며, 자동 마감은 상품 등록의 판매 기간으로 안내합니다.</td></tr></tbody>
           </table></div>
@@ -2021,9 +1788,9 @@
           <h4 style="margin-top: 32px;">신선도 정보와 등록 부담 사이의 과제가 남았습니다</h4>
           <p>구매자는 사진만으로 신선도를 판단하기 어렵다고 했고, 판매자는 영업 중 입력 부담을 우려했습니다. 신선도 정보는 필요하지만, 입력 항목을 늘리는 것만으로 해결하기는 어려웠습니다. <strong>어떤 정보를 어떤 방식으로 제공할지, 구매자의 판단과 판매자의 입력 부담을 함께 검증할 과제로 남겼습니다.</strong></p>
 
-          <p style="margin-top: 32px;">가장 중요한 한계는 서비스 전체에 대한 의견에서 나왔습니다.
+          <p style="margin-top: 32px;">가장 중요한 의견은 서비스 전체에 대한 평가에서 나왔습니다.
           <strong>가격과 기능에 대한 긍정 평가와 별개로, 인터뷰에서는 꼭 써야 할 이유가 약하다는 의견도 나왔습니다.</strong></p>
-          <p class="detail-quote">“내게는 필수 서비스는 아님”<br>“시장한끼 말고는 ‘꼭 써야 할 이유’가 약함”</p>
+          <p class="detail-quote">“시장한끼 말고는 ‘꼭 써야 할 이유’가 약하다”</p>
           <p>그래서 다음에는 기능을 더하기보다, <strong>누가 어떤 상황에서 잇담을 다시 찾는지 확인하고, 그 상황에서 계속 쓰고 싶은 서비스로 개선해야 한다고 보았습니다.</strong></p>
         </div>
 
@@ -2046,22 +1813,8 @@
           </p>
 
           <p>
-            거래가 늘었다는 사실만으로 폐기 감소를 설명할 수 없다는 지적이었습니다. 그래서 <strong>거래 연결과 실제 폐기 감소를 구분해 확인해야 한다</strong>고 보았습니다.
+            거래가 늘었다는 사실만으로 폐기 감소를 설명할 수 없다는 지적이었습니다. 이 의견을 반영해, <strong>거래액과 함께 등록된 폐기 위험 상품 중 실제로 팔린 비율인 판매 전환율을 핵심 지표로 두었습니다.</strong>
           </p>
-
-          <p>
-            이 의견을 반영해, <strong>거래액과 함께 폐기 위험 상품의 판매 전환율을 핵심 지표로 두었습니다.</strong> 판매 전환율은 등록된 폐기 위험 상품 중 실제로 팔린 비율입니다. 이 지표로 확인하려는 것은 <strong>폐기 위험 상품을 실제 거래로 연결했는지</strong>입니다. 실제 폐기량이 줄었는지는 판매 이후의 소비·폐기 여부를 별도로 확인해야 합니다.
-          </p>
-
-          <p>
-            <strong>온라인 판매가 준비 물량을 늘리는지도 별도로 확인해야 합니다.</strong> 초기 실증에서는 참여 점포의 서비스 도입 전후 준비 물량·판매량·폐기량을 함께 기록하고, 요일과 계절 등 판매 조건의 차이도 살펴볼 계획입니다. 판매 전환율이 높아졌더라도 준비 물량과 폐기량이 함께 늘었다면, 폐기 감소 효과가 있었다고 판단하지 않겠습니다.
-          </p>
-
-          <div class="flow">
-            <span class="flow-step">등록된 폐기 위험 상품</span>
-            <span class="flow-arrow" aria-hidden="true">→</span>
-            <span class="flow-step">실제 판매 전환 60% 이상</span>
-          </div>
 
         </div>
 
@@ -2134,97 +1887,11 @@
 
         <p>시장 안 점포의 상세 위치 안내는 운영 데이터 축적과 별개로 점포 위치 정보 확보가 필요합니다. 현장 정보를 수집한 뒤 픽업 동선 개선에 반영할 계획입니다.</p>
 
-
-        <!-- 001 -->
-        <div class="subsection">
-
-          <div class="subsection-head">
-            <span class="subsection-number">001</span>
-            <h3>언제 할지가 아니라, 누가 무엇을 할지까지 정했습니다</h3>
-          </div>
-
-          <p>
-            <strong>프런트엔드·백엔드·품질 검증·데이터 영역으로 작업을 나누고,</strong> 마일스톤 4개로 개발 계획을 정리했습니다. M2는 판매 현황을 포함한 MVP 출시 계획입니다. 상품·행동 기록을 남기는 구조도 초기 설계에 포함했습니다. M3는 운영 데이터 확보 후 Update 1의 심화 인사이트·구독 관리를 준비하는 단계이며, M4는 Update 2의 추천 기능 도입 계획입니다. 그 밖의 초기 개선과 Update 3의 외부 협약 과제는 앞의 조건별 로드맵으로 관리합니다.
-          </p>
-
-          <div class="compare-table-wrap">
-            <table class="compare-table">
-              <thead>
-                <tr>
-                  <th scope="col"></th>
-                  <th scope="col">M1</th>
-                  <th scope="col" class="is-own">M2</th>
-                  <th scope="col">M3</th>
-                  <th scope="col" class="is-own">M4</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr>
-                  <th scope="row">목표</th>
-                  <td>AI 인식 + 판매자 로직</td>
-                  <td class="is-own">구매자 로직</td>
-                  <td>Update 1 · 심화 인사이트 준비<br /><small>운영 데이터 확보 후 착수</small></td>
-                  <td class="is-own">Update 2 · 추천 기능</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">FE</th>
-                  <td>사진 업로드 UI</td>
-                  <td class="is-own">시장한끼 구매 UX</td>
-                  <td>인사이트 대시보드</td>
-                  <td class="is-own">추천 상품 UI</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">BE</th>
-                  <td>이미지 업로드 API</td>
-                  <td class="is-own">레시피 기반 묶음 정렬</td>
-                  <td>상권 단위 집계 API</td>
-                  <td class="is-own">로그 기반 추천 API</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">QA</th>
-                  <td>AI 실패 시 시나리오</td>
-                  <td class="is-own">주문량 초과 오류</td>
-                  <td>인사이트 정합성 검증</td>
-                  <td class="is-own">추천 오류 예외 처리</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">Data</th>
-                  <td>인식 성공 지표 분석</td>
-                  <td class="is-own">MVP 핵심 지표 산출 기준 정의</td>
-                  <td>기준 데이터셋 구축</td>
-                  <td class="is-own">추천 성과 지표 정의</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">출시</th>
-                  <td>—</td>
-                  <td class="is-own">MVP 출시</td>
-                  <td>—</td>
-                  <td class="is-own">Update 2<br /><small>데이터 기반 기능 도입</small></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <p class="detail-quote">
-            모든 마일스톤에 데이터 관련 작업을 포함했습니다. 만들고 나서 “잘 됐나?”를
-            묻는 게 아니라, <br>출시 전에 무엇을 성공이라 부를지부터 정하는
-            순서로 짰습니다.
-          </p>
-
-        </div>
-
-
         <!-- 002 -->
         <div class="subsection">
 
           <div class="subsection-head">
-            <span class="subsection-number">002</span>
+            <span class="subsection-number">001</span>
             <h3>무엇을 성공이라 부를지 정했습니다</h3>
           </div>
 
@@ -2273,18 +1940,14 @@
 
           </div>
 
-          <p class="detail-note">
-            O3의 판매 전환율과 판매 건수는 폐기 위험 상품을 거래로 연결했는지 보는 목표입니다. 실제 폐기 감소는 판매 이후 소비·폐기 여부와 참여 점포의 미판매 폐기량을 별도로 확인해야 하며, 현재 감소 실적으로 제시하지 않습니다.
-          </p>
-
-        </div>
+</div>
 
 
         <!-- 003 -->
         <div class="subsection">
 
           <div class="subsection-head">
-            <span class="subsection-number">003</span>
+            <span class="subsection-number">002</span>
             <h3>수수료는 마지막에 붙이기로 했습니다</h3>
           </div>
 
@@ -2298,8 +1961,8 @@
               <thead>
                 <tr>
                   <th scope="col">서비스 시작</th>
-                  <th scope="col">MAU 10,000+</th>
-                  <th scope="col">MAU 200,000+</th>
+                  <th scope="col">월 이용자(MAU) 10,000+</th>
+                  <th scope="col">월 이용자(MAU) 200,000+</th>
                 </tr>
               </thead>
 
@@ -2374,7 +2037,6 @@
         <div class="subsection">
 
           <div class="subsection-head">
-            <span class="subsection-number">001</span>
             <h3>기획을 예산의 언어로 옮겼습니다</h3>
           </div>
 
@@ -2390,17 +2052,6 @@
             훈련이었습니다.
           </p>
 
-        </div>
-
-        <!-- 002 -->
-        <div class="subsection">
-          <div class="subsection-head">
-            <span class="subsection-number">002</span>
-            <h3>거래 기록의 정책 활용 가능성도 검토했습니다</h3>
-          </div>
-          <p>
-            사업계획서에서는 거래 기록을 시장 운영과 정책에 활용할 가능성도 검토했습니다. 04장의 <strong>박정민 페르소나를 바탕으로 정책 담당자에게 필요한 기록과 활용 상황</strong>을 정리하고, 지자체·상인회와의 협약을 전제로 한 B2G 확장 시나리오로 구체화했습니다. 실제 정책에 도움이 되는지는 향후 실증과 담당자 확인이 필요한 과제로 남겼습니다.
-          </p>
         </div>
 
       </div>
@@ -2456,50 +2107,6 @@
               의견을 다음 개선의 출발점으로 삼았습니다.
             </p>
           </article>
-
-        </div>
-
-
-        <!-- 함께 만든 문서 -->
-        <div class="subsection">
-
-          <div class="subsection-head">
-            <span class="subsection-number">Archive</span>
-            <h3>함께 만든 문서</h3>
-          </div>
-
-          <!-- ⚠️ 노션 공개 링크가 있다면 각 행의 텍스트를 <a href="...">로 감싸세요.
-               본문 중간이 아니라 여기 한 곳에서만 외부로 내보내는 구조입니다. -->
-          <div class="compare-table-wrap">
-            <table class="compare-table">
-              <tbody>
-                <tr>
-                  <th scope="row">기획</th>
-                  <td>요구사항 정의서 88건 · IA · 화면 설계서 · 페르소나 · 사용자 시나리오 · User Story</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">리서치</th>
-                  <td>유저 설문 리포트 · 사용성 테스트 설계서 · 테스트 결과 리포트</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">전략</th>
-                  <td>5 Whys · 시장 분석 · 경쟁 분석 · BMC · SWOT · RICE · Kano · OKR · 프로덕트 로드맵</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">데이터</th>
-                  <td>데이터 활용 전략 · 활용 기능 시나리오 · 개선 및 유지보수 계획 · 접근 관리 정책</td>
-                </tr>
-
-                <tr>
-                  <th scope="row">설계</th>
-                  <td>와이어프레임 · Figma 프로토타입 · 서비스 구조도 · ERD</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
 
         </div>
 

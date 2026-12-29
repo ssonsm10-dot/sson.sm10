@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/project.css" />
   <link rel="stylesheet" href="../css/project2.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="../css/project2-theme.css" />
 </head>
 
 
@@ -309,7 +311,7 @@
 <details class="case-details case-screen-notes">
   <summary>오답 재풀이 설계 과정 보기</summary>
   <div class="case-screen-notes-body">
-    <h3>자동 채점에서 끝나지 않고, 오답을 다시 생각하도록 설계하다</h3>
+    <h3>자동 채점에서 끝나지 않고, 오답을 다시 생각하도록 설계</h3>
     <p>기존에는 선생님이 시험지를 직접 채점하고, 학생마다 틀린 문제를 확인해 다시 풀도록 안내해야 했습니다. 학생 수가 많아질수록 <span class="case-keyphrase">재시험 여부와 오답 수정 상태를 끝까지 확인하기 어려웠습니다.</span></p>
     <p>이를 해결하기 위해 객관식과 주관식으로 구성된 온라인 퀴즈를 설계하고, <span class="case-keyphrase">제출 후에는 틀린 문제만 다시 풀 수 있도록</span> 했습니다. 헷갈리는 문제에는 <span class="case-keyphrase">정답의 내용이 있는 책의 페이지를 간단한 힌트로 제공해</span>, 학생이 책의 내용을 다시 학습하며 떠올리도록 유도했습니다.</p>
     <figure class="case-screen-subfigure">
@@ -360,7 +362,7 @@
       <details class="case-details case-screen-notes">
         <summary>리더보드 설계 과정 보기</summary>
         <div class="case-screen-notes-body">
-          <h3>경쟁과 보상으로 꾸준한 독서를 유도하다</h3>
+          <h3>경쟁과 보상으로 꾸준한 독서를 유도</h3>
           <p>기록이 쌓여도 <span class="case-keyphrase">다시 들어올 이유가 없으면 사용이 이어지지 않는다고 판단했습니다.</span> 그래서 독서량과 퀴즈 성과를 비교하고, 보상으로 이어지는 리더보드를 구성했습니다.</p>
           <p>직영관별 누적 독서 권수를 비교해 선의의 경쟁을 유도하고, 우수한 관에는 매달 상품을 제공했습니다. 개인별 랭킹에서는 <span class="case-keyphrase">독서 권수와 퀴즈 정답률을 함께 보여주어</span>, 독서량뿐 아니라 이해도까지 함께 고려해 참여를 유도했습니다.</p>
         </div>
@@ -398,7 +400,7 @@
 <p class="case-problem-takeaway">화면을 단순하게 만드는 데서 나아가, <strong>아이가 이해하고 스스로 사용할 수 있는지</strong> 확인해야 했습니다.</p>
 </div></section>
 <section class="detail-section" id="hypotheses"><div class="detail-container detail-copy"><div class="section-head"><p class="detail-section-label"><span class="label-num">05</span>Define</p><h2>선생님을 부르던 순간에서, 개선할 문제를 찾았습니다</h2><p class="detail-headline">아이들이 혼자 진행하기 어려웠던 다섯 지점에 집중했습니다</p></div>
-<div class="pj2-statement"><span>이번 개선의 목표</span><p>아이들이 스스로 이해하고<br/>끝까지 사용할 수 있는 독서 테스트 경험</p></div>
+<div class="pj2-statement"><span>개선의 목표</span><p>아이들이 스스로 이해하고<br/>끝까지 사용할 수 있는 독서 테스트 경험</p></div>
 <p>운영 회의에서 선생님들이 반복해서 안내했던 상황을 모았습니다. 이후 기존 화면을 살펴보며, <strong>아이가 필요한 정보를 찾거나 다음에 무엇을 해야 할지 알기 어려운 지점</strong>을 정리했습니다.</p>
 <div class="case-define-criteria" role="group" aria-label="우선 개선할 문제의 선정 기준">
   <span>혼자 진행하기 어려운가</span><span>결과나 규칙을 오해할 수 있는가</span><span>선생님의 반복 안내가 필요한가</span>
@@ -704,7 +706,6 @@
 <figure class="case-teacher-screen-figure"><button class="case-image" type="button" data-enlarge aria-label="04 · 학생 화면 반영 원본 크게 보기"><img src="../Image/PJ2_images/redesign/teacher_reopened_capture_user.png" width="1539" height="1022" alt="04 · 학생 화면 반영. 선생님이 퀴즈를 열면 학생 화면에서도 바뀐 상태와 지금 할 수 있는 행동을 확인할 수 있도록 연결했습니다." loading="lazy" decoding="async"/><span class="case-enlarge" aria-hidden="true">원본 크게 보기 ↗</span></button><figcaption>재개방 뒤 학생 화면의 별도 예시입니다. 앞의 교사 화면과 점수는 다를 수 있습니다.</figcaption></figure>
 </article>
 <div class="case-table-wrap pj2-wide" tabindex="0" role="region" aria-label="학생·교사 화면에 공통으로 적용하는 정책"><table class="case-table"><caption>학생·교사 화면에 공통으로 적용하는 정책</caption><thead><tr><th scope="col">정책</th><th scope="col">정의</th></tr></thead><tbody><tr><th scope="row">열어 줄 때의 범위</th><td>20문제 첫 풀이 + 틀리거나 답하지 않은 문제 재풀이 1회</td></tr><tr><th scope="row">도전 소진</th><td>재풀이까지 마친 최종 채점 시점. 중간에 나갔다고 소진하지 않음</td></tr><tr><th scope="row">다시 미통과하면</th><td>자동 추가 도전 없이 다시 선생님 확인 필요</td></tr><tr><th scope="row">확인 기록</th><td>교사가 확인했다는 기록. 복습 화면 방문을 학습 완료로 간주하지 않음</td></tr></tbody></table></div>
-<p class="case-teacher-table-note">로컬 프로토타입에서 상태 연결과 동작을 확인한 단계입니다. 실제 교사 업무 시간 감소와 운영 배포는 아직 이 사용성 결과로 입증하지 않았습니다.</p>
 <h3 class="case-teacher-flow-heading pj2-wide">학생의 테스트와 선생님의 후속 지도를 하나의 흐름으로</h3>
 <figure class="pj2-wide case-figure case-teacher-flow"><div class="chart-frame"><div class="chart-scroll"><svg class="teacher-flow-diagram" viewBox="0 0 1100 480" role="img" aria-label="학생 화면과 강사 화면을 점선으로 구분한 흐름. 첫 도전과 복습, 두 번째 도전 후 미통과하면 강사가 목록과 상세를 확인해 새 도전을 열어 줍니다.">
 <defs><marker id="teacher-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#92a1aa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
@@ -761,7 +762,7 @@
 </div></section>
 <section class="detail-section" id="reflection"><div class="detail-container detail-copy"><div class="section-head"><p class="detail-section-label"><span class="label-num">13</span>Reflection</p><h2>좋아 보이는 화면보다, 판단의 근거를 남기는 디자이너로</h2><p class="detail-headline">처음의 가정, 아이의 실제 행동, 다음 설계 결정이 이어지도록 했습니다.</p></div>
 <div class="case-reflection"><article><span>01</span><h3>단순함은 화면의 모양만으로 정할 수 없었습니다</h3><p>정보를 줄이는 것보다 아이가 무엇을 알아야 선택할 수 있는지 먼저 정의해야 했습니다. 숫자와 버튼이 보이는 것과 그 의미를 이해하는 것은 달랐습니다.</p></article><article><span>02</span><h3>성공한 조작과 이해한 규칙은 다른 결과였습니다</h3><p>다음 화면에 들어갔다고 정책까지 이해한 것으로 판정하지 않았습니다. C검증에서도 교사 재개방 조건의 최초 이해는 3/5로 남겼습니다.</p></article><article><span>03</span><h3>사용자 경험을 바꾸려면 정책과 업무도 이어야 했습니다</h3><p>아이에게 선생님을 찾아가라고 말한 뒤, 선생님에게 필요한 확인과 조치가 무엇인지 설계했습니다. 학생 화면만으로 닫히지 않는 흐름을 끝까지 연결했습니다.</p></article><article><span>04</span><h3>혼자 결정할수록, 반대 증거를 기록해야 했습니다</h3><p>원하는 답변만 모으지 않고 중단·개입·준비 오류와 미달 지표를 나눴습니다. 다음 개선의 근거를 남기는 것이 화면을 더 만드는 것보다 중요했습니다.</p></article></div>
-<p class="case-closing">이 프로젝트에서 바꾼 것은 화면뿐 아니라, 아이가 이해할 것이라는 가정을 확인하고 수정하는 제 작업 방식이었습니다.</p>
+<p class="case-closing">이 프로젝트에서 바꾼 것은 화면뿐 아니라,<br />아이가 이해할 것이라는 가정을 확인하고 수정하는 제 작업 방식이었습니다.</p>
 </div></section><dialog class="case-lightbox" aria-label="화면 크게 보기"><button type="button" class="case-lightbox-close" aria-label="확대 화면 닫기">닫기 ×</button><div class="case-lightbox-scroll"><img alt=""/></div><p class="case-lightbox-caption"></p></dialog>    <section class="next-project">
       <div class="detail-container">
 

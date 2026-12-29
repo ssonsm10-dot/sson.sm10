@@ -4,601 +4,715 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SON SUNGMIN — Portfolio</title>
-  <meta
-  name="description"
-  content="SON SUNGMIN's Technical Product Manager portfolio featuring product strategy, UX research, service planning, prototyping, and development collaboration."
-/>
+  <meta name="description" content="SON SUNGMIN's Technical Product Manager portfolio featuring product strategy, UX research, service planning, prototyping, and development collaboration." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-  <link rel="stylesheet" href="./css/style.css" />
+  <style>
+    /* =========================================================
+       메인화면 · 스크롤할 때마다 한 가지씩 크게 보여 주는 구성
+       - 글과 링크는 기존 index.html 그대로입니다.
+       - 움직임은 맨 아래 <script>가 스크롤 위치를 계산해 --p (0~1) 값으로 넘겨 주고,
+         여기 CSS가 그 값을 받아 크기와 투명도를 바꿉니다.
+       ========================================================= */
+    :root {
+      --ink: #17191f;
+      --dim: #c9ccd3;          /* 아직 읽지 않은 글자 */
+      --muted: #6b7280;
+      --bg: #ffffff;
+      --mist: #f2f4f7;
+      --line: #e5e8ec;
+      --blue: #2f6bff;
+      --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --page-x: clamp(20px, 6vw, 96px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: clip; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+
+    /* 글자가 스크롤에 따라 한 단어씩 진해집니다 */
+    .w { color: var(--dim); transition: color .35s ease; }
+    .w.lit { color: currentColor; }
+    .lit-wrap { color: var(--ink); }
+    /* 아래에서 올라오며 나타나는 요소 */
+    .rv { opacity: 0; transform: translateY(40px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+    .rv.in { opacity: 1; transform: none; }
+
+    /* ---------- 상단 메뉴 ---------- */
+    .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 64px; padding: 0 var(--page-x); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.8); backdrop-filter: blur(16px); transition: background .3s, color .3s; }
+    .logo { display: inline-flex; gap: 6px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .logo-mark { color: var(--blue); }
+    .desktop-nav { display: flex; gap: 6px; }
+    .desktop-nav a { height: 38px; padding: 0 14px; border-radius: 10px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 600; color: #4b5563; transition: background .2s; }
+    .desktop-nav a:hover { background: var(--mist); }
+    .on-dark .site-header { background: rgba(23,25,31,.7); color: #fff; } .on-dark .desktop-nav a { color: #d1d5db; } .on-dark .desktop-nav a:hover { background: rgba(255,255,255,.12); }
+
+    /* ---------- 1. 첫 화면: 스크롤하면 이름이 작아지며 멀어집니다 ---------- */
+    .hero { height: 100vh; min-height: 620px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 var(--page-x); }
+    .hero > * { transform: translateY(calc(var(--p, 0) * -80px)) scale(calc(1 - var(--p, 0) * 0.18)); opacity: calc(1 - var(--p, 0) * 1.4); }
+    .hero-meta { display: contents; }
+    .hero-role { order: 1; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px 0 6px; border-radius: 22px; background: var(--mist); font-size: 16px; font-weight: 700; color: var(--blue); animation: up .9s var(--ease) both; }
+    .hero-role i { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); display: grid; place-items: center; animation: bob 1.6s ease-in-out infinite; }
+    .hero-role i svg { width: 14px; height: 14px; }
+    .hero-title { order: 2; margin-top: 24px; font-size: clamp(48px, 11.4vw, 200px); font-weight: 800; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; animation: up 1s var(--ease) .1s both; }
+    .hero-location { order: 3; margin-top: 28px; display: flex; gap: 8px; font-size: clamp(17px, 1.5vw, 22px); font-weight: 600; color: var(--muted); animation: up 1s var(--ease) .25s both; }
+    .hero-location-value { color: var(--ink); }
+    @keyframes up { from { opacity: 0; transform: translateY(48px); } }
+    @keyframes bob { 50% { transform: translateY(4px); } }
+
+    /* ---------- 2. 소개 문장: 화면이 고정된 채 한 단어씩 진해집니다 ---------- */
+    .about { height: 300vh; margin-top: -30vh; padding: 0 var(--page-x); }   /* 첫 화면이 사라지는 동안 사진이 바로 올라오도록 겹쳐 둠 */
+    .about-grid { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: clamp(28px, 4vw, 56px);
+      --fs: clamp(34px, min(6.3vw, 12.4vh), 108px); /* 큰 문장의 글자 크기. 아래 작은 글의 위치 계산에도 씁니다 */ }
+    /* 사진: 화면 오른쪽 절반. --r (0~1)에 따라 아래에서 위로 드러나고, 안쪽 사진은 살짝 줄어들며 자리를 잡습니다 */
+    .about-photo { position: absolute; z-index: 1; right: 0; top: 50%; width: 47%; height: 76vh; margin-top: -38vh; border-radius: 32px; overflow: hidden; background: #8b8c91;
+      clip-path: inset(calc((1 - var(--r, 0)) * 100%) 0 0 0 round 32px); }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; transform: scale(calc(1.3 - var(--r, 0) * 0.3)); transform-origin: 50% 40%; }
+    /* 문장: --t (0~1)에 따라 왼쪽에서 밀려 들어오며 사진 위로 겹칩니다 */
+    /* 문장의 세로 위치: top 값을 더 작게(-4vh 등) 하면 위로, 크게 하면 아래로 갑니다 */
+    .about-title { position: relative; z-index: 0; margin-top: 0; top: -2vh; font-size: var(--fs); font-weight: 800; line-height: 1.1; letter-spacing: -0.045em; white-space: nowrap;
+      transform: translateX(calc((1 - var(--t, 0)) * -90px)); opacity: var(--t, 0); }
+    .about-title > span { display: block; }
+    /* 사진 위에 겹친 부분만 흰 글자로 보이게 하는 복사본 (사진 상자 안에 들어 있어 상자 밖은 잘립니다) */
+    .about-title.ghost { position: absolute; margin: 0; color: #fff; pointer-events: none; }
+    .about-title.ghost .w { color: rgba(255,255,255,.38); } .about-title.ghost .w.lit { color: #fff; }
+    /* 작은 글과 버튼: 큰 문장 바로 아래에 붙습니다. 마지막의 5vh가 문장과의 간격입니다 */
+    .about-side { position: absolute; z-index: 2; left: 0; top: calc(50% - 2vh + var(--fs) * 1.65 + 5vh); width: 46%; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; opacity: 0; transform: translateY(30px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .about-side.in { opacity: 1; transform: none; }
+    .about-description { font-size: clamp(15px, 1.15vw, 17px); line-height: 1.8; color: #4b5563; word-break: keep-all; }
+    .about-circle-button { height: 60px; padding: 0 28px; border-radius: 16px; background: var(--blue); color: #fff; display: inline-flex; align-items: center; font-size: 17px; font-weight: 700; white-space: nowrap; transition: transform .3s var(--ease); }
+    .about-circle-button:hover { transform: scale(1.05); }
+
+    /* ---------- 3. 프로젝트: 목록 + 큰 미리보기 (화면 고정) ---------- */
+    .work { height: 460vh; padding: 0 var(--page-x); background: var(--mist); }
+    .work-pin { position: sticky; top: 0; height: 100vh; padding-top: 64px; display: grid; grid-template-columns: 9fr 14fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+    .work-heading { font-size: clamp(34px, 4.4vw, 68px); font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
+    .work-list { list-style: none; margin-top: clamp(18px, 2.6vh, 32px); border-top: 1px solid #d5d9df; }
+    .work-item { display: grid; grid-template-columns: 38px 1fr; align-items: center; padding: clamp(9px, 1.8vh, 16px) 0; border-bottom: 1px solid #d5d9df; color: #a3a9b3; transition: color .3s, padding-left .45s var(--ease); }
+    .work-item:hover { color: var(--ink); }
+    .work-item.is-on { color: var(--ink); padding-left: 12px; }
+    .work-num { font-size: 12.5px; font-weight: 800; }
+    .work-item.is-on .work-num { color: var(--blue); }
+    .work-title { font-size: clamp(15px, 1.2vw, 17.5px); font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; }
+    /* 미리보기 여섯 장을 같은 자리에 겹쳐 두고, 켜진 것만 보이게 합니다 */
+    .work-stage { position: relative; aspect-ratio: 16 / 6.9; }
+    /* 넓은 화면: 'Projects'는 위쪽에, 목록과 섬네일은 화면 가운데 같은 높이에 맞춥니다 */
+    @media (min-width: 861px) {
+      .work-pin { grid-template-rows: 1fr auto 1fr; row-gap: 0; }
+      .work-left { display: contents; }
+      .work-heading { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: clamp(28px, 6vh, 64px); }
+      .work-list { grid-column: 1; grid-row: 2; margin-top: 0; }
+      .work-stage { grid-column: 2; grid-row: 2; aspect-ratio: 16 / 5.5; }   /* 상자 높이 = 섬네일 높이 → 목록과 중심이 일치 */
+      .work-tags { position: absolute; left: 0; right: 0; top: 100%; }
+    }
+    .work-view { position: absolute; inset: 0; opacity: 0; transform: translateY(28px) scale(0.97); transition: opacity .45s ease, transform .65s var(--ease); pointer-events: none; }
+    .work-view.is-on { opacity: 1; transform: none; pointer-events: auto; }
+    .work-image { position: relative; aspect-ratio: 16 / 5.5; overflow: hidden; border-radius: clamp(16px, 2vw, 28px); background: #e5e8ec; box-shadow: 0 30px 80px rgba(23,25,31,.14); }
+    .work-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+    .work-image iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+    .work-view:hover .work-image img { transform: scale(1.04); }
+    .work-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .work-tags span { height: 27px; padding: 0 10px; border-radius: 8px; background: #fff; display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; color: #4b5563; }
+
+    /* ---------- 4. 프로필: 왼쪽 제목(고정) + 오른쪽 본문 ---------- */
+    /* .sc 가 붙은 요소는 스크롤 위치에 따라 --p (0~1)를 받아 서서히 나타납니다 (되돌리면 다시 흐려짐) */
+    .sc { opacity: var(--p, 0); transform: translateY(calc((1 - var(--p, 0)) * 36px)); }
+    .profile { padding: clamp(90px, 11vw, 170px) var(--page-x); display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 110px); align-items: start; }
+    .profile-head { position: sticky; top: 24vh; }
+    .label { font-size: 15px; font-weight: 800; color: var(--blue); }
+    .profile-title { margin-top: 14px; font-size: clamp(28px, 3.9vw, 60px); font-weight: 800; line-height: 1.22; letter-spacing: -0.045em; word-break: keep-all; }
+    .profile-subtitle { margin-top: 18px; max-width: 30em; font-size: clamp(15px, 1.2vw, 18px); font-weight: 500; line-height: 1.6; color: var(--muted); }
+    .profile-body { padding: clamp(8px, 5vh, 56px) 0 12vh; }
+    .profile-text { max-width: 600px; display: grid; gap: clamp(28px, 5vh, 52px); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.95; color: #374151; word-break: keep-all; }
+    /* 강조한 구절: 글이 나타나면 밑줄 형광펜이 왼쪽에서 오른쪽으로 그어집니다 */
+    .profile-text .ph { display: inline-block; }   /* 의미 단위: 이 안에서는 되도록 줄이 바뀌지 않습니다 */
+    .profile-text strong { white-space: nowrap; /* 강조 구절이 줄 중간에서 끊기지 않고 통째로 다음 줄로 넘어갑니다 */ color: var(--ink); font-weight: 800; background: linear-gradient(rgba(47,107,255,.2), rgba(47,107,255,.2)) no-repeat 0 92% / calc(var(--p, 0) * 100%) 0.5em; }
+    /* 마지막 문장: 결론처럼 크게, 위에 짧은 파란 선 */
+    .profile-closing { padding-top: clamp(22px, 3.4vh, 34px); border-top: 2px solid var(--blue); font-size: clamp(20px, 2vw, 30px); font-weight: 800; color: var(--ink); letter-spacing: -0.035em; line-height: 1.45; }
+
+    /* ---------- 5. 일하는 방식: 다섯 단계 흐름 ---------- */
+    .skills { padding: clamp(80px, 9vw, 140px) var(--page-x); background: var(--mist); }
+    .skills-title { margin-top: 12px; font-size: clamp(30px, 4.2vw, 64px); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+    .skills-note { margin-top: 18px; max-width: 760px; font-size: clamp(14.5px, 1.1vw, 16.5px); line-height: 1.85; color: #4b5563; word-break: keep-all; }
+    .skills-flow { position: relative; margin-top: clamp(40px, 5vw, 68px); display: grid; grid-template-columns: repeat(5, 1fr); }
+    /* 단계를 잇는 선: 회색 바탕 위에 파란 선이 --lp (0~1)만큼 그어집니다 */
+    .flow-line { position: absolute; left: 9px; right: 0; top: 8px; height: 2px; background: #d5d9df; }
+    .flow-line i { display: block; width: 100%; height: 100%; background: var(--blue); transform-origin: left top; transform: scaleX(var(--lp, 0)); }
+    .skill-step { position: relative; padding-right: clamp(14px, 2vw, 30px); }
+    .skill-dot { position: relative; z-index: 1; display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--mist); border: 3px solid #c3c8d0; transition: border-color .35s, background .35s, transform .5s var(--ease); }
+    .skill-index { display: block; margin-top: 22px; font-size: 15px; font-weight: 800; color: #b3b9c2; transition: color .35s; }
+    .skill-step h3 { margin-top: 6px; min-height: 2.6em; font-size: clamp(16px, 1.4vw, 20px); font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; color: #b3b9c2; transition: color .35s; }
+    .skill-items { list-style: none; margin-top: 14px; border-top: 1px solid #d5d9df; }
+    .skill-items li { padding: 9px 0; border-bottom: 1px solid #e1e4e9; font-size: clamp(13px, 1vw, 14.5px); font-weight: 500; line-height: 1.5; color: #374151; word-break: keep-all;
+      opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 45ms); }
+    /* 선이 닿은 단계(.on): 점이 파랗게 켜지고, 제목이 진해지고, 항목이 위에서부터 차례로 나타납니다 */
+    .skill-step.on .skill-dot { border-color: var(--blue); transform: scale(1.15); }
+    .skill-step.on:last-of-type .skill-dot { background: var(--blue); }
+    .skill-step.on .skill-index { color: var(--blue); }
+    .skill-step.on h3 { color: var(--ink); }
+    .skill-step.on .skill-items li { opacity: 1; transform: none; }
+    /* 도구 줄: 고정. 두 줄로 나란히 놓습니다 */
+    .skills-tools-wrap { margin-top: clamp(36px, 4.4vw, 60px); display: grid; gap: 12px; }
+    .skills-tools { display: flex; align-items: center; min-width: 0; }
+    .skills-tools-label { flex: none; width: 64px; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .marquee { flex: 1; min-width: 0; }
+    .marquee-track { display: flex; flex-wrap: wrap; row-gap: 10px; }
+    .tool { flex: none; margin-right: 10px; height: 54px; padding: 0 20px 0 9px; border-radius: 17px; background: #fff; display: inline-flex; align-items: center; gap: 11px; font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+    .tool i { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; }
+    .tool i img { width: 34px; height: 34px; object-fit: contain; border-radius: 9px; }
+    .tool i.has-logo { background: transparent !important; }
+
+    /* ---------- 6. 연락: 둥근 검은 판이 화면 가득 넓어집니다 ---------- */
+    .contact { background: var(--mist); }
+    .contact-panel { min-height: 100vh; display: flex; flex-direction: column; background: var(--ink); color: #fff; padding: clamp(84px, 13vh, 150px) var(--page-x) 0; margin: 0 calc((1 - var(--p, 1)) * 6vw); border-radius: calc((1 - var(--p, 1)) * 64px + 0px) calc((1 - var(--p, 1)) * 64px + 0px) 0 0; }
+    .contact .label { color: #8fb0ff; }
+    .contact-title { margin-top: 18px; font-size: clamp(44px, min(9vw, 12vh), 150px); font-weight: 800; line-height: 1; letter-spacing: -0.05em; color: #fff; }
+    .contact-title .w { color: rgba(255,255,255,.22); } .contact-title .w.lit { color: #fff; }
+    .contact-cta-row { margin-top: clamp(32px, 5vh, 64px); display: flex; }
+    .contact-cta-arrow { display: none; }
+    .get-in-touch-button { height: clamp(58px, 8vh, 76px); padding: 0 clamp(28px, 3vw, 44px); border-radius: 20px; background: var(--blue); display: inline-flex; align-items: center; font-size: clamp(18px, 1.5vw, 22px); font-weight: 800; transition: transform .3s var(--ease); }
+    .get-in-touch-button:hover { transform: scale(1.05); }
+    .js-copy-email { transition: color .25s, border-color .25s, background-color .25s; }
+    .js-copy-email.is-copied { color: #fff !important; background: var(--blue) !important; border-color: var(--blue) !important; }
+    .contact-actions { display: flex; gap: 10px; margin-top: 14px; margin-bottom: clamp(32px, 6vh, 90px); }
+    .contact-actions a { height: 56px; padding: 0 24px; border-radius: 16px; background: rgba(255,255,255,.1); display: inline-flex; align-items: center; font-size: 16px; font-weight: 700; transition: background .2s; }
+    .contact-actions a:hover { background: rgba(255,255,255,.2); }
+    .site-footer { margin-top: auto; padding: 26px 0 34px; border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; align-items: flex-end; font-size: 16px; font-weight: 600; }
+    .footer-meta { display: flex; gap: 56px; }
+    .footer-meta div, .footer-social { display: grid; gap: 6px; }
+    .footer-label { font-size: 12px; letter-spacing: 0.08em; color: rgba(255,255,255,.5); }
+
+    @media (max-width: 860px) {
+      .about { height: 260vh; }
+      .about-grid { justify-content: flex-end; padding-bottom: 8vh; }
+      .about-photo { left: 0; right: 0; top: 84px; width: auto; height: 46vh; margin-top: 0; }
+      .about-title { white-space: normal; }
+      .about-title { margin-top: 0; }
+      .about-side { position: static; width: auto; grid-template-columns: 1fr; }
+      /* 좁은 화면: 다섯 단계를 세로로 쌓고 선도 세로로 */
+      .skills-flow { grid-template-columns: 1fr; gap: 30px; padding-left: 36px; }
+      .flow-line { left: 8px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+      .flow-line i { transform: scaleY(var(--lp, 0)); }
+      .skill-dot { position: absolute; left: -36px; top: 0; }
+      .skill-index { margin-top: 0; } .skill-step h3 { min-height: 0; } .skill-step { padding-right: 0; }
+      .skills-tools { align-items: flex-start; } .skills-tools-label { width: 52px; line-height: 46px; } .tool { height: 46px; font-size: 14px; }
+      .work-pin { grid-template-columns: 1fr; align-content: center; gap: 22px; }
+      .work-stage { order: -1; aspect-ratio: 16 / 9.6; }
+      .work-tags { margin-top: 10px; } .work-tags span { height: 26px; padding: 0 9px; font-size: 11px; }
+      .profile { grid-template-columns: 1fr; } .profile-head { position: static; } .profile-body { padding: 0; }
+      .site-footer { flex-direction: column; align-items: flex-start; gap: 24px; }
+    }
+    /* 움직임을 줄이도록 설정한 사용자에게는 모두 처음부터 보이게 합니다 */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .about { height: auto; margin-top: 0; padding-block: 120px; } .about-grid { position: static; height: auto; }
+      .w { color: currentColor; } .contact-title .w { color: #fff; }
+      .rv, .about-side, .about-title, .sc { opacity: 1; transform: none; }
+      .profile-text strong { background-size: 100% 0.5em; } .profile-head { position: static; }
+      .flow-line i { transform: none; } .skill-items li { opacity: 1; transform: none; } .skill-index { color: var(--blue); } .skill-step h3 { color: var(--ink); } .skill-dot { border-color: var(--blue); }
+      .about-photo { position: static; width: 100%; height: 60vh; margin: 0 0 32px; clip-path: none; } .about-photo img { transform: none; }
+      .about-title { white-space: normal; margin-top: 0; } .about-title.ghost { display: none; }
+      .about-side { position: static; width: auto; }
+    }
+  </style>
 </head>
 
 <body>
 
   <header class="site-header">
-    <div class="header-inner">
-      <a href="#home" class="logo" aria-label="Go to home">
-        <span class="logo-mark">©</span>
-        <span class="logo-text">Code by  SUNGMIN</span>
-      </a>
-
-      <nav class="desktop-nav">
-  <a href="#profile">About</a>
-  <a href="#work">Projects</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-    </div>
-
+    <a href="#home" class="logo" aria-label="Go to home">
+      <span class="logo-mark">©</span>
+      <span class="logo-text">Code by  SUNGMIN</span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#profile">About</a>
+      <a href="#work">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
-
 
   <main>
 
-    <section id="home" class="hero-section">
-      <div class="hero-inner">
-        
-
-        <div class="hero-title-wrap">
-  <h1 class="hero-title">
-    <span>SON SUNGMIN</span>
-    <span>SON SUNGMIN</span>
-    <span>SON SUNGMIN</span>
-  </h1>
-</div>
-
-        <div class="hero-bottom">
-          <div class="hero-location">
-  <span class="hero-location-label">Based in</span>
-  <span class="hero-location-value">Seoul, South Korea</span>
-
-  <span class="location-globe" aria-hidden="true">
-    <canvas
-      id="location-globe-canvas"
-      width="80"
-      height="80"
-    ></canvas>
-  </span>
-</div>
-          <div class="hero-scroll">
-
-  <span class="scroll-arrow" aria-hidden="true"></span>
-
-  <span class="hero-role">
-    Product Designer
-  </span>
-
-</div>
+    <!-- 1. 첫 화면 -->
+    <section id="home" class="hero">
+      <div class="hero-meta">
+        <div class="hero-location">
+          <span class="hero-location-label">Based in</span>
+          <span class="hero-location-value">Seoul, South Korea</span>
         </div>
+        <span class="hero-role">
+          <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i>
+          Product Designer
+        </span>
       </div>
-
+      <h1 class="hero-title">SON SUNGMIN</h1>
     </section>
 
-    <section id="about" class="about-section section">
+    <!-- 2. 소개 문장 -->
+    <section id="about" class="about">
+      <div class="about-grid">
+        <!-- 스크롤하면 오른쪽 절반에 나타나는 사진. 소개 문장이 이 위로 겹쳐 지나갑니다. -->
+        <figure class="about-photo">
+          <img src="./Image/intro_images/index_main1.png" alt="SON SUNGMIN" />
+        </figure>
 
-  <div class="about-content">
-
-    <!-- LEFT : INTRO -->
-    <div class="about-copy">
-
-      <div class="about-title">
-
-        <span class="about-line">
+        <div class="about-title">
           <span>I connect problems,</span>
-        </span>
-
-        <span class="about-line">
           <span>people, and technology</span>
-        </span>
-
-        <span class="about-line">
           <span>to build better products.</span>
-        </span>
+        </div>
+
+        <div class="about-side">
+          
+
+          <p class="about-description">
+            복잡한 이해관계 속에서 데이터와 논리를 바탕으로 문제를 정의하고,
+            그 답을 화면으로 직접 구체화합니다. 기획에 머무르지 않고 직접 설계하며,
+            개발자와 긴밀히 협업해 가설을 검증하고,
+            사용자와 비즈니스 모두에게 의미 있는 가치를 만들어갑니다.
+          </p>
+
+          <a href="#profile" class="about-circle-button">About me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 프로젝트: 왼쪽은 제목 목록, 오른쪽은 지금 켜진 프로젝트의 미리보기.
+         화면이 고정된 채 스크롤하면 목록이 한 줄씩 켜지고 미리보기가 바뀝니다. -->
+    <section id="work" class="work">
+      <div class="work-pin">
+
+        <div class="work-left">
+          <h2 class="work-heading">Projects</h2>
+          <ol class="work-list">
+            <li><a href="./html/project1.html" class="work-item is-on">
+              <span class="work-num">01</span>
+              <span class="work-title">1,200명 학원의 종이 명단을 옮긴 운영 앱</span>
+            </a></li>
+            <li><a href="./html/project2.html" class="work-item">
+              <span class="work-num">02</span>
+              <span class="work-title">손으로 채점하던 독서 테스트의 웹 서비스 전환</span>
+            </a></li>
+            <li><a href="./html/project3.html" class="work-item">
+              <span class="work-num">03</span>
+              <span class="work-title">종이 도장판에서 시작한 학습 동기부여 앱</span>
+            </a></li>
+            <li><a href="./html/project4.html" class="work-item">
+              <span class="work-num">04</span>
+              <span class="work-title">쿠팡 선물하기 UX 역기획</span>
+            </a></li>
+            <li><a href="./html/project5.html" class="work-item">
+              <span class="work-num">05</span>
+              <span class="work-title">잇담 (ITDAM) - 전통시장 마감 상품 연결 플랫폼</span>
+            </a></li>
+            <li><a href="./html/project6.html" class="work-item">
+              <span class="work-num">06</span>
+              <span class="work-title">TickAware - 진드기 가피 선별 앱 UX/UI 리디자인</span>
+            </a></li>
+          </ol>
+        </div>
+
+        <div class="work-stage">
+          <a href="./html/project1.html" class="work-view is-on" tabindex="-1" aria-hidden="true">
+            <div class="work-image"><img src="./Image/PJ1_images/project01_main_v2.png" alt="Project 01"></div>
+            <div class="work-tags"><span>PRODUCT</span><span>UX/UI</span><span>PROTOTYPE</span></div>
+          </a>
+          <a href="./html/project2.html" class="work-view" tabindex="-1" aria-hidden="true">
+            <div class="work-image"><img src="./Image/PJ2_images/project02_main.png" alt="Project 02"></div>
+            <div class="work-tags"><span>PRODUCT</span><span>UX/UI</span><span>PROTOTYPE</span><span>DEVELOPMENT</span></div>
+          </a>
+          <a href="./html/project3.html" class="work-view" tabindex="-1" aria-hidden="true">
+            <div class="work-image"><img src="./Image/PJ3_images/project3_main_v2.png" alt="Project 03"></div>
+            <div class="work-tags"><span>PRODUCT</span><span>UX/UI</span><span>PROTOTYPE</span><span>BUSINESS PLANNING</span></div>
+          </a>
+          <a href="./html/project4.html" class="work-view" tabindex="-1" aria-hidden="true">
+            <div class="work-image"><img src="./Image/PJ4_images/project4_main.png" alt="Project 04"></div>
+            <div class="work-tags"><span>PRODUCT ANALYSIS</span><span>UX RESEARCH</span><span>PROTOTYPE</span></div>
+          </a>
+          <a href="./html/project5.html" class="work-view" tabindex="-1" aria-hidden="true">
+            <div class="work-image"><img src="./Image/PJ5_images/itdam-thumb-v2.png" alt="잇담 · 구매자 홈, 시장한끼, 상품 등록"></div>
+            <div class="work-tags"><span>PRODUCT</span><span>PROJECT MGMT</span><span>DATA ANALYSIS</span><span>UX/UI</span></div>
+          </a>
+          <a href="./html/project6.html" class="work-view" tabindex="-1" aria-hidden="true">
+            <div class="work-image"><iframe src="./html/tickaware-thumb.html" title="TickAware 로고" tabindex="-1" aria-hidden="true"></iframe></div>
+            <div class="work-tags"><span>UX/UI</span><span>REDESIGN</span><span>PROTOTYPE</span></div>
+          </a>
+        </div>
 
       </div>
+    </section>
 
-
-      <p class="about-description">
-        복잡한 이해관계 속에서 데이터와 논리를 바탕으로 문제를 정의하고, 
-        그 답을 화면으로 직접 구체화합니다. 기획에 머무르지 않고 직접 설계하며, 
-        개발자와 긴밀히 협업해 가설을 검증하고, 
-        사용자와 비즈니스 모두에게 의미 있는 가치를 만들어갑니다.
+    <!-- 4. 프로필 -->
+    <section id="profile" class="profile">
+      <!-- 왼쪽: 제목(주장). 오른쪽 글을 읽는 동안 제자리에 고정됩니다 -->
+      <div class="profile-head">
+      <p class="label">Profile</p>
+      <h2 class="profile-title">
+        답을 주기 전에,<br />
+        질문부터 다시 봅니다
+      </h2>
+      <p class="profile-subtitle">
+        Before finding the answer, I make sure we're solving the right problem.
       </p>
 
-    </div>
-
-
-    <!-- CENTER : CONNECTION NODES -->
-    <div class="about-bridge" aria-hidden="true">
-
-      <span class="bridge-node bridge-node-1"></span>
-
-      <span class="bridge-node bridge-node-2"></span>
-
-      <span class="bridge-node bridge-node-3"></span>
-
-    </div>
-
-
-    <!-- RIGHT : ABOUT BUTTON -->
-    <div class="about-button-wrap">
-
-      <a href="#profile" class="about-circle-button">
-        About me
-      </a>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-    <section id="work" class="work-section">
-
-  <div class="work-container">
-
-    <h2 class="work-heading">Projects</h2>
-
-
-    <!-- PROJECT 01 -->
-    <a href="./html/project1.html" class="work-card">
-
-      <div class="work-image">
-        <img
-          src="./Image/PJ1_images/project01_main_v2.png"
-          alt="Project 01"
-        >
       </div>
 
-      <div class="work-info">
-
-        <div class="work-title">
-          <span class="work-dot"></span>
-          <span>1,200명 학원의 종이 명단을 옮긴 운영 앱</span>
+      <!-- 오른쪽: 본문(근거) -->
+      <div class="profile-body">
+        <div class="profile-text">
+          <!-- 글은 그대로이고, 의미 단위(.ph)마다 묶어서 줄이 그 사이에서만 바뀌게 했습니다 -->
+          <p>
+            <span class="ph">학생의 질문에 바로 답을 주는 것보다 중요한 것은</span>
+            <span class="ph"><strong>어디에서 이해가 끊겼는지 찾는 일</strong>이었습니다.</span>
+            <span class="ph">질문 속에 이미 이해가 막힌 지점이</span>
+            <span class="ph">드러나는 경우가 많았기 때문입니다.</span>
+          </p>
+          <p>
+            <span class="ph">그 습관은 지금도 남아 있습니다.</span>
+            <span class="ph">요청받은 기능을 그대로 만들기 전에,</span>
+            <span class="ph">왜 필요한지와 실제로 풀어야 할 문제가 무엇인지</span>
+            <span class="ph">먼저 확인합니다.</span>
+            <span class="ph">표면의 요구를 기능으로 옮기는 것이 아니라,</span>
+            <span class="ph">그 뒤에 있는 필요를</span>
+            <span class="ph">제품의 문제로 다시 정의하는 일.</span>
+          </p>
+          <p class="profile-closing">
+            <span class="ph">그것이 제가 제품을 만들 때</span>
+            <span class="ph">가장 중요하게 생각하는 태도입니다.</span>
+          </p>
         </div>
-
-        <div class="work-tags">
-          <span>PRODUCT</span>
-          <span>UX/UI</span>
-          <span>PROTOTYPE</span>
-        </div>
-
       </div>
-
-    </a>
-
-
-    <!-- PROJECT 02 -->
-    <a href="./html/project2.html" class="work-card">
-
-      <div class="work-image">
-        <img
-          src="./Image/PJ2_images/project02_main.png"
-          alt="Project 02"
-        >
-      </div>
-
-      <div class="work-info">
-
-        <div class="work-title">
-          <span class="work-dot"></span>
-          <span>손으로 채점하던 독서 테스트의 웹 서비스 전환</span>
-        </div>
-
-        <div class="work-tags">
-          <span>PRODUCT</span>
-          <span>UX/UI</span>
-          <span>PROTOTYPE</span>
-          <span>DEVELOPMENT</span>
-        </div>
-
-      </div>
-
-    </a>
-
-
-    <!-- PROJECT 03 -->
-    <a href="./html/project3.html" class="work-card">
-
-      <div class="work-image">
-        <img
-          src="./Image/PJ3_images/project3_main_v2.png"
-          alt="Project 03"
-        >
-      </div>
-
-      <div class="work-info">
-
-        <div class="work-title">
-          <span class="work-dot"></span>
-          <span>종이 도장판에서 시작한 학습 동기부여 앱</span>
-        </div>
-
-        <div class="work-tags">
-          <span>PRODUCT</span>
-          <span>UX/UI</span>
-          <span>PROTOTYPE</span>
-          <span>BUSINESS PLANNING</span>
-        </div>
-
-      </div>
-
-    </a>
-
-
-    <!-- PROJECT 04 -->
-    <a href="./html/project4.html" class="work-card">
-
-      <div class="work-image">
-        <img
-          src="./Image/PJ4_images/project4_main.png"
-          alt="Project 04"
-        >
-      </div>
-
-      <div class="work-info">
-
-        <div class="work-title">
-          <span class="work-dot"></span>
-          <span>쿠팡 선물하기 UX 역기획</span>
-        </div>
-
-        <div class="work-tags">
-          <span>PRODUCT ANALYSIS</span>
-          <span>UX RESEARCH</span>
-          <span>PROTOTYPE</span>
-        </div>
-
-      </div>
-
-    </a>
-
-
-    <!-- PROJECT 05 -->
-    <a href="./html/project5.html" class="work-card">
-
-      <div class="work-image itdam-code-thumbnail">
-        <img src="./Image/PJ5_images/itdam-thumb-v2.png" alt="잇담 · 구매자 홈, 시장한끼, 상품 등록">
-      </div>
-
-      <div class="work-info">
-
-        <div class="work-title">
-          <span class="work-dot"></span>
-          <span>잇담 (ITDAM) - 전통시장 마감 상품 연결 플랫폼</span>
-        </div>
-
-        <div class="work-tags">
-          <span>PRODUCT</span>
-          <span>PROJECT MGMT</span>
-          <span>DATA ANALYSIS</span>
-          <span>UX/UI</span>
-        </div>
-
-      </div>
-
-    </a>
-
-
-    <!-- PROJECT 06 -->
-    <a href="./html/project6.html" class="work-card">
-
-      <div class="work-image tickaware-code-thumbnail">
-        <iframe src="./html/tickaware-thumb.html" title="TickAware 로고" tabindex="-1" loading="lazy" aria-hidden="true"></iframe>
-      </div>
-
-      <div class="work-info">
-
-        <div class="work-title">
-          <span class="work-dot"></span>
-          <span>TickAware - 진드기 가피 선별 앱 UX/UI 리디자인</span>
-        </div>
-
-        <div class="work-tags">
-          <span>UX/UI</span>
-          <span>REDESIGN</span>
-          <span>PROTOTYPE</span>
-        </div>
-
-      </div>
-
-    </a>
-
-  </div>
-
-</section>
-
-
-<!-- =========================================================
-     index.html의 기존 <section class="profile-section section"> ...
-     </section> 전체를 이 블록으로 교체하세요.
-
-     ※ id="profile"을 새로 넣었습니다.
-        About 섹션의 'About me' 원형 버튼이 href="#profile"인데
-        기존 섹션에는 id가 없어서 클릭해도 이동하지 않았습니다.
-     ========================================================= -->
-
-<section id="profile" class="profile-section">
-  <div class="profile-container">
-
-    <p class="profile-label">Profile</p>
-
-    <h2 class="profile-title">
-      답을 주기 전에,<br />
-      질문부터 다시 봅니다
-    </h2>
-
-    <p class="profile-subtitle">
-      Before finding the answer, I make sure we're solving the right problem.
-    </p>
-
-    <div class="profile-body">
-
-      <figure>
-
-  <div class="profile-image profile-photo-frame">
-    <img
-      src="Image/intro_images/profile.png"
-      alt="SON SUNGMIN profile"
-      class="profile-photo-img"
-    />
-  </div>
-
-  <figcaption class="profile-caption">
-    SON SUNGMIN<br />
-    Product Designer
-  </figcaption>
-
-</figure>
-
-      <div class="profile-text">
-        <p>
-          학생의 질문에 바로 답을 주는 것보다 중요한 것은
-          <strong>어디에서 이해가 끊겼는지 찾는 일</strong>이었습니다. 질문
-          속에 이미 이해가 막힌 지점이 드러나는 경우가 많았기 때문입니다.
-        </p>
-
-        <p>
-          그 습관은 지금도 남아 있습니다. 요청받은 기능을 그대로 만들기
-          전에, 왜 필요한지와 실제로 풀어야 할 문제가 무엇인지 먼저
-          확인합니다. 표면의 요구를 기능으로 옮기는 것이 아니라, 그 뒤에
-          있는 필요를 제품의 문제로 다시 정의하는 일.
-        </p>
-
-        <p class="profile-closing">
-          그것이 제가 제품을 만들 때 가장 중요하게 생각하는 태도입니다.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
-<!-- =========================================================
-     index.html의 기존 <section class="skills-section section"> ...
-     </section> 전체를 이 블록으로 교체하세요.
-     ========================================================= -->
-
-<section id="capabilities" class="skills-section">
-  <div class="skills-container">
-
-    <p class="skills-label">Capabilities</p>
-
-    <h2 class="skills-title">How I work</h2>
-
-    <p class="skills-note">
-      역량을 나열하는 대신, 실제로 만들어본 산출물과 사용해본 방법론의
-      이름으로 정리했습니다. <br>각 항목은 프로젝트 페이지에서 실물로 확인할 수
-      있습니다.
-    </p>
-
-    <div class="skills-list">
-
-      <div class="skill-row">
-        <span class="skill-index">01</span>
-        <div class="skill-body">
+    </section>
+
+    <!-- 5. 일하는 방식 -->
+    <section id="capabilities" class="skills">
+      <p class="label">Capabilities</p>
+      <h2 class="skills-title">How I work</h2>
+      <p class="skills-note">
+        역량을 나열하는 대신, 실제로 만들어본 산출물과 사용해본 방법론의 이름으로 정리했습니다. <br>각 항목은 프로젝트 페이지에서 실물로 확인할 수
+        있습니다.
+      </p>
+
+      <!-- 다섯 단계가 가로로 놓이고, 스크롤하면 파란 선이 01에서 05까지 그어지며 단계가 차례로 켜집니다 -->
+      <div class="skills-flow">
+        <span class="flow-line" aria-hidden="true"><i></i></span>
+        <div class="skill-step">
+          <span class="skill-dot" aria-hidden="true"></span>
+          <span class="skill-index">01</span>
           <h3>Research &amp; Problem Definition</h3>
-          <p class="skill-items">
-            문제 재정의 · 5 Whys · 시장 규모 추산 · 경쟁 분석 및 포지셔닝 ·
-            Customer Journey Map · 사용자 인터뷰 · 현장 설문 ·
-            상황형 사용성 테스트
-          </p>
+          <ul class="skill-items">
+            <li>문제 재정의</li>
+            <li>5 Whys</li>
+            <li>시장 규모 추산</li>
+            <li>경쟁 분석 및 포지셔닝</li>
+            <li>Customer Journey Map</li>
+            <li>사용자 인터뷰</li>
+            <li>현장 설문</li>
+            <li>상황형 사용성 테스트</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="skill-row">
-        <span class="skill-index">02</span>
-        <div class="skill-body">
-          <h3>Product & UX Definition</h3>
-          <p class="skill-items">
-            요구사항 정의서 · 정보 구조(IA) · User Flow · 화면 설계서 ·
-            예외 흐름 정의 · 페르소나 및 사용자 시나리오 ·
-            인터랙티브 프로토타입
-          </p>
+        <div class="skill-step">
+          <span class="skill-dot" aria-hidden="true"></span>
+          <span class="skill-index">02</span>
+          <h3>Product &amp; UX Definition</h3>
+          <ul class="skill-items">
+            <li>요구사항 정의서</li>
+            <li>정보 구조(IA)</li>
+            <li>User Flow</li>
+            <li>화면 설계서</li>
+            <li>예외 흐름 정의</li>
+            <li>페르소나 및 사용자 시나리오</li>
+            <li>인터랙티브 프로토타입</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="skill-row">
-        <span class="skill-index">03</span>
-        <div class="skill-body">
+        <div class="skill-step">
+          <span class="skill-dot" aria-hidden="true"></span>
+          <span class="skill-index">03</span>
           <h3>Prioritization &amp; Metrics</h3>
-          <p class="skill-items">
-            RICE · Kano Model · 의사결정 로그 · 가설 판정 규칙 설계 ·
-            OKR · 마일스톤 로드맵 · 성과 지표 정의
-          </p>
+          <ul class="skill-items">
+            <li>RICE</li>
+            <li>Kano Model</li>
+            <li>의사결정 로그</li>
+            <li>가설 판정 규칙 설계</li>
+            <li>OKR</li>
+            <li>마일스톤 로드맵</li>
+            <li>성과 지표 정의</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="skill-row">
-        <span class="skill-index">04</span>
-        <div class="skill-body">
+        <div class="skill-step">
+          <span class="skill-dot" aria-hidden="true"></span>
+          <span class="skill-index">04</span>
           <h3>Business &amp; Leadership</h3>
-          <p class="skill-items">
-            비즈니스 모델 캔버스 · SWOT · 수익 모델 설계 ·
-            사업계획서 작성 · 정부 지원사업 지원 · 3인 팀 리딩
-          </p>
+          <ul class="skill-items">
+            <li>비즈니스 모델 캔버스</li>
+            <li>SWOT</li>
+            <li>수익 모델 설계</li>
+            <li>사업계획서 작성</li>
+            <li>정부 지원사업 지원</li>
+            <li>3인 팀 리딩</li>
+          </ul>
         </div>
-      </div>
-
-      <div class="skill-row">
-        <span class="skill-index">05</span>
-        <div class="skill-body">
+        <div class="skill-step">
+          <span class="skill-dot" aria-hidden="true"></span>
+          <span class="skill-index">05</span>
           <h3>Data &amp; Technical Collaboration</h3>
-          <p class="skill-items">
-            SQL 데이터 조회·집계 · API 요구사항 정의 ·
-            ERD 및 데이터 테이블 설계 · 로그 적재 구조 설계 ·
-            개발자 요구사항 전달 및 구현 검수
-          </p>
+          <ul class="skill-items">
+            <li>SQL 데이터 조회·집계</li>
+            <li>API 요구사항 정의</li>
+            <li>ERD 및 데이터 테이블 설계</li>
+            <li>로그 적재 구조 설계</li>
+            <li>개발자 요구사항 전달 및 구현 검수</li>
+          </ul>
         </div>
       </div>
 
-    </div>
+      <!-- 도구: 고정된 두 줄.
+           아이콘은 종류를 알려 주는 일반 그림입니다. 실제 로고 파일을 쓰려면
+           Image/skill_icons/ 폴더에 data-icon 이름으로(예: figma.svg 또는 figma.png) 넣으면 자동으로 바뀝니다. -->
+      <div class="skills-tools-wrap">
+        <div class="skills-tools">
+          <span class="skills-tools-label">Tools</span>
+          <div class="marquee"><div class="marquee-track">
+            <span class="tool" data-icon="figma"><i style="background:#f3e8ff;color:#7c3aed"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19l2.5-7L16 3.5 20.5 8 12 16.5z"/><path d="M5 19l5-1.5M14 5.5l4.5 4.5"/></svg></i>Figma</span>
+            <span class="tool" data-icon="notion"><i style="background:#eceef1;color:#17191f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg></i>Notion</span>
+            <span class="tool" data-icon="google-sheets"><i style="background:#dcfce7;color:#15803d"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M4 14.5h16M10 4v16"/></svg></i>Google Sheets</span>
+          </div></div>
+        </div>
+        <div class="skills-tools">
+          <span class="skills-tools-label">Code</span>
+          <div class="marquee"><div class="marquee-track is-reverse">
+            <span class="tool" data-icon="html"><i style="background:#ffedd5;color:#c2410c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/></svg></i>HTML</span>
+            <span class="tool" data-icon="css"><i style="background:#dbeafe;color:#1d4ed8"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.5 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5.5 5-9z"/></svg></i>CSS</span>
+            <span class="tool" data-icon="javascript"><i style="background:#fef9c3;color:#a16207"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5c-2 0-2.5 1-2.5 2.5v2c0 1.5-1 2.5-2.5 3 1.5.5 2.5 1.5 2.5 3v2c0 1.5.5 2.5 2.5 2.5M15 4.5c2 0 2.5 1 2.5 2.5v2c0 1.5 1 2.5 2.5 3-1.5.5-2.5 1.5-2.5 3v2c0 1.5-.5 2.5-2.5 2.5"/></svg></i>JavaScript</span>
+            <span class="tool" data-icon="sql"><i style="background:#e0f2fe;color:#0369a1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7" ry="3"/><path d="M5 6.5v11c0 1.700 3.100 3 7 3s7-1.300 7-3v-11M5 12c0 1.700 3.100 3 7 3s7-1.300 7-3"/></svg></i>SQL</span>
+            <span class="tool" data-icon="python"><i style="background:#e0e7ff;color:#4338ca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M7.5 10l3 2.5-3 2.5M13 15h3.5"/></svg></i>Python</span>
+          </div></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="skills-tools">
-      <span class="skills-tools-label">Tools</span>
-      <p>Figma · Notion · Google Sheets</p>
-    </div>
-
-    <div class="skills-tools">
-  <span class="skills-tools-label">Code</span>
-  <p>HTML · CSS · JavaScript · SQL · Python</p>
-</div>
-
-</div>
-
-</section>
-
-
-<section id="contact" class="contact-section">
-
-  <svg
-    class="contact-curve"
-    viewBox="0 0 1000 200"
-    preserveAspectRatio="none"
-    aria-hidden="true"
-  >
-    <path
-      class="contact-curve-path"
-      fill="#f4f2ed"
-      d="M0,0
-         L1000,0
-         L1000,40
-         Q500,190 0,40
-         Z"
-    ></path>
-  </svg>
-
-
-  <div class="contact-inner">
-
-    <div class="contact-top">
-
-      <p class="section-label contact-label">
-        LET'S CONNECT
-      </p>
-
+    <!-- 6. 연락 -->
+    <section id="contact" class="contact">
+      <div class="contact-panel">
+      <p class="label">LET'S CONNECT</p>
       <h2 class="contact-title">
         Have a problem<br>
         worth solving<br>
         together?
       </h2>
 
-    </div>
-
-<!-- GET IN TOUCH BUTTON -->
-<div class="contact-cta-row">
-
-  <div class="contact-cta-line"></div>
-
-  <div class="get-in-touch-wrap">
-
-    <span class="contact-cta-arrow" aria-hidden="true">
-      ↙
-    </span>
-
-    <a
-  href="./html/contact.html"
-  class="get-in-touch-button js-contact-link"
->
-  <span>Get in touch</span>
-</a>
-
-  </div>
-
-</div>
-
-    <div class="contact-actions">
-
-      <!-- 실제 이메일 주소로 변경 -->
-      <a
-        href="mailto:sson.sm10@gmail.com"
-        class="contact-button"
-      >
-        Email me
-      </a>
-
-      <!-- 실제 GitHub 주소로 변경 -->
-      <a
-  href="https://github.com/ssonsm10-dot"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  GitHub
-</a>
-
-    </div>
-
-  </div>
-
-
-  <footer class="site-footer">
-
-    <div class="footer-meta">
-
-      <div>
-        <span class="footer-label">BASED IN</span>
-        <span>Seoul, South Korea</span>
+      <div class="contact-cta-row">
+        <span class="contact-cta-arrow" aria-hidden="true">↙</span>
+        <a href="mailto:sson.sm10@gmail.com" class="get-in-touch-button"><span>Get in touch</span></a>
       </div>
 
-
-      <div>
-        <span class="footer-label">LOCAL TIME</span>
-        <span id="local-time">--:--:-- KST</span>
+      <div class="contact-actions">
+        <a href="mailto:sson.sm10@gmail.com" class="js-copy-email" data-email="sson.sm10@gmail.com">Email me</a>
+        <a href="https://github.com/ssonsm10-dot" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
 
-    </div>
-
-
-    <div class="footer-social">
-
-      <span class="footer-label">SOCIALS</span>
-
-      <nav>
-
-        <a
-          href="https://github.com/USERNAME"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-
-      </nav>
-
-    </div>
-
-  </footer>
-
-</section>
+      <footer class="site-footer">
+        <div class="footer-meta">
+          <div>
+            <span class="footer-label">BASED IN</span>
+            <span>Seoul, South Korea</span>
+          </div>
+          <div>
+            <span class="footer-label">LOCAL TIME</span>
+            <span id="local-time">--:--:-- KST</span>
+          </div>
+        </div>
+        <div class="footer-social">
+          <span class="footer-label">SOCIALS</span>
+          <nav>
+            <a href="https://github.com/ssonsm10-dot" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+        </div>
+      </footer>
+      </div>
+    </section>
 
   </main>
 
-  <div class="custom-cursor" aria-hidden="true"></div>
-
-  <!-- 현재 폴더명이 대문자 JS인 경우 -->
+  <!-- 부드러운 스크롤 (기존 사이트와 같은 라이브러리). 불러오지 못해도 페이지는 그대로 동작합니다. -->
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
-  <script src="./JS/main.js"></script>
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var $ = function (q, el) { return (el || document).querySelector(q); };
+      var $$ = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
+      var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+
+      /* 1) 서울 현재 시각 */
+      var clock = document.getElementById('local-time');
+      function tick() { clock.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour12: false }) + ' KST'; }
+      if (clock) { tick(); setInterval(tick, 1000); }
+
+      /* 부드러운 스크롤 */
+      var lenis = null;
+      if (window.Lenis && !reduce) {
+        lenis = new Lenis({ duration: 1.15 });
+        (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+      }
+      function goTo(y, ms, lock) {   // 지정한 위치로 부드럽게 이동 (lock: 도착할 때까지 남은 관성에 밀리지 않게 함)
+        if (lenis) lenis.scrollTo(y, { duration: (ms || 700) / 1000, force: true, lock: !!lock });
+        else window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      }
+
+      /* 프로젝트: 스크롤 위치(또는 마우스를 올린 줄)에 맞는 미리보기를 켭니다 */
+      var work = $('.work'), items = $$('.work-item'), views = $$('.work-view'), current = 0, hovering = false;
+      function setActive(i) {
+        if (i === current) return;
+        current = i;
+        items.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+        views.forEach(function (el, k) { el.classList.toggle('is-on', k === i); });
+      }
+      function workScroll() {
+        if (hovering) return;
+        var r = work.getBoundingClientRect();
+        var p = clamp(-r.top / (r.height - window.innerHeight));
+        setActive(Math.min(items.length - 1, Math.floor(p * items.length)));
+      }
+      items.forEach(function (el, i) {
+        el.addEventListener('mouseenter', function () { hovering = true; setActive(i); });
+        el.addEventListener('focus', function () { setActive(i); });
+      });
+      $('.work-list').addEventListener('mouseleave', function () { hovering = false; workScroll(); });
+      window.addEventListener('scroll', workScroll, { passive: true });
+      window.addEventListener('resize', workScroll);
+      workScroll();
+
+      if (reduce) return;
+
+      /* 2) 부드러운 스크롤 */
+
+      /* 3) 큰 문장을 단어 단위로 나눕니다 (스크롤에 따라 한 단어씩 진해지도록) */
+      function splitWords(root) {
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], n;
+        while ((n = walker.nextNode())) { if (n.nodeValue.trim()) nodes.push(n); }
+        nodes.forEach(function (node) {
+          var frag = document.createDocumentFragment();
+          node.nodeValue.trim().split(/\s+/).forEach(function (word, i, all) {
+            var s = document.createElement('span'); s.className = 'w'; s.textContent = word; frag.appendChild(s);
+            if (i < all.length - 1) frag.appendChild(document.createTextNode(' '));
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+        return $$('.w', root);
+      }
+      var aboutTitle = $('.about-title');
+      var aboutWords = splitWords(aboutTitle);
+      // 사진 위에 겹치는 흰 글자 복사본을 사진 상자 안에 넣습니다
+      var photo = $('.about-photo');
+      var ghost = aboutTitle.cloneNode(true);
+      ghost.classList.add('ghost'); ghost.setAttribute('aria-hidden', 'true');
+      photo.appendChild(ghost);
+      var ghostWords = $$('.w', ghost);
+      function placeGhost() {   // 복사본을 원래 문장과 정확히 같은 자리에 맞춥니다
+        ghost.style.left = (aboutTitle.offsetLeft - photo.offsetLeft) + 'px';
+        ghost.style.top = (aboutTitle.offsetTop - photo.offsetTop) + 'px';
+        ghost.style.width = aboutTitle.offsetWidth + 'px';
+      }
+      var lineTitles = ['.profile-title', '.contact-title'].map(function (q) { var el = $(q); return { el: el, words: splitWords(el) }; });
+
+      /* 4) 아래에서 올라오며 나타나는 요소 */
+      ['.skills .label', '.skills-title', '.skills-note', '.skills-tools-wrap', '.contact .label', '.contact-cta-row', '.contact-actions'].forEach(function (q) {
+        $$(q).forEach(function (el) { el.classList.add('rv'); });
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -10% 0px' });
+      $$('.rv').forEach(function (el) { io.observe(el); });
+
+      /* 프로필: 스크롤과 맞물려 서서히 나타나는 요소들 */
+      var scrubs = ['.profile .label', '.profile-subtitle', '.profile-text p'].reduce(function (all, q) { return all.concat($$(q)); }, []);
+      scrubs.forEach(function (el) { el.classList.add('sc'); });
+
+      /* Email me: 누르면 메일 주소를 복사하고 잠깐 알려 줍니다. 복사가 안 되는 환경에서는 원래대로 메일 앱을 엽니다 */
+      $$('.js-copy-email').forEach(function (a) {
+        var label = a.textContent, timer;
+        a.setAttribute('aria-live', 'polite');
+        a.addEventListener('click', function (e) {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+          e.preventDefault();
+          navigator.clipboard.writeText(a.getAttribute('data-email')).then(function () {
+            a.style.minWidth = a.offsetWidth + 'px';
+            a.textContent = '주소 복사됨'; a.classList.add('is-copied');
+            clearTimeout(timer); timer = setTimeout(function () { a.textContent = label; a.classList.remove('is-copied'); }, 1800);
+          }, function () { location.href = a.href; });
+        });
+      });
+
+      /* 도구 줄: 실제 로고 파일이 있으면 일반 아이콘 대신 보여 주고, 보여 줍니다 */
+      $$('.tool').forEach(function (el) {
+        var key = el.getAttribute('data-icon'), box = $('i', el);
+        (function tryLoad(exts) {
+          if (!exts.length) return;
+          var img = new Image();
+          img.onload = function () { box.innerHTML = ''; box.appendChild(img); box.classList.add('has-logo'); $$('.tool[data-icon="' + key + '"] i').forEach(function (b) { if (b !== box) { b.innerHTML = ''; b.appendChild(img.cloneNode()); b.classList.add('has-logo'); } }); };
+          img.onerror = function () { tryLoad(exts.slice(1)); };
+          img.alt = ''; img.src = './Image/skill_icons/' + key + '.' + exts[0];
+        })(['svg', 'png']);
+      });
+
+      /* 일하는 방식: 단계 안의 항목에 순서 번호를 매겨 위에서부터 차례로 나타나게 합니다 */
+      var flow = $('.skills-flow'), flowSteps = $$('.skill-step'), narrow = window.matchMedia('(max-width: 860px)');
+      flowSteps.forEach(function (st) { $$('li', st).forEach(function (li, k) { li.style.setProperty('--i', k); }); });
+
+      /* 5) 스크롤 위치를 0~1 값(--p)으로 바꿔 각 요소에 넘깁니다 */
+      var hero = $('.hero'), about = $('.about'), side = $('.about-side'), panel = $('.contact-panel'), contact = $('#contact');
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var vh = window.innerHeight;
+        // 첫 화면: 내려갈수록 이름이 작아지며 사라짐
+        hero.style.setProperty('--p', clamp(window.scrollY / (vh * 0.7)));
+        // 소개 문장: 고정된 구간 안에서 진행도에 따라 단어를 켬
+        var ar = about.getBoundingClientRect();
+        var enter = clamp((vh - ar.top) / vh);             // 구간이 아래에서 올라오는 동안 0→1
+        var ap = clamp(-ar.top / (ar.height - vh));        // 화면이 고정된 동안 0→1
+        photo.style.setProperty('--r', clamp((enter - 0.2) / 0.8));
+        var t = clamp((enter - 0.55) / 0.45);
+        aboutTitle.style.setProperty('--t', t); ghost.style.setProperty('--t', t);
+        var litCount = Math.floor(clamp((ap - 0.06) / 0.6) * aboutWords.length + 0.001);
+        aboutWords.forEach(function (w, i) { w.classList.toggle('lit', i < litCount); });
+        ghostWords.forEach(function (w, i) { w.classList.toggle('lit', i < litCount); });
+        side.classList.toggle('in', ap > 0.7);
+        // 프로필: 글은 화면 아래쪽에서 올라오는 만큼 선명해짐
+        scrubs.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty('--p', clamp((vh * 0.96 - r.top) / (vh * 0.3)));
+        });
+        // 일하는 방식: 선이 그어지는 만큼 단계가 켜짐 (넓은 화면은 가로, 좁은 화면은 세로)
+        var fr = flow.getBoundingClientRect();
+        var lp = narrow.matches ? clamp((vh * 0.72 - fr.top) / fr.height) : clamp((vh * 0.82 - fr.top) / (vh * 0.5));
+        flow.style.setProperty('--lp', lp);
+        flowSteps.forEach(function (st, i) {
+          var reached = narrow.matches ? st.getBoundingClientRect().top < vh * 0.74 : lp >= i / flowSteps.length + 0.02;
+          st.classList.toggle('on', reached);
+        });
+        // 프로필·연락 제목: 지나가는 동안 단어가 켜짐
+        lineTitles.forEach(function (t) {
+          var r = t.el.getBoundingClientRect();
+          var p = clamp((vh * 0.86 - r.top) / (vh * 0.5));
+          var count = Math.floor(p * t.words.length + 0.001);
+          t.words.forEach(function (w, i) { w.classList.toggle('lit', i < count); });
+        });
+        // 연락: 검은 판이 넓어짐 + 상단 메뉴 색 전환
+        var cr = panel.getBoundingClientRect();
+        panel.style.setProperty('--p', clamp((vh - cr.top) / (vh * 0.75)));
+        document.body.classList.toggle('on-dark', contact.getBoundingClientRect().top < 40);
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () { placeGhost(); onScroll(); });
+      window.addEventListener('load', placeGhost);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeGhost);
+      placeGhost();
+      update();
+    })();
+  </script>
 </body>
 </html>
