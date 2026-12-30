@@ -184,3 +184,5 @@ body.project-five { background: #fff; color: var(--ink); font-family: var(--font
 #ch06 .pj5-spec-sheet{border:1px solid #dadde2}
 .project-five #ch09 .compare-table-wrap + .subsection{margin-top:clamp(44px,6vh,60px);padding-top:0;border-top:0}
 .project-five #ch09 .compare-table-wrap + .subsection h3{margin-top:0}
+.project-five #ch01 .compare-table td.pj5-minus,.project-five #ch01 .pj5-result p.pj5-minus,.project-five #ch01 .pj5-result p.pj5-minus span{color:#d14a35}
+.project-five #ch01 .compare-table td.pj5-plus,.project-five #ch01 .pj5-result p.pj5-plus,.project-five #ch01 .pj5-result p.pj5-plus span{color:#2f6bff}
